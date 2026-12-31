@@ -27,6 +27,34 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;back
 .signature{font-size:38px;font-style:italic;color:#e8cc8f;margin-top:8px;text-shadow:0 0 14px #d8b56a44}
 .footer{font:11px system-ui,sans-serif;letter-spacing:.08em;color:#c8b78e}
 @media(max-width:420px){body{padding:9px}.card{padding:35px 20px 22px;min-height:720px}.content{min-height:660px}.panel{padding:24px 15px;min-height:290px}}
+
+/* Telefon ekranina sigan, kaydirmasiz duzen */
+html{height:100%;}
+body{min-height:100svh;height:100svh;padding:6px;overflow:hidden;}
+.card{height:calc(100svh - 12px);min-height:0;padding:clamp(12px,2.5vh,24px) clamp(12px,4vw,24px);}
+.content{height:100%;min-height:0;gap:clamp(7px,1.2vh,14px);}
+.brand{font-size:clamp(27px,6.5vw,42px);margin:5px 0 2px;}
+.eyebrow{font-size:10px;}
+.subtitle{font-size:clamp(14px,3.8vw,17px);}
+.glow{margin:3px auto;height:1px;}
+.panel{flex:1;min-height:0;padding:clamp(10px,2vh,20px) clamp(10px,3vw,18px);}
+.intro{font-size:14px;margin-bottom:8px;}
+.hadith{font-size:clamp(18px,4.7vw,26px);line-height:1.35;}
+.topic{margin-top:8px;font-size:9px;}
+.source{margin-top:8px;padding:7px 12px;font-size:12px;}
+.button{padding:11px 18px;font-size:13px;flex-shrink:0;}
+.signature{font-size:clamp(27px,7vw,34px);margin-top:0;}
+.footer{font-size:10px;}
+@media(max-height:700px){
+  .content{gap:6px;}
+  .brand{font-size:clamp(25px,5.8vw,34px);}
+  .panel{padding:8px 10px;}
+  .hadith{font-size:clamp(17px,4.2vw,22px);line-height:1.25;}
+  .intro,.topic{margin-bottom:4px;margin-top:4px;}
+  .source{margin-top:5px;padding:5px 10px;}
+  .button{padding:9px 15px;}
+  .signature{font-size:26px;}
+}
 </style>
 </head>
 <body>
