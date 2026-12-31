@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7eee6"><meta name="description" content="Mevlânâ ve dünya düşünürlerinden ilham veren sözler.">
+<title>Bir Söz, Bir Düşünce</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#fff9f3,transparent 38%),linear-gradient(145deg,#f5e5dc,#e8d8e8);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#433b42}.card{width:min(100%,480px);padding:38px 27px 30px;text-align:center;background:#fffdfb;border:1px solid #ffffffaa;border-radius:28px;box-shadow:0 20px 60px #5a405022}.spark{font-size:35px;margin-bottom:12px}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a17886;font-weight:700}h1{font-family:Georgia,serif;font-size:clamp(31px,8vw,43px);line-height:1.13;margin:13px 0;color:#594451}.sub{color:#82747d;font-size:15px;line-height:1.6;margin:0 auto 26px;max-width:330px}.message{min-height:145px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:23px 17px;margin:0 0 9px;border-radius:18px;background:#faf3f1;color:#594451;font:21px/1.5 Georgia,serif}.message.hidden{color:#b09da6;font-size:16px;font-family:system-ui}.author{min-height:25px;margin:0 0 20px;color:#9b7d8b;font-size:13px;font-weight:650;letter-spacing:.04em}.kind{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ad9aa3;margin-top:12px}.button{border:0;border-radius:999px;padding:15px 24px;background:#76596d;color:white;font-size:16px;font-weight:700;box-shadow:0 7px 18px #76596d33;cursor:pointer}.button:active{transform:scale(.98)}.foot{margin-top:24px;color:#a09199}.foot-line{font:13px/1.5 Georgia,serif;letter-spacing:.02em}.heart{color:#bd879a}@keyframes signatureWave{0%,18%{left:-65%;opacity:0}28%{opacity:.42}58%{left:125%;opacity:.34}72%,100%{left:125%;opacity:0}}.signature{position:relative;isolation:isolate;overflow:hidden;margin-top:7px;color:#62b8ad;font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:27px;font-style:italic;font-weight:700;line-height:1.15;transform:rotate(-5deg);display:inline-block;text-shadow:0 1px 0 #ffffff55}.signature::after{content:"";position:absolute;z-index:1;top:-20%;left:-65%;width:30%;height:145%;pointer-events:none;transform:skewX(-24deg);background:linear-gradient(90deg,transparent,#ffffffaa 48%,#eaffffcc 55%,transparent);animation:signatureWave 6s ease-in-out infinite}.source-note{max-width:340px;margin:17px auto 0;color:#a99ba1;font-size:10px;line-height:1.45}@media(prefers-reduced-motion:reduce){.signature::after{animation:none;display:none}}
+</style></head>
+<body><main class="card"><div class="spark">✦</div><div class="eyebrow">Düşünceye açılan küçük bir kapı</div><h1>Bir Söz,<br>Bir Düşünce</h1><p class="sub">Mevlânâ’dan ve dünyaya iz bırakmış düşünürlerden…</p><div id="message" class="message hidden" aria-live="polite">Belki bugün ihtiyacın olan düşünce, tek bir cümlenin içinde saklıdır. Hazır olduğunda dokun. ✨</div><div id="author" class="author"> </div><button class="button" id="reveal">Bir Düşünce Seç</button><div class="foot"><div class="foot-line">Bir düşünce, bir tebessüm… <span class="heart">♥</span></div><div class="signature">Ufuk</div></div><p class="source-note">Not: Bazı sözler Türkçeye serbest aktarılmıştır. Mevlânâ’ya atfedilen, kaynağı kesinleştirilemeyen sözler bu şekilde belirtilmiştir.</p></main>
+<script>
+const quotes=[
+{q:"Hamdım, piştim, yandım.",a:"Mevlânâ’ya atfedilir",n:"Yaygın biçimde aktarılan söz; belirli beyit kaynağı teyit edilmemiştir."},
+{q:"Hoşgörüde deniz gibi ol.",a:"Mevlânâ’ya atfedilir",n:"Kaynağı kesinleştirilmemiş yaygın aktarım."},
+{q:"Cömertlikte akarsu gibi, merhamette güneş gibi ol.",a:"Mevlânâ’ya atfedilir",n:"Yaygın Türkçe aktarım."},
+{q:"Ya olduğun gibi görün, ya göründüğün gibi ol.",a:"Mevlânâ’ya atfedilir",n:"Yaygın atıf; özgün metin yeri ayrıca doğrulanmalıdır."},
+{q:"Mum olmak kolay değildir; ışık saçmak için yanmak gerekir.",a:"Mevlânâ’ya atfedilir",n:"Kaynağı kesinleştirilmemiş yaygın aktarım."},
+{q:"Gel, ne olursan ol yine gel.",a:"Mevlânâ’ya atfedilir",n:"Mevlânâ’ya atfedilen rubai; aidiyeti tartışmalıdır."},
+{q:"Aşk, insanı kendinden geçirip hakikate yaklaştıran bir yolculuktur.",a:"Mevlânâ’dan serbest aktarım",n:"Tematik yorum; doğrudan alıntı değildir."},
+{q:"Dünle beraber gitti cancağızım; şimdi yeni şeyler söylemek lâzım.",a:"Mevlânâ · Mesnevî’den yaygın aktarım",n:"Türkçe çevirilerde ifade farklılıkları bulunur."},
+{q:"Aradığın şey, bazen seni arayan şeydir.",a:"Mevlânâ’ya atfedilir",n:"Kaynağı kesinleştirilmemiş yaygın söz."},
+{q:"Gönül bir aynadır; neyle doldurursan onu gösterir.",a:"Mevlânâ’dan serbest aktarım",n:"Tematik yorum; doğrudan alıntı değildir."},
+{q:"İnsan, düşüncelerinin toplamı değil; onları nasıl yaşadığının da eseridir.",a:"Marcus Aurelius’tan serbest aktarım",n:"Kendime Düşünceler’in genel düşüncesinden hareketle."},
+{q:"Seni rahatsız eden şeyler değil, onlar hakkındaki yargıların etkiler.",a:"Marcus Aurelius · Kendime Düşünceler",n:"VIII.47’den serbest Türkçe aktarım."},
+{q:"İyi bir insanın nasıl olması gerektiğini anlatmayı bırak; iyi bir insan ol.",a:"Marcus Aurelius · Kendime Düşünceler",n:"X.16’dan serbest Türkçe aktarım."},
+{q:"Engel, yolun önünü kesen şey değil; yolu dönüştürmenin fırsatı olabilir.",a:"Marcus Aurelius’tan serbest aktarım",n:"V.20’deki düşünceden hareketle."},
+{q:"Sabah uyandığında, insan olarak yapman gereken işleri hatırla.",a:"Marcus Aurelius · Kendime Düşünceler",n:"V.1’den serbest Türkçe aktarım."},
+{q:"İnsanları olaylar değil, olaylara yükledikleri anlamlar sarsar.",a:"Epiktetos · El Kitabı",n:"Bölüm 5’in serbest Türkçe aktarımı."},
+{q:"Kontrolünde olmayanı değil, kendi seçimlerini yönetmeye çalış.",a:"Epiktetos · El Kitabı",n:"Bölüm 1’in temel düşüncesinden serbest aktarım."},
+{q:"Özgürlük, istediğin her şeyi yapmak değil; arzularının esiri olmamaktır.",a:"Epiktetos’tan serbest aktarım",n:"Stoacı öğretisinin özeti; doğrudan alıntı değildir."},
+{q:"Bir şeyi kaybettim deme; onu geri verdim diye düşün.",a:"Epiktetos · El Kitabı",n:"Bölüm 11’den serbest Türkçe aktarım."},
+{q:"Önce kendine ne olman gerektiğini söyle; sonra gerekeni yap.",a:"Epiktetos’tan serbest aktarım",n:"Öğretisinin genel çizgisinden hareketle."},
+{q:"Hayatın kısa olması değil, büyük bölümünü boşa harcamamız asıl sorundur.",a:"Seneca · Yaşamın Kısalığı Üzerine",n:"Eserin ana düşüncesinden serbest aktarım."},
+{q:"Zorluklar zihni güçlendirir; emek ve direnç karakteri biçimlendirir.",a:"Seneca’dan serbest aktarım",n:"Stoacı düşüncesinin özeti; doğrudan alıntı değildir."},
+{q:"Kendine hâkim olamayan, hiçbir şeye gerçekten sahip değildir.",a:"Seneca’dan serbest aktarım",n:"Mektuplarındaki özdenetim temasından hareketle."},
+{q:"Büyük işler, yalnızca niyetle değil, sabırla sürdürülmüş çabayla tamamlanır.",a:"Seneca’dan serbest aktarım",n:"Tematik yorum; doğrudan alıntı değildir."},
+{q:"Zamanı koru; çünkü geri alınamayan tek servet odur.",a:"Seneca · Lucilius’a Mektuplar",n:"Mektup 1’in düşüncesinden serbest aktarım."},
+{q:"Kendini bilmek, bilgeliğin başlangıcıdır.",a:"Sokrates’e atfedilen düşünce",n:"Antik Yunan geleneğinde yaygın; kesin söz biçimi tartışmalıdır."},
+{q:"Sorgulanmayan bir hayat, yaşamaya değmez.",a:"Sokrates · Savunma",n:"Platon’un Savunma diyaloğundan Türkçe aktarım."},
+{q:"Bilmediğini bilmek, öğrenmenin kapısını açar.",a:"Sokratesçi düşünceden serbest aktarım",n:"Sokrates’in bilgelik anlayışının özeti."},
+{q:"Adalet, yalnızca başkasına değil, kendi ruhuna da karşı sorumluluktur.",a:"Platon’dan serbest aktarım",n:"Devlet diyaloğundaki adalet tartışmasından."},
+{q:"Eğitimin amacı zihne bilgi doldurmak değil, düşünmeyi öğretmektir.",a:"Sokrates’e atfedilen söz",n:"Bu ifade modern bir özettir; tarihî alıntı değildir."},
+{q:"İyi alışkanlıklar, karakterimizin temelini oluşturur.",a:"Aristoteles · Nikomakhos’a Etik",n:"II. kitabın düşüncesinden serbest aktarım."},
+{q:"Mutluluk, bir anlık hazdan çok, iyi yaşanmış bir hayatın bütünüdür.",a:"Aristoteles · Nikomakhos’a Etik",n:"Eudaimonia kavramından serbest aktarım."},
+{q:"Dostluk, hayatın en gerekli zenginliklerinden biridir.",a:"Aristoteles · Nikomakhos’a Etik",n:"VIII. kitabın düşüncesinden serbest aktarım."},
+{q:"Erdem, çoğu zaman iki aşırılığın arasındaki dengede bulunur.",a:"Aristoteles · Nikomakhos’a Etik",n:"Altın orta öğretisinden serbest aktarım."},
+{q:"Bütünün iyiliği, parçaların uyumuyla mümkün olur.",a:"Aristoteles’ten serbest aktarım",n:"Felsefesinden hareketle hazırlanmış yorum."},
+{q:"Bin kilometrelik yolculuk, tek bir adımla başlar.",a:"Laozi’ye atfedilir · Tao Te Ching",n:"Bölüm 64’ün yaygın Türkçe aktarımı."},
+{q:"Doğada hiçbir şey acele etmez; yine de her şey tamamlanır.",a:"Laozi’ye atfedilir",n:"Yaygın atıf; birebir kaynak yeri tartışmalıdır."},
+{q:"Başkalarını bilen bilgili, kendini bilen bilgedir.",a:"Laozi · Tao Te Ching",n:"Bölüm 33’ten serbest Türkçe aktarım."},
+{q:"Yumuşak olan, sert olanı zamanla aşındırır.",a:"Laozi · Tao Te Ching",n:"Bölüm 78’in düşüncesinden serbest aktarım."},
+{q:"En büyük güç, kendine hükmedebilmektir.",a:"Laozi’den serbest aktarım",n:"Tao Te Ching’in özdenetim temasından."},
+{q:"Gerçek bilgi, bilmediğinin sınırını da bilmektir.",a:"Konfüçyüs · Analektler",n:"II.17’nin serbest Türkçe aktarımı."},
+{q:"Kendine yapılmasını istemediğini başkasına yapma.",a:"Konfüçyüs · Analektler",n:"XV.24’ün serbest Türkçe aktarımı."},
+{q:"Hata yaptığında onu düzeltmemek, ikinci bir hata yapmaktır.",a:"Konfüçyüs · Analektler",n:"XV.30’un serbest Türkçe aktarımı."},
+{q:"Yavaş ilerlemekten korkma; durup kalmaktan kork.",a:"Konfüçyüs’e atfedilir",n:"Yaygın atıf; Analektler’de kesin yeri doğrulanmamıştır."},
+{q:"Saygı, sözden önce davranışta görünür.",a:"Konfüçyüsçü düşünceden serbest aktarım",n:"Tematik yorum; doğrudan alıntı değildir."}
+];
+let last=-1;const box=document.getElementById('message'),author=document.getElementById('author'),button=document.getElementById('reveal');
+function show(){let i;do{i=Math.floor(Math.random()*quotes.length)}while(i===last);last=i;const item=quotes[i];box.textContent='“'+item.q+'”';author.textContent='— '+item.a;box.classList.remove('hidden');button.textContent='Başka Bir Söz Getir';}
+button.addEventListener('click',show);
+</script></body></html>
