@@ -8,6 +8,8 @@ import android.net.Uri;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import android.view.WindowInsets;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -16,6 +18,7 @@ import android.webkit.WebResourceRequest;
 
 public class MainActivity extends Activity {
     private WebView webView;
+    private FrameLayout root;
     private static final String APP_URL =
             "https://derunizleri.github.io/guzel-bir-mesaj/ingilizce-ogreniyorum/";
 
@@ -31,17 +34,38 @@ public class MainActivity extends Activity {
 
         // Keep Android's default window fitting: the WebView starts below the
         // status bar, so the fixed web header cannot collide with system icons.
+        // Move the entire WebView viewport below system bars. A WebView padding
+        // does not reliably move CSS position:fixed headers on edge-to-edge devices.
+        root = new FrameLayout(this);
         webView = new WebView(this);
-        // Android 15 enforces edge-to-edge for targetSdk 35. Apply the real
-        // status-bar inset to the WebView so the fixed HTML app bar starts
-        // below system icons instead of drawing underneath them.
-        webView.setOnApplyWindowInsetsListener((view, insets) -> {
-            int topInset = insets.getSystemWindowInsetTop();
-            view.setPadding(0, topInset, 0, 0);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
+        setContentView(root);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            int topInset;
+            int bottomInset;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                topInset = insets.getInsets(WindowInsets.Type.statusBars()).top;
+                bottomInset = insets.getInsets(
+                        WindowInsets.Type.navigationBars()
+                                | WindowInsets.Type.displayCutout()
+                ).bottom;
+            } else {
+                topInset = insets.getSystemWindowInsetTop();
+                bottomInset = insets.getSystemWindowInsetBottom();
+            }
+            FrameLayout.LayoutParams params =
+                    (FrameLayout.LayoutParams) webView.getLayoutParams();
+            if (params.topMargin != topInset || params.bottomMargin != bottomInset) {
+                params.topMargin = topInset;
+                params.bottomMargin = bottomInset;
+                webView.setLayoutParams(params);
+            }
             return insets;
         });
-        setContentView(webView);
-        webView.requestApplyInsets();
+        root.requestApplyInsets();
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
