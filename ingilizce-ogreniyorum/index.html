@@ -383,7 +383,7 @@ $('speakSentences').addEventListener('click',()=>{
  const text=$('mySentences').value.trim();
  if(!text){$('lessonFeedback').className='feedback bad';$('lessonFeedback').textContent='Önce üçüncü adıma cümlelerini yaz.';return;}
  if(!('speechSynthesis' in window)){ $('lessonFeedback').className='feedback bad';$('lessonFeedback').textContent='Bu tarayıcı seslendirmeyi desteklemiyor. Cümlelerini kendin sesli oku.';return;}
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.9;window.speechSynthesis.speak(utterance);
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=window.getEnglishSpeechRate?window.getEnglishSpeechRate():.75;window.speechSynthesis.speak(utterance);
 });
 (function addSpeechRecognition(){
  const button=document.createElement('button');button.type='button';button.className='btn ghost';button.id='recognizeSentences';button.textContent='🎙️ Okuduğumu dinle ve kontrol et';
@@ -487,7 +487,7 @@ function start(){order=bank.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,10)
 function render(){locked=false;let x=bank[order[pos]];document.getElementById('quizCount').textContent='Soru '+(pos+1)+' / 10';document.getElementById('quizLevel').textContent=x.l;document.getElementById('quizScore').textContent='Puan: '+score;document.getElementById('quizBar').style.width=(pos*10)+'%';document.getElementById('quizQ').textContent=x.q;document.getElementById('quizExplain').classList.add('hidden');document.getElementById('quizNext').disabled=true;document.getElementById('quizNext').textContent=pos===9?'Sonucu gör':'Sonraki soru';document.getElementById('quizOpts').innerHTML='';x.o.forEach((v,i)=>{let b=document.createElement('button');b.className='quiz-option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.addEventListener('click',()=>answer(i));document.getElementById('quizOpts').appendChild(b)})}
 function answer(i){if(locked)return;locked=true;let x=bank[order[pos]],buttons=[...document.querySelectorAll('.quiz-option')];buttons.forEach((b,n)=>{b.disabled=true;if(n===x.a)b.classList.add('correct');if(n===i&&i!==x.a)b.classList.add('wrong')});if(i===x.a)score++;if(window.EnglishLearning)window.EnglishLearning.record({correct:i===x.a,skill:'Gramer',topic:x.q,level:x.l});let ex=document.getElementById('quizExplain');ex.classList.remove('hidden');ex.innerHTML='<b>'+(i===x.a?'Doğru cevap!':'Bu kez olmadı.')+'</b><p style="margin:5px 0 0">'+x.e+'</p>';document.getElementById('quizScore').textContent='Puan: '+score;document.getElementById('quizNext').disabled=false}
 document.getElementById('quizNext').addEventListener('click',()=>{if(pos<9){pos++;render()}else{document.getElementById('quizQ').textContent='Tur tamamlandı: '+score+'/10';document.getElementById('quizOpts').innerHTML='';document.getElementById('quizExplain').classList.remove('hidden');document.getElementById('quizExplain').innerHTML=score>=8?'<b>Çok iyi!</b> Açıklamaları tekrar ederek bilgini sağlamlaştır.':score>=5?'<b>İyi bir başlangıç.</b> Yanlış yaptığın konuları yeniden çalış.':'<b>Temelleri pekiştirelim.</b> Acele etmeden açıklamaları gözden geçir.';document.getElementById('quizNext').disabled=true;document.getElementById('quizBar').style.width='100%'}});document.getElementById('quizRestart').addEventListener('click',start);start();
-const lesson=document.getElementById('finishLesson');if(lesson){let p=document.createElement('div');p.className='speak-panel';p.innerHTML='<b>🎧 Dinle ve tekrar et</b><p class="english">Could you speak more slowly, please?</p><p class="translation">Biraz daha yavaş konuşabilir misiniz, lütfen?</p><button type="button" class="btn ghost" id="speakSentence">🔊 İngilizce dinle</button> <button type="button" class="btn ghost" id="speakAgain">Tekrar dinle</button><p class="small muted">Cümleyi dinle, ardından iki kez sesli tekrar et. Ses özelliği cihazının tarayıcısına bağlıdır.</p>';lesson.parentNode.insertBefore(p,lesson);function say(){if(!('speechSynthesis'in window)){alert('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Could you speak more slowly, please?');u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}document.getElementById('speakSentence').addEventListener('click',say);document.getElementById('speakAgain').addEventListener('click',say)}
+const lesson=document.getElementById('finishLesson');if(lesson){let p=document.createElement('div');p.className='speak-panel';p.innerHTML='<b>🎧 Dinle ve tekrar et</b><p class="english">Could you speak more slowly, please?</p><p class="translation">Biraz daha yavaş konuşabilir misiniz, lütfen?</p><button type="button" class="btn ghost" id="speakSentence">🔊 İngilizce dinle</button> <button type="button" class="btn ghost" id="speakAgain">Tekrar dinle</button><p class="small muted">Cümleyi dinle, ardından iki kez sesli tekrar et. Ses özelliği cihazının tarayıcısına bağlıdır.</p>';lesson.parentNode.insertBefore(p,lesson);function say(){if(!('speechSynthesis'in window)){alert('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Could you speak more slowly, please?');u.lang='en-US';u.rate=window.getEnglishSpeechRate?window.getEnglishSpeechRate():.75;speechSynthesis.speak(u)}document.getElementById('speakSentence').addEventListener('click',say);document.getElementById('speakAgain').addEventListener('click',say)}
 })();
 </script><script>
 (function(){
@@ -683,6 +683,28 @@ function dueReviews(){return state.review.filter(x=>x.due<=Date.now()).sort((a,b
 function exportData(){return JSON.stringify(state,null,2);}
 window.EnglishLearning={record,setTargetLevel,summary,dueReviews,exportData,levels:LEVELS.slice()};
 persist();
+})();
+</script>
+
+<script>
+(function addUserSpeechRate(){
+ const KEY='english-learning-speech-rate-v1';
+ let rate=.75;
+ try{const saved=Number(localStorage.getItem(KEY));if(Number.isFinite(saved)&&saved>=.5&&saved<=1.25)rate=saved;}catch(_){}
+ window.getEnglishSpeechRate=()=>rate;
+ function makeControl(){
+  const wrap=document.createElement('div');wrap.className='speech-rate-control';wrap.style.cssText='margin:12px 0 16px;padding:12px 14px;border:1px solid #ded8f3;border-radius:14px;background:#f8f6ff;max-width:460px';
+  const label=document.createElement('label');label.textContent='🔊 Konuşma hızı: ';label.style.cssText='display:block;font-weight:600;margin-bottom:8px;color:#443477';
+  const value=document.createElement('strong');value.textContent=rate.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';value.style.marginLeft='6px';label.appendChild(value);
+  const input=document.createElement('input');input.type='range';input.min='.5';input.max='1.25';input.step='.05';input.value=String(rate);input.setAttribute('aria-label','Seslendirme hızı');input.style.cssText='width:100%;accent-color:#7651c8;min-height:28px';
+  const hint=document.createElement('div');hint.className='small muted';hint.textContent='Sola çekerek yavaşlat, sağa çekerek hızlandır. Seçimin kaydedilir.';
+  input.addEventListener('input',()=>{rate=Number(input.value);value.textContent=rate.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';document.querySelectorAll('.speech-rate-control input').forEach(x=>{if(x!==input)x.value=input.value;});document.querySelectorAll('.speech-rate-control strong').forEach(x=>x.textContent=value.textContent);try{localStorage.setItem(KEY,String(rate));}catch(_){}});
+  wrap.append(label,input,hint);return wrap;
+ }
+ const first=document.getElementById('speakSentences');
+ if(first)first.after(makeControl());
+ const second=document.getElementById('speakSentence');
+ if(second)second.after(makeControl());
 })();
 </script>
 </body></html>
