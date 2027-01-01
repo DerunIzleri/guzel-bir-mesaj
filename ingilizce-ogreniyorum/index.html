@@ -58,11 +58,41 @@ body{background:linear-gradient(145deg,#f4f1ff 0%,#f8faff 46%,#eff8ff 100%);colo
 .footer{color:#8a84a5}
 @media(max-width:600px){.hero{min-height:250px}.hero:before{right:-70px;top:20%}.hero:after{right:9px;font-size:78px}}
 
+
+/* Keşif odaklı ana ekran ve bölüm navigasyonu */
+.home-screen{display:block;margin-top:16px}
+.home-screen .hero{margin:0;min-height:300px}
+.home-surprise{position:relative;overflow:hidden;margin-top:16px;padding:25px;border-radius:23px;background:linear-gradient(125deg,#fff 0%,#f4efff 55%,#eaf8ff 100%);border:1px solid #e8e1fb;box-shadow:0 14px 34px #4d3a9c12}
+.home-surprise:after{content:"✧";position:absolute;right:18px;top:-24px;font-size:130px;color:#8c70e8;opacity:.09;pointer-events:none}
+.home-surprise .eyebrow{color:#8963d7;font-size:11px;letter-spacing:.15em;font-weight:850}
+.home-surprise h2{margin:7px 0;color:#30236c;font-size:clamp(22px,5vw,29px);letter-spacing:-.03em}
+.home-surprise p{color:#777493;margin:5px 0 16px;max-width:540px}
+.surprise-orbit{float:right;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#7357ef,#c05bdc);color:white;font-size:25px;box-shadow:0 8px 18px #7957d744}
+.surprise-button{position:relative;z-index:1}
+.home-bottom{display:flex;align-items:center;gap:9px;justify-content:center;color:#8985a3;font-size:12px;text-align:center;padding:20px 8px}
+.home-dot{width:7px;height:7px;border-radius:50%;background:#a76be4;box-shadow:0 0 0 5px #a76be41a}
+.layout,.wrap>section.section{display:none}
+body.show-layout .layout{display:grid}
+body.show-page .wrap>section.section.active-page{display:block}
+body.show-home .home-screen{display:block}
+body.show-home .layout,body.show-home .wrap>section.section{display:none!important}
+body.show-layout .home-screen,body.show-page .home-screen{display:none!important}
+#teacherColumn>#teacher,#teacherColumn>#methods,#progress{display:none}
+body.show-teacher #teacherColumn>#teacher{display:block}
+body.show-methods #teacherColumn>#methods{display:block}
+body.show-progress #progress{display:block}
+@media(min-width:760px){.home-screen{margin-top:20px}.home-surprise{padding:30px}}
+
 </style></head><body><div class="wrap">
-<header class="hero"><div class="eyebrow">A1'den C2'ye · Adım adım öğrenme</div><h1>İngilizce Öğreniyorum</h1><p>Ezberleyip geçmek yerine anlayarak öğren. Kişisel öğretmenin seviyeni belirlesin, sana çalışma yolu çizsin ve gelişimini takip etsin.</p><div class="hero-actions"><a class="btn light" href="#placement" style="text-decoration:none">Seviyemi belirle</a><a class="btn" href="#today" style="text-decoration:none;background:#173b73">Bugünkü dersime git</a></div></header>
+
 <div class="appbar"><a class="brand" href="#top"><span class="brand-mark">A</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#teacher"><span>✦</span> Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">A1 — C2 · Kendi hızında ilerle</div></aside>
+<main id="homeScreen" class="home-screen">
+<header class="hero"><div class="eyebrow">BUGÜN YENİ BİR ŞEY KEŞFET</div><h1>İngilizce dünyana hoş geldin.</h1><p>Burada her gün küçük bir keşif seni bekliyor. Hazır olduğunda bir kapı seç; gerisini birlikte hallederiz.</p><div class="hero-actions"><button class="btn light" type="button" data-go="today">Bugünün dersini keşfet</button><button class="btn" type="button" data-go="teacher">Öğretmenime uğra</button></div></header>
+<section class="home-surprise"><div class="surprise-orbit">✦</div><div class="eyebrow">GÜNÜN KÜÇÜK SÜRPRİZİ</div><h2>Bir kelime, yeni bir kapı.</h2><p id="surpriseText">Bugün karşına çıkacak kelimeyi merak ediyor musun?</p><button class="btn surprise-button" id="revealSurprise" type="button">Sürprizi aç ✨</button></section>
+<div class="home-bottom"><span class="home-dot"></span><span>Her gün biraz daha ileri. Kendi hızında, kendi yolunda.</span></div>
+</main>
 <div class="layout">
-<div class="teacher-column">
+<div class="teacher-column" id="teacherColumn">
 <section class="panel" id="teacher"><h2>👩‍🏫 Kişisel öğretmenin</h2><p class="muted">Sana uygun çalışma önerisini görmek için önce seviyeni belirle. Sonrasında öğretmen önerilerini buradan takip et.</p><div class="teacher" id="teacherMessage"><strong>Merhaba!</strong> Önce kısa seviye belirleme çalışmasını yapalım. Sonucuna göre sana uygun ilk dersi önereceğim.</div><div class="lesson-actions"><a class="btn" href="#placement" style="text-decoration:none">Seviye tespitine başla</a></div></section>
 <section class="section" id="methods"><h2>💡 Nasıl daha iyi öğrenirsin?</h2><div class="two"><div class="card"><h3>Aralıklı tekrar</h3><p>Kelimeyi aynı gün, ertesi gün, 3 gün sonra ve bir hafta sonra tekrar hatırla.</p></div><div class="card"><h3>Aktif hatırlama</h3><p>Cevaba hemen bakma. Önce zihninden bulmaya çalış. Hatırlamak için çaba göstermek öğrenmeyi güçlendirir.</p></div><div class="card"><h3>Gölgeleme</h3><p>Kısa bir İngilizce cümleyi dinle ve hemen ardından aynı ritimle tekrar et.</p></div><div class="card"><h3>Küçük üretim</h3><p>Her gün üç cümle yaz veya bir dakika İngilizce konuş. Hatalarını not edip yeniden dene.</p></div></div><div class="notice"><b>Öğretmeninin tavsiyesi:</b> Her gün 20 dakika aktif çalışma, ara sıra yapılan uzun çalışmalardan daha verimlidir. Bir günde çok konu bitirmek yerine öğrendiğini kullan.</div></section>
 </div>
@@ -123,4 +153,31 @@ drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',hide));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('drawer-open'))hide()});
 })();
 </script>
+
+<script>
+(function(){
+ const body=document.body;
+ const pageIds=['placement','today','practice','vocab','roadmap'];
+ function go(id){
+   body.classList.remove('show-home','show-layout','show-page','show-teacher','show-methods','show-progress');
+   document.querySelectorAll('.wrap>section.section').forEach(s=>s.classList.remove('active-page'));
+   if(id==='home'||!id){body.classList.add('show-home');history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'});return;}
+   if(id==='teacher'||id==='methods'||id==='progress'){body.classList.add('show-layout','show-'+id);}
+   else if(pageIds.includes(id)){const page=document.getElementById(id);if(page){page.classList.add('active-page');body.classList.add('show-page');}}
+   else{body.classList.add('show-home');return;}
+   history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.querySelectorAll('.drawer-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);go(id);document.getElementById('closeMenu').click();}));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();go('home');});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.closest('.drawer-links')||a.classList.contains('brand'))return;a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(id){e.preventDefault();go(id);}})});
+ window.addEventListener('popstate',()=>go(location.hash.slice(1)||'home'));
+ const surprises=['Serendipity — Güzel bir şeyin beklenmedik şekilde karşına çıkması.','Curiosity — Merak. Öğrenmenin ilk kıvılcımı.','Flourish — Gelişmek, serpilmek. Sen de her gün biraz daha.','Wanderlust — Yeni yerler keşfetme arzusu.','Resilience — Zorluklardan sonra yeniden güç kazanma.'];
+ let surpriseIndex=(new Date().getDate()+new Date().getMonth())%surprises.length;
+ const reveal=document.getElementById('revealSurprise');
+ if(reveal)reveal.addEventListener('click',()=>{document.getElementById('surpriseText').textContent=surprises[surpriseIndex];reveal.textContent='Bir tane daha keşfet ↻';surpriseIndex=(surpriseIndex+1)%surprises.length;});
+ go(location.hash.slice(1)||'home');
+})();
+</script>
+
 </body></html>
