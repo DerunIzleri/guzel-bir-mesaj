@@ -959,7 +959,7 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
    box.append(choices);if(vocabChecked){const good=options[vocabAnswers[vi]]&&options[vocabAnswers[vi]].correct;box.append(el('div','feedback'+(good?'':' bad'),(good?'Doğru! ':'Tekrar dene. Doğru karşılık: '+v.meaning+'. ')+(good?'Bu kelimenin anlamını doğru hatırladın.':'Kelime listesindeki açıklamayı yeniden oku.')));}
    practice.append(box);vocabBoxes.push(box);
   });
-  const vocabStatus=el('p','feedback');vocabStatus.id='storyVocabStatus';
+  const vocabStatus=el('p','feedback');vocabStatus.id='storyVocabStatus';if(vocabChecked){const score=story.vocabulary.filter((v,i)=>{const selected=vocabBoxes[i].querySelectorAll('.choice')[vocabAnswers[i]];return selected&&selected.textContent.trim()===v.meaning;}).length;vocabStatus.textContent='Sonuç: '+score+'/'+story.vocabulary.length+' doğru. '+(score===story.vocabulary.length?'Harika!':'Yanlış yaptığın kelimelerin anlamlarını tekrar incele.');}
   const vocabCheck=el('button','btn','Kelime cevaplarımı kontrol et');vocabCheck.type='button';vocabCheck.addEventListener('click',()=>{
    const missing=story.vocabulary.filter((v,i)=>vocabAnswers[i]===undefined).length;if(missing){vocabStatus.className='feedback bad';vocabStatus.textContent=missing+' kelime sorusunu henüz cevaplamadın.';return;}
    if(!vocabChecked){story.vocabulary.forEach((v,i)=>{const selected=vocabBoxes[i].querySelectorAll('.choice')[vocabAnswers[i]],good=selected&&selected.textContent.trim()===v.meaning;if(window.EnglishLearning)window.EnglishLearning.record({correct:!!good,skill:'Hikâye kelime bilgisi',topic:'Hikâye: '+story.title+' · '+v.word,level:story.level});});vocabChecked=true;}
