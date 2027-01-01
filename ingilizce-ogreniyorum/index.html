@@ -340,30 +340,32 @@ $('checkBe').addEventListener('click',()=>{
  $('beDone').checked=!!ok;$('beDone').disabled=!ok;
 });
 function splitPracticeSentences(raw){
- return raw.replace(/\r/g,'\n').split(/\n|(?=\s+I\s+(?:am|live|like)\b)/i).map(x=>x.trim().replace(/[.!?]+$/,'')).filter(Boolean);
+ return String(raw||'').replace(/\r/g,'\n').split(/\n|(?=\s+I\s+(?:am|live|like)\b)/i).map(x=>x.trim().replace(/[.!?]+$/,'')).filter(Boolean);
 }
 function analyzePracticeSentence(sentence,kind){
- const s=sentence.trim(),low=s.toLowerCase();
+ const s=String(sentence||'').trim();
  if(kind==='am'){
-  if(!/^i\s+am\b/i.test(s))return {ok:false,issue:'Cümle “I am” ile başlamalı.',fix:'I am human.'};
-  if(/^i am a human$/i.test(s))return {ok:true,note:'Dilbilgisi doğru. Daha doğal ve kısa kullanım: “I am human.”'};
-  if(/^i am\s+\w+/i.test(s))return {ok:true,note:'“I am” yapısını doğru kullanmışsın. Devamındaki ifadeyi de bağlama göre kontrol et.'};
-  return {ok:false,issue:'“I am” sonrasında bir özellik, isim veya durum gelmeli.',fix:'I am happy. / I am a student.'};
+  if(!/^I\s+am\b/i.test(s))return {ok:false,issue:'Bu cümle “I am” kalıbıyla başlamalı. “I” öznesinden sonra “am” gelir.',fix:'I am a student. / I am happy.'};
+  const rest=s.replace(/^I\s+am\s*/i,'');
+  if(!rest)return {ok:false,issue:'“I am” sonrasında kim olduğunu, nasıl hissettiğini veya durumunu anlatan bir ifade gelmeli.',fix:'I am happy.'};
+  if(/^a human$/i.test(rest))return {ok:true,note:'Dilbilgisi doğru. Genel bir insan olduğunu söylerken “I am human” daha doğal duyulur.'};
+  return {ok:true,note:'“I am” yapısını doğru kullanmışsın. “Am” burada I öznesinin be fiilidir.'};
  }
  if(kind==='live'){
-  if(!/^i\s+live\b/i.test(s))return {ok:false,issue:'Cümle “I live” ile başlamalı.',fix:'I live in Adana.'};
-  if(/^i lives+(?:in|at|on)/i.test(s))return {ok:true,note:'Yer bildiren edatı doğru kullanmışsın.'};
-  if(/^i lives+(?:here|there|abroad|nearby)/i.test(s))return {ok:true,note:'Bu kullanım doğru; yer zarfı edatsız kullanılabilir.'};
-  const place=s.replace(/^i live\s+/i,'');
-  if(/^moon$/i.test(place))return {ok:false,issue:'“Live” sonrasında bu anlamda “on” edatı ve genellikle “the” gerekir.',fix:'I live on the Moon.'};
-  return {ok:false,issue:'Yaşadığın yeri söylerken genellikle in, at veya on gerekir.',fix:'I live in Adana. / I live on a farm.'};
+  if(!/^I\s+live\b/i.test(s))return {ok:false,issue:'Bu cümle “I live” kalıbıyla başlamalı. “I” ile “live” kullanılır; “lives” değil.',fix:'I live in Adana.'};
+  const rest=s.replace(/^I\s+live\s*/i,'');
+  if(/^(in|at|on)\s+\S+/i.test(rest))return {ok:true,note:'Yer bildiren edatı doğru kullanmışsın. Şehir ve ülkelerle genellikle “in” kullanılır.'};
+  if(/^(here|there|abroad|nearby)$/i.test(rest))return {ok:true,note:'Doğru. Here, there ve abroad gibi yer zarfları edatsız kullanılabilir.'};
+  if(/^moon$/i.test(rest))return {ok:false,issue:'Belirli gök cismi için “the Moon” denir; üzerinde yaşadığını belirtmek için “on” gerekir.',fix:'I live on the Moon.'};
+  return {ok:false,issue:'Bir yerde yaşadığını söylerken genellikle yerden önce “in”, “at” veya “on” edatı gerekir.',fix:'I live in Adana. / I live at this address. / I live on a farm.'};
  }
  if(kind==='like'){
-  if(!/^i\s+like\b/i.test(s))return {ok:false,issue:'Cümle “I like” ile başlamalı.',fix:'I like blue.'};
-  if(/^i likes+w+/i.test(s))return {ok:true,note:'Cümle dilbilgisi bakımından kurulmuş. Daha ayrıntılı ifade ekleyebilirsin.'};
-  return {ok:false,issue:'“Like” sonrasında sevdiğin şey veya etkinlik gelmeli.',fix:'I like music. / I like reading.'};
+  if(!/^I\s+like\b/i.test(s))return {ok:false,issue:'Bu cümle “I like” kalıbıyla başlamalı. “I” öznesiyle “like” kullanılır.',fix:'I like music.'};
+  const rest=s.replace(/^I\s+like\s*/i,'');
+  if(!rest)return {ok:false,issue:'“Like” fiilinden sonra sevdiğin şey veya etkinlik gelmeli.',fix:'I like blue. / I like reading.'};
+  return {ok:true,note:'“I like” yapısını doğru kullanmışsın. Bir isim veya -ing alan etkinlik kullanabilirsin.'};
  }
- return {ok:false,issue:'Cümle tanınamadı.',fix:'I am happy. / I live in Adana. / I like music.'};
+ return {ok:false,issue:'Cümle bu alıştırmanın hedef kalıplarından biriyle başlamalı.',fix:'I am happy. / I live in Adana. / I like music.'};
 }
 function renderSentenceFeedback(){
  const raw=$('mySentences').value.trim();
