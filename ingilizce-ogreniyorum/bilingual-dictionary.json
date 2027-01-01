@@ -2,7 +2,7 @@
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
   "version": 2,
   "status": "curated-core",
-  "entryCount": 758,
+  "entryCount": 757,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -9222,17 +9222,6 @@
       "exampleEn": "She volunteered to organize the event.",
       "exampleTr": "Etkinliği düzenlemek için gönüllü oldu.",
       "usage": "Bir işi isteyerek üstlenmek veya ücretsiz yardım sunmaktır."
-    },
-    {
-      "word": "voluntary",
-      "partOfSpeech": "adverb",
-      "level": "B2",
-      "meanings": [
-        "gönüllü olarak"
-      ],
-      "exampleEn": "The work is done voluntarily.",
-      "exampleTr": "İş gönüllü olarak yapılıyor.",
-      "usage": "Bir eylemin zorunluluk olmadan yapıldığını belirtir."
     },
     {
       "word": "whereas",
