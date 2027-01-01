@@ -984,9 +984,41 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
     const missing=dueWords.filter((x,i)=>reviewState[i]===undefined).length;
     if(missing){feedback.className='feedback bad';feedback.textContent=missing+' tekrar sorusunu henüz cevaplamadın.';return;}
     let score=0;
-    dueWords.forEach((entry,i)=>{const ok=reviewState[i]===entry.reviewCorrectIndex;if(ok)score++;window.EnglishLearning.record({correct:ok,skill:'Hikâye kelime bilgisi',topic:entry.item.topic,level:entry.story.level});const detail=reviewBoxes[i];const note=el('div','feedback'+(ok?'':' bad'),ok?'Doğru kullanım. “'+entry.v.word+'” burada “'+entry.v.meaning+'” anlamında kullanılıyor.':'Doğru cevap: “'+entry.v.word+'” — '+entry.v.meaning+'. '+(detail.cloze?'Cümlenin tamamı: '+detail.originalSentence:'Kelimeyi hikâyedeki kullanımına göre yeniden gözden geçir.'));detail.box.append(note);});
+    dueWords.forEach((entry,i)=>{
+     const ok=reviewState[i]===entry.reviewCorrectIndex;if(ok)score++;
+     window.EnglishLearning.record({correct:ok,skill:'Hikâye kelime bilgisi',topic:entry.item.topic,level:entry.story.level});
+     const detail=reviewBoxes[i];
+     const note=el('div','feedback'+(ok?'':' bad'),ok?'Doğru kullanım. “'+entry.v.word+'” burada “'+entry.v.meaning+'” anlamında kullanılıyor.':'Doğru cevap: “'+entry.v.word+'” — '+entry.v.meaning+'. '+(detail.cloze?'Cümlenin tamamı: '+detail.originalSentence:'Kelimeyi hikâyedeki kullanımına göre yeniden gözden geçir.'));
+     detail.box.append(note);
+     if(!ok){
+      const retry=el('div','card');retry.append(el('b','','Şimdi birlikte düzeltelim: '+entry.v.word));
+      retry.append(el('p','muted small','Aynı kelimeyi bir kez daha dene. Doğru cevaba ulaşana kadar bu alıştırma açık kalacak.'));
+      if(detail.cloze)retry.append(el('p','english',detail.entry.reviewPrompt));
+      const answerChoices=el('div','choices'),values=[entry.reviewCorrectValue|| (detail.cloze?entry.v.word:entry.v.meaning)];
+      const pool=detail.cloze?stories.flatMap(st=>st.vocabulary.map(v=>v.word)):stories.flatMap(st=>st.vocabulary.map(v=>v.meaning));
+      for(const value of pool)if(value!==values[0]&&!values.includes(value)&&values.length<3)values.push(value);
+      if(values.length<3)for(const value of (detail.cloze?['consider','maintain','establish']:['önemli olmak','geliştirmek','kaçınmak']))if(!values.includes(value)&&values.length<3)values.push(value);
+      const right=values[0],retryOptions=values.slice(1).concat(values[0]);
+      let selected=null,solved=false;
+      retryOptions.forEach((value,oi)=>{const label=el('label','choice'),radio=document.createElement('input');radio.type='radio';radio.name='story-retry-'+i;radio.value=value;radio.addEventListener('change',()=>selected=value);label.append(radio,el('span','',value));answerChoices.append(label);});
+      const retryFeedback=el('p','feedback'),retryButton=el('button','btn','Cevabı kontrol et');retryButton.type='button';
+      retryButton.addEventListener('click',()=>{
+       if(!selected){retryFeedback.className='feedback bad';retryFeedback.textContent='Önce bir cevap seç.';return;}
+       if(selected===right){
+        solved=true;window.EnglishLearning.record({correct:true,skill:'Hikâye kelime bilgisi',topic:entry.item.topic,level:entry.story.level});
+        retryFeedback.className='feedback';retryFeedback.textContent='Evet, doğru! “'+entry.v.word+'” kelimesini düzelttin. Öğrenme kaydın güncellendi.';retryButton.disabled=true;
+        answerChoices.querySelectorAll('input').forEach(input=>input.disabled=true);
+       }else{
+        retryFeedback.className='feedback bad';retryFeedback.textContent='Henüz değil. İpucu: '+entry.v.meaning+'. Cümleyi tekrar oku ve yeniden dene.';
+        answerChoices.querySelectorAll('input').forEach(input=>{input.checked=false;});
+        selected=null;
+       }
+      });
+      retry.append(answerChoices,retryFeedback,retryButton);detail.box.append(retry);
+     }
+    });
     feedback.className='feedback'+(score===dueWords.length?'':' bad');
-    feedback.textContent='Tekrar sonucu: '+score+'/'+dueWords.length+'. '+(score===dueWords.length?'Harika! Bir sonraki tekrar aralığın uzatıldı.':'Yanlış yaptığın kelimeler yarın yeniden tekrar listesine alınacak.');
+    feedback.textContent='İlk deneme: '+score+'/'+dueWords.length+'. '+(score===dueWords.length?'Harika! Tüm kelimeleri doğru hatırladın.':'Yanlış yaptığın kelimeler için hemen ek alıştırma açıldı. Doğru cevaba ulaşınca öğrenme kaydın güncellenecek.');
     check.disabled=true;
    });review.append(feedback,check);host.append(review);
   }
