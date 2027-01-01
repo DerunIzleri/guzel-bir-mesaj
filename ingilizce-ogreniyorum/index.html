@@ -638,20 +638,21 @@ function renderLessons(){
   b.setAttribute('aria-pressed',String(selectedGrammarTopic===x[1]));
   const name=document.createElement('span');name.textContent=x[1];
   const levelTag=document.createElement('small');levelTag.textContent=x[0];
-  b.append(name,levelTag);b.addEventListener('click',()=>{selectedGrammarTopic=selectedGrammarTopic===x[1]?null:x[1];renderLessons();});
+  b.append(name,levelTag);b.addEventListener('click',()=>{
+  const wasOpen=selectedGrammarTopic===x[1];
+  selectedGrammarTopic=wasOpen?null:x[1];
+  topics.querySelectorAll('.grammar-topic-button').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false');});
+  const oldDetail=document.getElementById('grammarLessonDetail');if(oldDetail)oldDetail.remove();
+  if(wasOpen){b.classList.remove('selected');b.setAttribute('aria-pressed','false');return;}
+  b.classList.add('selected');b.setAttribute('aria-pressed','true');
+  openLesson(x);
+  const detail=document.getElementById('grammarLessonDetail');
+  if(detail){b.insertAdjacentElement('afterend',detail);detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
   topics.append(b);
  });
  lessonsBox.append(topics);
- const selected=filtered.find(x=>x[1]===selectedGrammarTopic);
- if(selected){
-  const d=document.createElement('article');d.className='stat grammar-topic-card';
-  const tag=document.createElement('span');tag.className='tag';tag.textContent=selected[0];
-  const h=document.createElement('h3');h.style.marginTop='8px';h.textContent=selected[1];
-  const p=document.createElement('p');p.className='english';p.textContent=selected[2];
-  const desc=document.createElement('p');desc.className='small muted';desc.textContent=selected[3];
-  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='Konuyu öğren';b.addEventListener('click',()=>openLesson(selected));
-  d.append(tag,h,p,desc,b);lessonsBox.append(d);
- }
+
 }
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);document.getElementById('grammarTopic').addEventListener('input',renderLessons);renderLessons();
 const forms={
