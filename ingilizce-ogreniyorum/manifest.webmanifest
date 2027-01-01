@@ -1,8 +1,8 @@
 {
-  "name": "İngilizce Öğreniyorum",
-  "short_name": "İngilizce",
-  "description": "A1–C2 İngilizce öğrenme ve pratik platformu",
-  "lang": "tr",
+  "name": "Learn English",
+  "short_name": "Learn English",
+  "description": "A1–C2 English learning and practice with your personal teacher.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
