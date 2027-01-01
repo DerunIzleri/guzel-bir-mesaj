@@ -19,5 +19,5 @@
 <path d="M281 400h79M320 376v49" stroke="#fff" stroke-width="5"/>
 <path d="m281 376 79 49m-79 0 79-49" stroke="#e64d60" stroke-width="7"/>
 <circle cx="402" cy="100" r="53" fill="#32156f" stroke="#f3c24d" stroke-width="10"/>
-<text x="402" y="122" font-family="Arial,sans-serif" font-size="67" font-weight="bold" text-anchor="middle" fill="#fff">A</text>
+<text x="402" y="122" font-family="Arial,sans-serif" font-size="67" font-weight="bold" text-anchor="middle" fill="#fff">D</text>
 </svg>
