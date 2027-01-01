@@ -111,13 +111,27 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .drawer-links .drawer-home-link span{background:#ded8ff;color:#5140a7;font-size:20px}
 </style></head><body><div class="wrap">
 
-<div class="appbar"><a class="brand" href="#top"><span class="brand-mark">A</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><div class="drawer-category">✍️ GRAMER ÖĞRENİYORUM</div><a href="#grammar"><span>✍</span> Gramer ve cümle kurma</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">A1 — C2 · Kendi hızında ilerle</div></aside>
+<div class="appbar"><a class="brand" href="#top"><span class="brand-mark">A</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><div class="drawer-category">✍️ GRAMER ÖĞRENİYORUM</div><a href="#grammar"><span>✍</span> Gramer ve cümle kurma</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">A1 — C2 · Kendi hızında ilerle</div></aside>
 <main id="homeScreen" class="home-screen">
 <header class="hero"><div class="eyebrow">BUGÜN YENİ BİR ŞEY KEŞFET</div><h1>İngilizce dünyana hoş geldin.</h1><p>Burada her gün küçük bir keşif seni bekliyor. Hazır olduğunda bir kapı seç; gerisini birlikte hallederiz.</p><div class="hero-actions"><button class="btn light" type="button" data-go="today">Bugünün dersini keşfet</button><button class="btn" type="button" data-go="teacher">Öğretmenime uğra</button></div></header>
 <section class="home-surprise"><div class="surprise-orbit">✦</div><div class="eyebrow">GÜNÜN KÜÇÜK SÜRPRİZİ</div><h2>Bir kelime, yeni bir kapı.</h2><p id="surpriseText">Bugün karşına çıkacak kelimeyi merak ediyor musun?</p><button class="btn surprise-button" id="revealSurprise" type="button">Sürprizi aç ✨</button></section>
 <section class="home-progress"><div class="home-progress-head"><div><span class="eyebrow">YOLCULUĞUN</span><h2>İlerlemen, sana özel.</h2></div><button class="btn ghost" type="button" data-go="progress">Tümünü gör ↗</button></div><div class="home-progress-grid"><div><b id="homeLevel">—</b><span>Seviyen</span></div><div><b id="homeDone">0</b><span>Tamamlanan çalışma</span></div><div><b id="homeStreak">0</b><span>Çalışma günü</span></div></div><div class="home-word-goal"><div class="home-word-head"><b>📚 9.000 kelime hedefi</b><strong id="homeWordCount">0 / 9.000</strong></div><div class="progress"><i id="homeWordBar"></i></div><p id="homeWordText">Kelime çalışmalarına başladığında ilerlemen burada görünecek.</p></div></section>
 <div class="home-bottom"><span class="home-dot"></span><span>Her gün biraz daha ileri. Kendi hızında, kendi yolunda.</span></div>
 </main>
+
+<section class="section" id="subtitle">
+<h2>🎬 Duyguya duyarlı altyazı çevirisi</h2>
+<p class="muted">SRT altyazı dosyanı yükle. Altyazıları zaman kodlarıyla birlikte görüntüleyebilir, Türkçe karşılıklarını düzenleyebilir ve yeniden SRT olarak kaydedebilirsin.</p>
+<div class="notice"><b>Çeviri doğruluğu:</b> Bu ilk sürüm çevrimdışı çalışır. Kayıtlı sözlükte tam karşılığı bulunan ifadeleri önerir; diğer satırları boş bırakır. Bilmediği cümleleri uydurmaz. Duygu/üslup seçimi çeviri taslağına rehberlik eder; ses tonunu henüz analiz etmez.</div>
+<div class="card"><label for="subtitleFile"><b>1. SRT dosyasını seç</b></label><input class="field" id="subtitleFile" type="file" accept=".srt,text/plain" style="margin-top:8px"><p class="small muted" id="subtitleFileInfo">Yalnızca .srt dosyaları desteklenir.</p></div>
+<div class="two">
+<div><label for="subtitleTone"><b>2. Çeviri tonu</b></label><select class="field" id="subtitleTone"><option value="natural">Doğal ve akıcı</option><option value="literal">Birebir ve sadık</option><option value="emotional">Duyguyu yansıtan</option><option value="formal">Resmî</option><option value="casual">Günlük ve samimi</option></select></div>
+<div><label for="subtitleMood"><b>3. Sahnenin duygusu</b></label><select class="field" id="subtitleMood"><option value="auto">Bağlama göre ben seçeceğim</option><option value="angry">Öfkeli / gergin</option><option value="sad">Üzgün / kırgın</option><option value="happy">Mutlu / neşeli</option><option value="loving">Sevgi dolu</option><option value="fearful">Korkulu / endişeli</option><option value="sarcastic">Alaycı / ironik</option><option value="neutral">Nötr</option></select></div>
+</div>
+<div class="lesson-actions"><button class="btn" id="subtitlePrepare" type="button">Altyazıları hazırla</button><button class="btn ghost" id="subtitleExport" type="button" disabled>Türkçe SRT olarak kaydet</button></div>
+<div id="subtitleStatus" class="small muted" aria-live="polite" style="margin-top:10px"></div>
+<div id="subtitleEditor" style="margin-top:12px"></div>
+</section>
 <div class="layout">
 <div class="teacher-column" id="teacherColumn">
 <section class="panel" id="teacher"><h2>👩‍🏫 Kişisel öğretmenin</h2><p class="muted">Sana uygun çalışma önerisini görmek için önce seviyeni belirle. Sonrasında öğretmen önerilerini buradan takip et.</p><div class="teacher" id="teacherMessage"><strong>Merhaba!</strong> Önce kısa seviye belirleme çalışmasını yapalım. Sonucuna göre sana uygun ilk dersi önereceğim.</div><div class="lesson-actions"><a class="btn" href="#placement" style="text-decoration:none">Seviye tespitine başla</a></div></section>
@@ -805,4 +819,76 @@ persist();
  if(second)second.after(makeControl());
 })();
 </script>
+
+<script>
+(function(){
+'use strict';
+const file=document.getElementById('subtitleFile'),prepare=document.getElementById('subtitlePrepare'),exportBtn=document.getElementById('subtitleExport'),editor=document.getElementById('subtitleEditor'),status=document.getElementById('subtitleStatus'),info=document.getElementById('subtitleFileInfo');
+if(!file||!prepare||!exportBtn||!editor)return;
+let cues=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseSrt(raw){
+ const normalized=raw.replace(/^\uFEFF/,'').replace(/\r/g,'').trim();
+ const blocks=normalized.split(/\n\s*\n/),out=[];
+ for(const block of blocks){
+  const lines=block.split('\n'),ti=lines.findIndex(x=>x.includes('-->'));
+  if(ti<0)continue;
+  const time=lines[ti].trim(),text=lines.slice(ti+1).join('\n').trim();
+  if(!text)continue;
+  out.push({id:out.length+1,time,source:text,translation:'',mood:'auto'});
+ }
+ return out;
+}
+function exactSuggestion(source){
+ const dict=window.BilingualDictionary||[];
+ const clean=source.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+ const entry=dict.find(e=>String(e.word||'').toLocaleLowerCase('en-US')===clean.toLocaleLowerCase('en-US'));
+ if(entry)return entry.meanings.join('; ');
+ const phrase=dict.find(e=>e.exampleEn&&e.exampleEn.replace(/[.!?]+$/,'').toLocaleLowerCase('en-US')===clean.replace(/[.!?]+$/,'').toLocaleLowerCase('en-US'));
+ return phrase?phrase.exampleTr:'';
+}
+function render(){
+ editor.innerHTML='';
+ if(!cues.length){editor.innerHTML='<p class="muted small">Dosyanı seçip “Altyazıları hazırla” düğmesine bas.</p>';return;}
+ cues.forEach((cue,i)=>{
+  const card=document.createElement('div');card.className='card';
+  const head=document.createElement('div');head.className='day';
+  const label=document.createElement('b');label.textContent='Altyazı '+(i+1);
+  const time=document.createElement('small');time.textContent=cue.time;
+  head.append(label,time);
+  const original=document.createElement('p');original.className='english';original.textContent=cue.source.replace(/<[^>]*>/g,'');
+  const input=document.createElement('textarea');input.className='field';input.rows=2;input.placeholder='Türkçe çeviriyi buraya yaz veya öneriyi düzenle…';input.value=cue.translation;input.setAttribute('aria-label','Altyazı '+(i+1)+' Türkçe çevirisi');
+  input.addEventListener('input',()=>{cue.translation=input.value;updateStatus();});
+  const mood=document.createElement('select');mood.className='field';mood.style.marginTop='7px';
+  mood.innerHTML='<option value="auto">Duygu: bağlama göre</option><option value="angry">Öfkeli / gergin</option><option value="sad">Üzgün / kırgın</option><option value="happy">Mutlu / neşeli</option><option value="loving">Sevgi dolu</option><option value="fearful">Korkulu / endişeli</option><option value="sarcastic">Alaycı / ironik</option><option value="neutral">Nötr</option>';
+  mood.value=cue.mood;mood.addEventListener('change',()=>cue.mood=mood.value);
+  const suggestion=exactSuggestion(cue.source);
+  const suggest=document.createElement('button');suggest.type='button';suggest.className='btn ghost';suggest.style.marginTop='8px';suggest.textContent=suggestion?'Sözlük önerisini kullan':'Sözlükte tam eşleşme yok';
+  suggest.disabled=!suggestion;
+  suggest.addEventListener('click',()=>{cue.translation=suggestion;input.value=suggestion;updateStatus();});
+  card.append(head,original,input,mood,suggest);editor.append(card);
+ });
+ updateStatus();
+}
+function updateStatus(){const filled=cues.filter(x=>x.translation.trim()).length;status.textContent=cues.length+' altyazı satırı · '+filled+' satır çevrildi/düzenlendi · '+(cues.length-filled)+' satır bekliyor.';exportBtn.disabled=!cues.length;}
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];info.textContent=f?f.name+' · '+Math.ceil(f.size/1024)+' KB':'Yalnızca .srt dosyaları desteklenir.';});
+prepare.addEventListener('click',async()=>{
+ const f=file.files&&file.files[0];if(!f){status.textContent='Önce bir SRT dosyası seç.';return;}
+ if(f.size>5*1024*1024){status.textContent='Dosya 5 MB sınırını aşıyor.';return;}
+ try{const raw=await f.text();cues=parseSrt(raw);if(!cues.length){status.textContent='SRT biçimi tanınamadı. Zaman kodlarını ve satır aralarını kontrol et.';return;}
+ cues.forEach(c=>{c.translation=exactSuggestion(c.source);c.mood=document.getElementById('subtitleMood').value;});
+ render();status.textContent='Dosya açıldı. Sözlükte tam eşleşen satırlara öneri eklendi; diğerlerini kendin çevirebilir veya düzenleyebilirsin.';
+ }catch(e){status.textContent='Dosya okunamadı. Lütfen geçerli bir UTF-8 SRT dosyası seç.';}
+});
+exportBtn.addEventListener('click',()=>{
+ if(!cues.length)return;
+ const tone=document.getElementById('subtitleTone').value;
+ const text=cues.map((c,i)=>(i+1)+'\n'+c.time+'\n'+(c.translation.trim()||'[ÇEVİRİ BEKLİYOR]')).join('\n\n')+'\n';
+ const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(file.files[0]?.name.replace(/\.srt$/i,'')||'altyazi')+'-tr.srt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+})();
+</script>
+
 </body></html>
