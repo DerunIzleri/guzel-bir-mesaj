@@ -426,7 +426,7 @@ function renderSentenceFeedback(){
  if(!raw){$('sentenceFeedback').className='feedback bad';$('sentenceFeedback').textContent='Önce üç cümleni yaz.';return false;}
  const sentences=splitPracticeSentences(raw);
  const specs=[['I am','am'],['I live','live'],['I like','like']];
- const results=specs.map(([label,kind])=>{const line=sentences.find(x=>new RegExp('^'+label.replace(' ','\\s+')+'\\b','i').test(x));return {label,line,result:line?analyzePracticeSentence(line,kind):{ok:false,issue:'Bu cümleyi bulamadım.',fix:kind==='am'?'I am happy.':kind==='live'?'I live in Adana.':'I like music.'}};});
+ const results=specs.map(([label,kind])=>{const line=sentences.find(x=>new RegExp('^'+label.replace(' ','\s+')+'\b','i').test(x));return {label,line,result:line?analyzePracticeSentence(line,kind):{ok:false,issue:'Bu cümleyi bulamadım.',fix:kind==='am'?'I am happy.':kind==='live'?'I live in Adana.':'I like music.'}};});
  const good=results.filter(x=>x.result.ok).length;
  $('sentenceFeedback').className='feedback '+(good===3?'':'bad');
  $('sentenceFeedback').innerHTML='<b>'+good+'/3 cümle uygun.</b><ul>'+results.map(x=>'<li><b>'+x.label+':</b> '+(x.line?x.line.replace(/&/g,'&amp;').replace(/</g,'&lt;'):'Yazılmamış')+'<br>'+(x.result.ok?'✓ '+x.result.note:'✗ '+x.result.issue+'<br><b>Düzeltme:</b> '+x.result.fix)+'</li>').join('')+'</ul>';
@@ -1025,18 +1025,18 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
        const sentenceCheck=el('button','btn ghost','Cümlemi kontrol et');sentenceCheck.type='button';sentenceCheck.style.marginTop='8px';
        const sentenceFeedback=el('div','');sentenceFeedback.setAttribute('aria-live','polite');let sentenceRecorded=false;
        sentenceCheck.addEventListener('click',()=>{
-        const value=sentenceInput.value.trim(),tokens=value.split(/\\s+/).filter(Boolean),lower=value.toLocaleLowerCase('en-US'),word=entry.v.word.toLocaleLowerCase('en-US');
+        const value=sentenceInput.value.trim(),tokens=value.split(/\s+/).filter(Boolean),lower=value.toLocaleLowerCase('en-US'),word=entry.v.word.toLocaleLowerCase('en-US');
         let issue='';
         if(!value)issue='Önce kendi İngilizce cümleni yaz.';
         else if(!lower.includes(word))issue='Hedef kelime cümlende görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';
         else if(tokens.length<4)issue='Cümlen biraz kısa. En az dört kelime kullanarak düşünceni tamamla.';
         else if(!/^[A-Z]/.test(value))issue='Cümlenin ilk harfi büyük olmalı. Örneğin: “The…”, “I…” veya “My…”.';
         else if(!/[.!?]$/.test(value))issue='Tamamlanmış İngilizce cümlelerin sonuna nokta, soru işareti veya ünlem koy.';
-        else if(/\\bi\\s+is\\b/i.test(value))issue='“I” öznesiyle “is” kullanılmaz. “I am …” yapısını kullanmalısın.';
-        else if(/\\b(he|she|it)\\s+are\\b/i.test(value))issue='“He / She / It” ile “are” değil, “is” kullanılır.';
-        else if(/\\b(we|they|you)\\s+is\\b/i.test(value))issue='“We / They / You” özneleriyle “is” değil, “are” kullanılır.';
-        else if(/\\b(he|she|it)\\s+have\\b/i.test(value))issue='Geniş zamanda “He / She / It” ile genellikle “has” kullanılır; “have” değil.';
-        else if(/\\b(i|we|they|you)\\s+has\\b/i.test(value))issue='“I / We / They / You” özneleriyle “has” değil, “have” kullanılır.';
+        else if(/\bi\s+is\b/i.test(value))issue='“I” öznesiyle “is” kullanılmaz. “I am …” yapısını kullanmalısın.';
+        else if(/\b(he|she|it)\s+are\b/i.test(value))issue='“He / She / It” ile “are” değil, “is” kullanılır.';
+        else if(/\b(we|they|you)\s+is\b/i.test(value))issue='“We / They / You” özneleriyle “is” değil, “are” kullanılır.';
+        else if(/\b(he|she|it)\s+have\b/i.test(value))issue='Geniş zamanda “He / She / It” ile genellikle “has” kullanılır; “have” değil.';
+        else if(/\b(i|we|they|you)\s+has\b/i.test(value))issue='“I / We / They / You” özneleriyle “has” değil, “have” kullanılır.';
         if(issue){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Öğretmeninin notu: '+issue+' Düzelttikten sonra yeniden kontrol et.';return;}
         sentenceFeedback.className='feedback';sentenceFeedback.textContent='Güzel ilerleme! Hedef kelime cümlende ve temel yazım kontrolleri tamam. Bu çevrimdışı öğretmen yalnızca bazı yaygın hataları yakalayabilir; cümlenin tüm dilbilgisi ve anlam doğruluğunu kesin olarak onaylayamaz. Cümleni bir kez daha oku.';
         if(!sentenceRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Kendi cümlesini kurma',topic:'Hikâye cümle üretimi: '+entry.story.title+' · '+entry.v.word,level:entry.story.level});sentenceRecorded=true;}
