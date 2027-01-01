@@ -552,6 +552,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
    else{body.classList.add('show-home');return;}
    history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});
  }
+ window.openAppPage=go;
  document.querySelectorAll('.drawer-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);go(id);document.getElementById('closeMenu').click();}));
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();go('home');});
@@ -738,9 +739,9 @@ function renderLessons(){
    const content=document.getElementById('grammarTopicContent');
    content.replaceChildren();
    const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer menüsüne dön';
-   back.addEventListener('click',()=>{go('home');document.getElementById('openMenu').click();grammarMenuTopics.hidden=false;grammarMenuToggle.setAttribute('aria-expanded','true');});
+   back.addEventListener('click',()=>{window.openAppPage('home');document.getElementById('openMenu').click();grammarMenuTopics.hidden=false;grammarMenuToggle.setAttribute('aria-expanded','true');});
    content.append(back,openLesson(x));
-   go('grammar-topic-page');
+   window.openAppPage('grammar-topic-page');
    document.getElementById('closeMenu').click();
   });
   grammarMenuTopics.append(b);
