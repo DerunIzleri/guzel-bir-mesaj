@@ -951,22 +951,40 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
    return null;
   }).filter(Boolean);
   if(dueWords.length){
-   const review=el('div','card');review.append(el('h3','','Günü gelen kelime tekrarları'),el('p','muted small','Daha önce zorlandığın kelimeler tekrar zamanı geldiğinde burada görünür. Doğru cevap verdikçe sonraki tekrar aralığı uzar.'));
+   const review=el('div','card');review.append(el('h3','','Günü gelen kelime tekrarları'),el('p','muted small','Bu kez kelimeyi yalnızca anlamıyla değil, hikâyedeki cümle içinde de hatırlamaya çalış. Doğru cevap verdikçe tekrar aralığı uzar.'));
    const reviewState={};
    dueWords.forEach((entry,ri)=>{
-    const box=el('div','question');box.append(el('b','',(ri+1)+'. '+entry.v.word));
+    const box=el('div','question');
+    const target=entry.v.word;
+    let source='';
+    for(const paragraph of entry.story.paragraphs){
+     const at=paragraph.en.toLocaleLowerCase('en-US').indexOf(target.toLocaleLowerCase('en-US'));
+     if(at>=0){source=paragraph.en.slice(0,at)+'_____ '+paragraph.en.slice(at+target.length);break;}
+    }
+    const cloze=!!source;
+    box.append(el('b','',(ri+1)+'. '+(cloze?'Boşluğu doğru kelimeyle tamamla:':'Bu kelimenin doğru anlamını seç:')));
+    if(cloze)box.append(el('p','english',source));
     const distractors=[];
-    for(const s of stories)for(const v of s.vocabulary)if(v.meaning!==entry.v.meaning&&!distractors.includes(v.meaning))distractors.push(v.meaning);
-    const choices=[entry.v.meaning,...distractors.slice(0,2)];
+    for(const s of stories)for(const v of s.vocabulary){
+     const candidate=cloze?v.word:v.meaning;
+     if(candidate&&candidate!==(cloze?target:entry.v.meaning)&&!distractors.includes(candidate))distractors.push(candidate);
+    }
+    const correct=cloze?target:entry.v.meaning;
+    const pool=[correct,...distractors.slice(0,5)];
+    const options=pool.slice(0,3);
+    if(options.length<3)options.push(...(cloze?['consider','maintain','establish']:['önemli olmak','geliştirmek','kaçınmak']).filter(x=>!options.includes(x)).slice(0,3-options.length));
+    const shift=ri%options.length,rotated=options.slice(shift).concat(options.slice(0,shift));
     const choiceWrap=el('div','choices');
-    choices.forEach((meaning,oi)=>{const label=el('label','choice'),radio=document.createElement('input');radio.type='radio';radio.name='due-story-review-'+ri;radio.value=String(oi);radio.addEventListener('change',()=>reviewState[ri]=oi);label.append(radio,el('span','',meaning));choiceWrap.append(label);});
+    rotated.forEach((value,oi)=>{const label=el('label','choice'),radio=document.createElement('input');radio.type='radio';radio.name='due-story-review-'+ri;radio.value=String(oi);radio.addEventListener('change',()=>reviewState[ri]=oi);label.append(radio,el('span','',value));choiceWrap.append(label);});
+    const correctIndex=rotated.indexOf(correct);
     box.append(choiceWrap);review.append(box);
+    entry.reviewCorrectIndex=correctIndex;entry.reviewPrompt=cloze?source:null;
    });
    const feedback=el('p','feedback'),check=el('button','btn','Tekrarları kontrol et');check.type='button';check.addEventListener('click',()=>{
     const missing=dueWords.filter((x,i)=>reviewState[i]===undefined).length;
     if(missing){feedback.className='feedback bad';feedback.textContent=missing+' tekrar sorusunu henüz cevaplamadın.';return;}
     let score=0;
-    dueWords.forEach((entry,i)=>{const ok=reviewState[i]===0;if(ok)score++;window.EnglishLearning.record({correct:ok,skill:'Hikâye kelime bilgisi',topic:entry.item.topic,level:entry.story.level});});
+    dueWords.forEach((entry,i)=>{const ok=reviewState[i]===entry.reviewCorrectIndex;if(ok)score++;window.EnglishLearning.record({correct:ok,skill:'Hikâye kelime bilgisi',topic:entry.item.topic,level:entry.story.level});});
     feedback.className='feedback'+(score===dueWords.length?'':' bad');
     feedback.textContent='Tekrar sonucu: '+score+'/'+dueWords.length+'. '+(score===dueWords.length?'Harika! Bir sonraki tekrar aralığın uzatıldı.':'Yanlış yaptığın kelimeler yarın yeniden tekrar listesine alınacak.');
     check.disabled=true;
