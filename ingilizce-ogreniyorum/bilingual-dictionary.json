@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "1.2.0",
+  "version": 2,
   "status": "curated-core",
-  "entryCount": 600,
+  "entryCount": 758,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -7370,15 +7370,1920 @@
       "usage": "Kanıt veya gerekçeyle desteklenebilen düşünceyi anlatır."
     },
     {
-      "word": "supportationaryationalization",
+      "word": "achievement",
       "partOfSpeech": "noun",
-      "level": "C2",
+      "level": "B1",
       "meanings": [
-        "destekleme yaklaşımına dönüştürme"
+        "başarı",
+        "elde edilen sonuç"
       ],
-      "exampleEn": "This form is not standard English.",
-      "exampleTr": "Bu biçim standart İngilizce değildir.",
-      "usage": "Standart İngilizcede böyle bir kelime yoktur."
+      "exampleEn": "Graduating was a major achievement.",
+      "exampleTr": "Mezun olmak büyük bir başarıydı.",
+      "usage": "Çaba sonunda elde edilen önemli sonuçtur."
+    },
+    {
+      "word": "agency",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "ajans",
+        "kurum"
+      ],
+      "exampleEn": "She works for a travel agency.",
+      "exampleTr": "Bir seyahat acentesinde çalışıyor.",
+      "usage": "Belirli hizmet sunan kuruluş veya temsilcilik anlamına gelir."
+    },
+    {
+      "word": "agriculture",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "tarım"
+      ],
+      "exampleEn": "Agriculture is important to the region.",
+      "exampleTr": "Tarım bölge için önemlidir.",
+      "usage": "Ekin yetiştirme ve hayvancılık faaliyetlerinin genel adıdır."
+    },
+    {
+      "word": "analysis",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "analiz",
+        "çözümleme"
+      ],
+      "exampleEn": "The report includes a detailed analysis.",
+      "exampleTr": "Rapor ayrıntılı bir analiz içeriyor.",
+      "usage": "Bir konuyu parçalara ayırarak inceleme sürecidir."
+    },
+    {
+      "word": "announce",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "duyurmak",
+        "açıklamak"
+      ],
+      "exampleEn": "They announced the results yesterday.",
+      "exampleTr": "Sonuçları dün duyurdular.",
+      "usage": "Bilgiyi resmî veya herkese açık biçimde bildirmektir."
+    },
+    {
+      "word": "annual",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "yıllık",
+        "senelik"
+      ],
+      "exampleEn": "The annual meeting is in June.",
+      "exampleTr": "Yıllık toplantı haziranda.",
+      "usage": "Her yıl gerçekleşen olaylar için kullanılır."
+    },
+    {
+      "word": "anxiety",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "kaygı",
+        "endişe"
+      ],
+      "exampleEn": "Exams can cause anxiety.",
+      "exampleTr": "Sınavlar kaygıya neden olabilir.",
+      "usage": "Gelecekteki bir durumla ilgili yoğun endişeyi ifade eder."
+    },
+    {
+      "word": "apparent",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "açıkça görünen",
+        "belli"
+      ],
+      "exampleEn": "The reason soon became apparent.",
+      "exampleTr": "Nedeni kısa sürede belli oldu.",
+      "usage": "Bir şeyin görünür veya anlaşılır hâle geldiğini belirtir."
+    },
+    {
+      "word": "application",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "başvuru",
+        "uygulama"
+      ],
+      "exampleEn": "I submitted my job application.",
+      "exampleTr": "İş başvurumu gönderdim.",
+      "usage": "İş/okul başvurusu veya yazılım uygulaması anlamına gelebilir."
+    },
+    {
+      "word": "appoint",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "atamak",
+        "görevlendirmek"
+      ],
+      "exampleEn": "They appointed her as manager.",
+      "exampleTr": "Onu müdür olarak atadılar.",
+      "usage": "Bir kişiye resmî görev veya pozisyon vermektir."
+    },
+    {
+      "word": "approximately",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "yaklaşık olarak"
+      ],
+      "exampleEn": "The journey takes approximately two hours.",
+      "exampleTr": "Yolculuk yaklaşık iki saat sürüyor.",
+      "usage": "Kesin olmayan sayısal değerleri belirtir."
+    },
+    {
+      "word": "argument",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "tartışma",
+        "iddia",
+        "gerekçe"
+      ],
+      "exampleEn": "They had an argument about money.",
+      "exampleTr": "Para hakkında tartıştılar.",
+      "usage": "Anlaşmazlık veya bir görüşü destekleyen gerekçe anlamına gelir."
+    },
+    {
+      "word": "artificial",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "yapay",
+        "doğal olmayan"
+      ],
+      "exampleEn": "The flowers are artificial.",
+      "exampleTr": "Çiçekler yapay.",
+      "usage": "Doğal yollarla oluşmamış veya insan yapımı şeyleri niteler."
+    },
+    {
+      "word": "aspect",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "yön",
+        "bakış açısı",
+        "özellik"
+      ],
+      "exampleEn": "We discussed every aspect of the plan.",
+      "exampleTr": "Planın her yönünü tartıştık.",
+      "usage": "Bir konunun belirli bir tarafını anlatır."
+    },
+    {
+      "word": "assist",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "yardım etmek",
+        "destek olmak"
+      ],
+      "exampleEn": "A nurse assisted the doctor.",
+      "exampleTr": "Bir hemşire doktora yardım etti.",
+      "usage": "Help ile benzer; daha resmî bir kullanımdır."
+    },
+    {
+      "word": "assistance",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "yardım",
+        "destek"
+      ],
+      "exampleEn": "Thank you for your assistance.",
+      "exampleTr": "Yardımınız için teşekkür ederim.",
+      "usage": "Özellikle resmî bağlamlarda yardım anlamındadır."
+    },
+    {
+      "word": "authority",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "yetki",
+        "otorite",
+        "yetkili kurum"
+      ],
+      "exampleEn": "The local authority approved the plan.",
+      "exampleTr": "Yerel yönetim planı onayladı.",
+      "usage": "Karar verme gücü veya bu güce sahip kurum/kişidir."
+    },
+    {
+      "word": "automatic",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "otomatik",
+        "kendiliğinden"
+      ],
+      "exampleEn": "The doors open automatically.",
+      "exampleTr": "Kapılar otomatik olarak açılır.",
+      "usage": "İnsan müdahalesi olmadan gerçekleşen işlemleri niteler."
+    },
+    {
+      "word": "automatically",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "otomatik olarak",
+        "kendiliğinden"
+      ],
+      "exampleEn": "The file is saved automatically.",
+      "exampleTr": "Dosya otomatik olarak kaydedilir.",
+      "usage": "Bir eylemin otomatik biçimde gerçekleştiğini belirtir."
+    },
+    {
+      "word": "average",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ortalama"
+      ],
+      "exampleEn": "The average was higher this year.",
+      "exampleTr": "Ortalama bu yıl daha yüksekti.",
+      "usage": "Bir grup değerin genel/orta düzeyini ifade eder."
+    },
+    {
+      "word": "average",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "ortalama",
+        "vasat"
+      ],
+      "exampleEn": "He is an average student.",
+      "exampleTr": "O, ortalama bir öğrenci.",
+      "usage": "Bir grubun tipik düzeyinde olan şeyi niteler."
+    },
+    {
+      "word": "award",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ödül"
+      ],
+      "exampleEn": "She received an award for her work.",
+      "exampleTr": "Çalışması için ödül aldı.",
+      "usage": "Başarı nedeniyle verilen ödül veya unvandır."
+    },
+    {
+      "word": "award",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "ödül vermek",
+        "vermek"
+      ],
+      "exampleEn": "The school awarded him a prize.",
+      "exampleTr": "Okul ona ödül verdi.",
+      "usage": "Birine resmî olarak ödül veya hak vermektir."
+    },
+    {
+      "word": "awareness",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "farkındalık",
+        "bilinç"
+      ],
+      "exampleEn": "The campaign raises awareness of road safety.",
+      "exampleTr": "Kampanya trafik güvenliği konusunda farkındalık yaratıyor.",
+      "usage": "Bir konu hakkında bilgi sahibi olma durumudur."
+    },
+    {
+      "word": "basis",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "temel",
+        "dayanak"
+      ],
+      "exampleEn": "Trust is the basis of a good relationship.",
+      "exampleTr": "Güven, iyi bir ilişkinin temelidir.",
+      "usage": "Bir düşünce veya eylemin dayandığı temel. on a daily basis kalıbı da yaygındır."
+    },
+    {
+      "word": "colleague",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "iş arkadaşı",
+        "meslektaş"
+      ],
+      "exampleEn": "I discussed it with a colleague.",
+      "exampleTr": "Bunu bir iş arkadaşımla görüştüm.",
+      "usage": "Aynı iş yerinde veya meslekte çalışan kişidir."
+    },
+    {
+      "word": "commit",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "işlemek",
+        "adamak",
+        "taahhüt etmek"
+      ],
+      "exampleEn": "He committed a serious crime.",
+      "exampleTr": "Ciddi bir suç işledi.",
+      "usage": "commit a crime ve commit to a plan gibi farklı kalıpları vardır."
+    },
+    {
+      "word": "competition",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "yarışma",
+        "rekabet"
+      ],
+      "exampleEn": "She won the singing competition.",
+      "exampleTr": "Şarkı yarışmasını kazandı.",
+      "usage": "Birincilik için yarışma veya piyasadaki rekabet anlamındadır."
+    },
+    {
+      "word": "competitive",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "rekabetçi",
+        "yarışmacı"
+      ],
+      "exampleEn": "The market is highly competitive.",
+      "exampleTr": "Pazar oldukça rekabetçi.",
+      "usage": "Rekabetin yoğun olduğu ortam veya kişiyi niteler."
+    },
+    {
+      "word": "complex",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "karmaşık",
+        "çok yönlü"
+      ],
+      "exampleEn": "This is a complex problem.",
+      "exampleTr": "Bu karmaşık bir problem.",
+      "usage": "Birden fazla bağlantılı parçası olan, anlaşılması zor şeyler için kullanılır."
+    },
+    {
+      "word": "complexity",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "karmaşıklık"
+      ],
+      "exampleEn": "The project has many layers of complexity.",
+      "exampleTr": "Projenin birçok karmaşıklık katmanı var.",
+      "usage": "Bir şeyin karmaşık olma derecesidir."
+    },
+    {
+      "word": "confident",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "kendinden emin",
+        "özgüvenli"
+      ],
+      "exampleEn": "She feels confident about the interview.",
+      "exampleTr": "Mülakat konusunda kendine güveniyor.",
+      "usage": "Bir şeyi yapabileceğine inanma durumunu ifade eder."
+    },
+    {
+      "word": "consequence",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "sonuç",
+        "netice"
+      ],
+      "exampleEn": "Every decision has a consequence.",
+      "exampleTr": "Her kararın bir sonucu vardır.",
+      "usage": "Bir eylem veya kararın ardından ortaya çıkan sonuçtur."
+    },
+    {
+      "word": "consideration",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "dikkate alma",
+        "değerlendirme",
+        "özen"
+      ],
+      "exampleEn": "Your idea deserves careful consideration.",
+      "exampleTr": "Fikrin dikkatlice değerlendirilmesi gerekiyor.",
+      "usage": "Bir konuyu düşünme veya başkalarını gözetme anlamına gelir."
+    },
+    {
+      "word": "construct",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "inşa etmek",
+        "oluşturmak"
+      ],
+      "exampleEn": "They plan to construct a new bridge.",
+      "exampleTr": "Yeni bir köprü inşa etmeyi planlıyorlar.",
+      "usage": "Fiziksel yapı kurmak veya düşünce/cümle oluşturmak anlamına gelir."
+    },
+    {
+      "word": "construction",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "inşaat",
+        "yapı oluşturma"
+      ],
+      "exampleEn": "Road construction caused delays.",
+      "exampleTr": "Yol çalışması gecikmelere neden oldu.",
+      "usage": "Bina/yol yapım süreci; ayrıca dilde cümle yapısı anlamı vardır."
+    },
+    {
+      "word": "contemporary",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "çağdaş",
+        "günümüzden"
+      ],
+      "exampleEn": "The museum displays contemporary art.",
+      "exampleTr": "Müze çağdaş sanat sergiliyor.",
+      "usage": "Aynı döneme ait veya modern dönemi yansıtan şeyleri niteler."
+    },
+    {
+      "word": "cooperate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "iş birliği yapmak"
+      ],
+      "exampleEn": "The teams must cooperate.",
+      "exampleTr": "Ekipler iş birliği yapmalı.",
+      "usage": "Ortak bir amaç için birlikte çalışmayı ifade eder."
+    },
+    {
+      "word": "cooperation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "iş birliği"
+      ],
+      "exampleEn": "The project depends on cooperation.",
+      "exampleTr": "Proje iş birliğine bağlı.",
+      "usage": "Kişi veya kurumların birlikte çalışmasıdır."
+    },
+    {
+      "word": "critical",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "kritik",
+        "eleştirel",
+        "çok önemli"
+      ],
+      "exampleEn": "This is a critical stage of the process.",
+      "exampleTr": "Bu, sürecin kritik bir aşaması.",
+      "usage": "Bağlama göre hayati önemde veya değerlendirme/eleştiri içeren anlamına gelir."
+    },
+    {
+      "word": "criticism",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "eleştiri"
+      ],
+      "exampleEn": "The plan received criticism.",
+      "exampleTr": "Plan eleştiri aldı.",
+      "usage": "Bir şeyin eksik veya güçlü yanlarını değerlendiren yorumdur."
+    },
+    {
+      "word": "crucial",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "hayati",
+        "çok önemli"
+      ],
+      "exampleEn": "Timing is crucial to success.",
+      "exampleTr": "Zamanlama başarı için hayati önem taşır.",
+      "usage": "Sonucu belirleyen derecede önemli şeyleri niteler."
+    },
+    {
+      "word": "currency",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "para birimi",
+        "döviz"
+      ],
+      "exampleEn": "The euro is used in many countries.",
+      "exampleTr": "Avro birçok ülkede kullanılır.",
+      "usage": "Bir ülkede kullanılan para sistemi veya birimidir."
+    },
+    {
+      "word": "currently",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "şu anda",
+        "hâlihazırda"
+      ],
+      "exampleEn": "She is currently working abroad.",
+      "exampleTr": "Şu anda yurt dışında çalışıyor.",
+      "usage": "Şimdiki durumu anlatır; genellikle geniş zaman veya continuous ile görülür."
+    },
+    {
+      "word": "dedicate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "adamak",
+        "ithaf etmek"
+      ],
+      "exampleEn": "She dedicated her life to education.",
+      "exampleTr": "Hayatını eğitime adadı.",
+      "usage": "dedicate something to someone/something kalıbıyla kullanılır."
+    },
+    {
+      "word": "dedication",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "adanmışlık",
+        "özveri",
+        "ithaf"
+      ],
+      "exampleEn": "Success requires dedication.",
+      "exampleTr": "Başarı özveri gerektirir.",
+      "usage": "Bir amaç için sürekli ve kararlı çaba göstermektir."
+    },
+    {
+      "word": "description",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "açıklama",
+        "betimleme"
+      ],
+      "exampleEn": "Write a short description of the picture.",
+      "exampleTr": "Resmin kısa bir betimlemesini yaz.",
+      "usage": "Bir kişi veya şeyin özelliklerini sözle anlatmaktır."
+    },
+    {
+      "word": "development",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "gelişim",
+        "geliştirme"
+      ],
+      "exampleEn": "The development of the town was rapid.",
+      "exampleTr": "Kasabanın gelişimi hızlıydı.",
+      "usage": "Bir şeyin büyümesi, ilerlemesi veya geliştirilmesi sürecidir."
+    },
+    {
+      "word": "distribute",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "dağıtmak",
+        "paylaştırmak"
+      ],
+      "exampleEn": "They distribute food to families.",
+      "exampleTr": "Ailelere yiyecek dağıtıyorlar.",
+      "usage": "Bir şeyi kişiler veya yerlere paylaştırmaktır."
+    },
+    {
+      "word": "distribution",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "dağıtım",
+        "dağılım"
+      ],
+      "exampleEn": "The distribution of supplies took a week.",
+      "exampleTr": "Malzemelerin dağıtımı bir hafta sürdü.",
+      "usage": "Bir şeyin dağıtılma biçimi veya yayılımıdır."
+    },
+    {
+      "word": "domestic",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "ev içi",
+        "yerli",
+        "ülke içi"
+      ],
+      "exampleEn": "Domestic flights are cheaper.",
+      "exampleTr": "Yurt içi uçuşlar daha ucuz.",
+      "usage": "Evle veya bir ülkenin kendi iç işleriyle ilgili olabilir."
+    },
+    {
+      "word": "economic",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "ekonomik",
+        "ekonomiyle ilgili"
+      ],
+      "exampleEn": "The country faces economic challenges.",
+      "exampleTr": "Ülke ekonomik zorluklarla karşı karşıya.",
+      "usage": "Ekonomiyle ilgili konuları niteler; economical ile aynı değildir."
+    },
+    {
+      "word": "economical",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "tasarruflu",
+        "ekonomik"
+      ],
+      "exampleEn": "This car is economical to run.",
+      "exampleTr": "Bu arabayı kullanmak tasarruflu.",
+      "usage": "Az para, enerji veya kaynak tüketen şeyler için kullanılır."
+    },
+    {
+      "word": "economy",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ekonomi",
+        "tasarruf"
+      ],
+      "exampleEn": "The economy is growing slowly.",
+      "exampleTr": "Ekonomi yavaş büyüyor.",
+      "usage": "Bir ülkenin üretim, tüketim ve para sistemidir."
+    },
+    {
+      "word": "emerge",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "ortaya çıkmak",
+        "belirmek"
+      ],
+      "exampleEn": "New problems began to emerge.",
+      "exampleTr": "Yeni sorunlar ortaya çıkmaya başladı.",
+      "usage": "Daha önce görünmeyen bir şeyin belirginleşmesidir."
+    },
+    {
+      "word": "emphasize",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "vurgulamak",
+        "önemini belirtmek"
+      ],
+      "exampleEn": "I want to emphasize one point.",
+      "exampleTr": "Bir noktayı vurgulamak istiyorum.",
+      "usage": "Bir düşüncenin önemini özellikle belirtmektir."
+    },
+    {
+      "word": "employment",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "istihdam",
+        "iş"
+      ],
+      "exampleEn": "The company offers full-time employment.",
+      "exampleTr": "Şirket tam zamanlı iş olanağı sunuyor.",
+      "usage": "İş sahibi olma veya çalışan çalıştırma durumudur."
+    },
+    {
+      "word": "encounter",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "karşılaşmak",
+        "rastlamak"
+      ],
+      "exampleEn": "We encountered a problem.",
+      "exampleTr": "Bir sorunla karşılaştık.",
+      "usage": "Beklenmedik kişi, durum veya sorunla karşılaşmaktır."
+    },
+    {
+      "word": "engage",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "katılmak",
+        "ilgilenmek",
+        "meşgul etmek"
+      ],
+      "exampleEn": "Students should engage in discussion.",
+      "exampleTr": "Öğrenciler tartışmaya katılmalı.",
+      "usage": "engage in bir etkinliğe katılmak; engage with etkileşim kurmak anlamındadır."
+    },
+    {
+      "word": "engagement",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "katılım",
+        "bağlılık",
+        "söz/nişan"
+      ],
+      "exampleEn": "Student engagement is important.",
+      "exampleTr": "Öğrenci katılımı önemlidir.",
+      "usage": "Bağlama göre katılım, bağlılık veya evlilik sözü anlamına gelir."
+    },
+    {
+      "word": "enhance",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "geliştirmek",
+        "artırmak",
+        "iyileştirmek"
+      ],
+      "exampleEn": "Practice can enhance your skills.",
+      "exampleTr": "Pratik becerilerini geliştirebilir.",
+      "usage": "Var olan kaliteyi veya değeri artırmaktır."
+    },
+    {
+      "word": "enhancement",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "iyileştirme",
+        "geliştirme"
+      ],
+      "exampleEn": "The update includes several enhancements.",
+      "exampleTr": "Güncelleme birkaç iyileştirme içeriyor.",
+      "usage": "Bir şeyi daha iyi hâle getiren değişikliktir."
+    },
+    {
+      "word": "enormous",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "muazzam",
+        "çok büyük"
+      ],
+      "exampleEn": "They made an enormous effort.",
+      "exampleTr": "Muazzam bir çaba gösterdiler.",
+      "usage": "Boyut veya miktarın çok büyük olduğunu belirtir."
+    },
+    {
+      "word": "essential",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "temel",
+        "zorunlu",
+        "vazgeçilmez"
+      ],
+      "exampleEn": "Water is essential for life.",
+      "exampleTr": "Su yaşam için vazgeçilmezdir.",
+      "usage": "Olmadan bir şeyin mümkün olmadığı durumlarda kullanılır."
+    },
+    {
+      "word": "establishment",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "kuruluş",
+        "tesis",
+        "kurma"
+      ],
+      "exampleEn": "The establishment of the school took years.",
+      "exampleTr": "Okulun kurulması yıllar sürdü.",
+      "usage": "Bir kurumun kurulması veya kurumun kendisidir."
+    },
+    {
+      "word": "evaluate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "değerlendirmek"
+      ],
+      "exampleEn": "We need to evaluate the results.",
+      "exampleTr": "Sonuçları değerlendirmemiz gerekiyor.",
+      "usage": "Değer, kalite veya başarıyı ölçütlere göre incelemektir."
+    },
+    {
+      "word": "evaluation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "değerlendirme"
+      ],
+      "exampleEn": "The evaluation was fair.",
+      "exampleTr": "Değerlendirme adildi.",
+      "usage": "Bir şeyin niteliğini veya başarısını inceleme sürecidir."
+    },
+    {
+      "word": "eventually",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "sonunda",
+        "eninde sonunda"
+      ],
+      "exampleEn": "They eventually found a solution.",
+      "exampleTr": "Sonunda bir çözüm buldular.",
+      "usage": "Bir sürecin ardından gerçekleşen sonucu anlatır; finally ile benzer."
+    },
+    {
+      "word": "evident",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "açık",
+        "belirgin",
+        "bariz"
+      ],
+      "exampleEn": "It was evident that she was tired.",
+      "exampleTr": "Yorgun olduğu belliydi.",
+      "usage": "Kolayca fark edilen veya anlaşılan durumları niteler."
+    },
+    {
+      "word": "evolve",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "gelişmek",
+        "evrilmek"
+      ],
+      "exampleEn": "Languages evolve over time.",
+      "exampleTr": "Diller zamanla gelişir.",
+      "usage": "Zaman içinde kademeli değişim ve gelişimi anlatır."
+    },
+    {
+      "word": "evolution",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "evrim",
+        "gelişim"
+      ],
+      "exampleEn": "The evolution of technology is rapid.",
+      "exampleTr": "Teknolojinin gelişimi hızlıdır.",
+      "usage": "Zaman içinde kademeli değişim sürecidir."
+    },
+    {
+      "word": "examination",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "sınav",
+        "inceleme",
+        "muayene"
+      ],
+      "exampleEn": "The final examination is next week.",
+      "exampleTr": "Final sınavı gelecek hafta.",
+      "usage": "Bilgi ölçen sınav veya ayrıntılı inceleme anlamındadır."
+    },
+    {
+      "word": "exceptional",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "olağanüstü",
+        "istisnai"
+      ],
+      "exampleEn": "She showed exceptional talent.",
+      "exampleTr": "Olağanüstü yetenek gösterdi.",
+      "usage": "Normalden çok daha iyi veya alışılmadık olanı niteler."
+    },
+    {
+      "word": "excessive",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "aşırı",
+        "gereğinden fazla"
+      ],
+      "exampleEn": "Excessive noise can be harmful.",
+      "exampleTr": "Aşırı gürültü zararlı olabilir.",
+      "usage": "Uygun veya gerekli miktarı aşan şeyleri niteler."
+    },
+    {
+      "word": "existence",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "varoluş",
+        "mevcudiyet"
+      ],
+      "exampleEn": "The existence of life on other planets is debated.",
+      "exampleTr": "Diğer gezegenlerde yaşamın varlığı tartışılıyor.",
+      "usage": "Var olma durumu veya bir şeyin mevcut oluşudur."
+    },
+    {
+      "word": "explanation",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "açıklama",
+        "izah"
+      ],
+      "exampleEn": "Your explanation was very clear.",
+      "exampleTr": "Açıklaman çok netti.",
+      "usage": "Bir konuyu anlaşılır hâle getiren anlatımdır."
+    },
+    {
+      "word": "exposure",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "maruz kalma",
+        "sergileme"
+      ],
+      "exampleEn": "Long exposure to noise can affect hearing.",
+      "exampleTr": "Gürültüye uzun süre maruz kalmak işitmeyi etkileyebilir.",
+      "usage": "Bir etkiye maruz kalma veya görünürlük kazanma durumudur."
+    },
+    {
+      "word": "facilitate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "kolaylaştırmak",
+        "olanak sağlamak"
+      ],
+      "exampleEn": "Technology can facilitate communication.",
+      "exampleTr": "Teknoloji iletişimi kolaylaştırabilir.",
+      "usage": "Bir sürecin daha kolay ilerlemesini sağlamaktır."
+    },
+    {
+      "word": "facility",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "tesis",
+        "olanak",
+        "beceri"
+      ],
+      "exampleEn": "The sports facility is open to everyone.",
+      "exampleTr": "Spor tesisi herkese açık.",
+      "usage": "Hizmet sunan yer veya bir işi yapma kolaylığı/becerisi anlamına gelebilir."
+    },
+    {
+      "word": "familiarity",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "aşinalık",
+        "tanışıklık"
+      ],
+      "exampleEn": "Familiarity with the system takes time.",
+      "exampleTr": "Sisteme aşinalık zaman alır.",
+      "usage": "Bir şeyi tanıma ve ona alışık olma durumudur."
+    },
+    {
+      "word": "financial",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "mali",
+        "finansal"
+      ],
+      "exampleEn": "They need financial support.",
+      "exampleTr": "Mali desteğe ihtiyaçları var.",
+      "usage": "Para, gelir, gider ve finansla ilgili konuları niteler."
+    },
+    {
+      "word": "financially",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "mali açıdan",
+        "finansal olarak"
+      ],
+      "exampleEn": "The project is financially successful.",
+      "exampleTr": "Proje mali açıdan başarılı.",
+      "usage": "Bir durumun para yönünü belirtir."
+    },
+    {
+      "word": "flexibility",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "esneklik",
+        "uyum sağlayabilme"
+      ],
+      "exampleEn": "Flexibility is useful at work.",
+      "exampleTr": "İş hayatında esneklik yararlıdır.",
+      "usage": "Değişen koşullara uyum sağlayabilme niteliğidir."
+    },
+    {
+      "word": "frequent",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "sık",
+        "tekrarlanan"
+      ],
+      "exampleEn": "Frequent practice improves memory.",
+      "exampleTr": "Sık yapılan pratik hafızayı geliştirir.",
+      "usage": "Kısa aralıklarla tekrarlanan olayları niteler."
+    },
+    {
+      "word": "frequency",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "sıklık",
+        "frekans"
+      ],
+      "exampleEn": "The frequency of visits increased.",
+      "exampleTr": "Ziyaretlerin sıklığı arttı.",
+      "usage": "Bir olayın ne kadar sık gerçekleştiğini belirtir."
+    },
+    {
+      "word": "fulfil",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "yerine getirmek",
+        "gerçekleştirmek"
+      ],
+      "exampleEn": "She fulfilled her promise.",
+      "exampleTr": "Sözünü yerine getirdi.",
+      "usage": "Promise, duty, requirement gibi sözcüklerle kullanılır."
+    },
+    {
+      "word": "fulfilment",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "tatmin",
+        "yerine getirme"
+      ],
+      "exampleEn": "Helping others gives him fulfilment.",
+      "exampleTr": "Başkalarına yardım etmek ona tatmin duygusu veriyor.",
+      "usage": "Bir ihtiyacın veya görevin karşılanmasıdır."
+    },
+    {
+      "word": "fundamentally",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "temelde",
+        "esas itibarıyla"
+      ],
+      "exampleEn": "The two ideas are fundamentally different.",
+      "exampleTr": "İki fikir temelde farklı.",
+      "usage": "Bir konunun özünü veya temel niteliğini belirtir."
+    },
+    {
+      "word": "generation",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "nesil",
+        "üretim"
+      ],
+      "exampleEn": "The younger generation uses technology daily.",
+      "exampleTr": "Genç nesil teknolojiyi her gün kullanıyor.",
+      "usage": "Aynı dönemde doğan kişiler grubu veya üretme sürecidir."
+    },
+    {
+      "word": "genuine",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "gerçek",
+        "içten",
+        "samimi"
+      ],
+      "exampleEn": "She showed genuine interest.",
+      "exampleTr": "Gerçek bir ilgi gösterdi.",
+      "usage": "Sahte olmayan veya içten olan şeyler için kullanılır."
+    },
+    {
+      "word": "genuinely",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "gerçekten",
+        "içtenlikle"
+      ],
+      "exampleEn": "I am genuinely happy for you.",
+      "exampleTr": "Senin adına gerçekten mutluyum.",
+      "usage": "Duygu veya düşüncenin samimi olduğunu vurgular."
+    },
+    {
+      "word": "gradually",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "yavaş yavaş",
+        "kademeli olarak"
+      ],
+      "exampleEn": "The weather gradually improved.",
+      "exampleTr": "Hava yavaş yavaş düzeldi.",
+      "usage": "Bir değişimin aşama aşama gerçekleştiğini belirtir."
+    },
+    {
+      "word": "guideline",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "kılavuz",
+        "rehber ilke"
+      ],
+      "exampleEn": "Follow the safety guidelines.",
+      "exampleTr": "Güvenlik yönergelerine uyun.",
+      "usage": "Bir işi nasıl yapacağını gösteren genel kural veya tavsiyedir."
+    },
+    {
+      "word": "hesitate",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "tereddüt etmek",
+        "çekinmek"
+      ],
+      "exampleEn": "Do not hesitate to ask questions.",
+      "exampleTr": "Soru sormaktan çekinmeyin.",
+      "usage": "Karar vermekte gecikmek veya bir şeyi yapmaya çekinmektir."
+    },
+    {
+      "word": "hesitation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "tereddüt",
+        "çekinme"
+      ],
+      "exampleEn": "She answered without hesitation.",
+      "exampleTr": "Hiç tereddüt etmeden cevap verdi.",
+      "usage": "Kararsızlık veya eyleme geçmeden önce duraksamadır."
+    },
+    {
+      "word": "identity",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "kimlik",
+        "öz kimlik"
+      ],
+      "exampleEn": "The document proves his identity.",
+      "exampleTr": "Belge onun kimliğini kanıtlıyor.",
+      "usage": "Bir kişinin kim olduğunu gösteren özellik veya resmî bilgidir."
+    },
+    {
+      "word": "improvement",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "iyileşme",
+        "gelişme"
+      ],
+      "exampleEn": "There has been a clear improvement.",
+      "exampleTr": "Belirgin bir gelişme oldu.",
+      "usage": "Bir şeyin daha iyi hâle gelmesidir."
+    },
+    {
+      "word": "increasingly",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "giderek",
+        "gitgide"
+      ],
+      "exampleEn": "People are increasingly using online services.",
+      "exampleTr": "İnsanlar çevrim içi hizmetleri giderek daha fazla kullanıyor.",
+      "usage": "Bir durumun zamanla artan ölçüde gerçekleştiğini belirtir."
+    },
+    {
+      "word": "indication",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "belirti",
+        "işaret",
+        "gösterge"
+      ],
+      "exampleEn": "There is no indication of damage.",
+      "exampleTr": "Hasar belirtisi yok.",
+      "usage": "Bir durumun varlığını düşündüren işaret veya kanıttır."
+    },
+    {
+      "word": "inevitable",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "kaçınılmaz",
+        "önlenemez"
+      ],
+      "exampleEn": "Some changes are inevitable.",
+      "exampleTr": "Bazı değişiklikler kaçınılmazdır.",
+      "usage": "Engellenmesi mümkün olmayan olay veya sonuçları niteler."
+    },
+    {
+      "word": "inevitably",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "kaçınılmaz olarak"
+      ],
+      "exampleEn": "Prices inevitably change over time.",
+      "exampleTr": "Fiyatlar zamanla kaçınılmaz olarak değişir.",
+      "usage": "Bir sonucun önlenemeyeceğini ifade eder."
+    },
+    {
+      "word": "inform",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "bilgilendirmek",
+        "haber vermek"
+      ],
+      "exampleEn": "Please inform me of any changes.",
+      "exampleTr": "Lütfen değişikliklerden beni haberdar et.",
+      "usage": "Birine bilgi vermektir; inform someone about/of kullanılır."
+    },
+    {
+      "word": "information",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "bilgi"
+      ],
+      "exampleEn": "I need more information.",
+      "exampleTr": "Daha fazla bilgiye ihtiyacım var.",
+      "usage": "Sayılmayan isimdir; a/an ile kullanılmaz."
+    },
+    {
+      "word": "infrastructure",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "altyapı"
+      ],
+      "exampleEn": "The city needs better infrastructure.",
+      "exampleTr": "Şehrin daha iyi altyapıya ihtiyacı var.",
+      "usage": "Yol, su, enerji ve iletişim gibi temel sistemlerdir."
+    },
+    {
+      "word": "initially",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "başlangıçta",
+        "ilk başta"
+      ],
+      "exampleEn": "Initially, the task seemed difficult.",
+      "exampleTr": "Başlangıçta görev zor görünüyordu.",
+      "usage": "Bir sürecin ilk aşamasını belirtir."
+    },
+    {
+      "word": "interpretation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "yorum",
+        "yorumlama"
+      ],
+      "exampleEn": "There are different interpretations of the poem.",
+      "exampleTr": "Şiirin farklı yorumları var.",
+      "usage": "Bir bilgi veya metne verilen anlamdır."
+    },
+    {
+      "word": "investigation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "soruşturma",
+        "araştırma"
+      ],
+      "exampleEn": "The police started an investigation.",
+      "exampleTr": "Polis soruşturma başlattı.",
+      "usage": "Bir olayı veya sorunu gerçeği bulmak için inceleme sürecidir."
+    },
+    {
+      "word": "justify",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "haklı göstermek",
+        "gerekçelendirmek"
+      ],
+      "exampleEn": "Can you justify your decision?",
+      "exampleTr": "Kararını gerekçelendirebilir misin?",
+      "usage": "Bir kararın neden doğru veya gerekli olduğunu açıklamaktır."
+    },
+    {
+      "word": "justification",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "gerekçe",
+        "haklı çıkarma"
+      ],
+      "exampleEn": "There is no justification for the delay.",
+      "exampleTr": "Gecikme için bir gerekçe yok.",
+      "usage": "Bir eylemi veya kararı destekleyen neden/kanıttır."
+    },
+    {
+      "word": "limitation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "sınırlama",
+        "kısıt"
+      ],
+      "exampleEn": "Time is our main limitation.",
+      "exampleTr": "Zaman en büyük kısıtımız.",
+      "usage": "Bir şeyin yapabileceklerini veya kapsamını sınırlayan durumdur."
+    },
+    {
+      "word": "minority",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "azınlık",
+        "azınlık grubu"
+      ],
+      "exampleEn": "Only a minority opposed the plan.",
+      "exampleTr": "Planın karşısında yalnızca azınlık vardı.",
+      "usage": "Bir grubun daha küçük bölümüdür."
+    },
+    {
+      "word": "motivate",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "motive etmek",
+        "isteklendirmek"
+      ],
+      "exampleEn": "Good feedback can motivate learners.",
+      "exampleTr": "İyi geri bildirim öğrencileri motive edebilir.",
+      "usage": "Birini harekete geçmeye veya çaba göstermeye teşvik etmektir."
+    },
+    {
+      "word": "motivation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "motivasyon",
+        "güdü"
+      ],
+      "exampleEn": "Motivation helps us keep learning.",
+      "exampleTr": "Motivasyon öğrenmeye devam etmemize yardımcı olur.",
+      "usage": "Bir hedefe yönelik istek ve çabadır."
+    },
+    {
+      "word": "negotiate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "müzakere etmek",
+        "görüşmek"
+      ],
+      "exampleEn": "They negotiated a new contract.",
+      "exampleTr": "Yeni bir sözleşme için müzakere ettiler.",
+      "usage": "Anlaşmaya varmak için şartları görüşmektir."
+    },
+    {
+      "word": "negotiation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "müzakere",
+        "görüşme"
+      ],
+      "exampleEn": "The negotiation lasted all day.",
+      "exampleTr": "Müzakere bütün gün sürdü.",
+      "usage": "Tarafların anlaşma sağlamak için yaptığı görüşmedir."
+    },
+    {
+      "word": "obvious",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "açık",
+        "belli",
+        "bariz"
+      ],
+      "exampleEn": "The answer is obvious.",
+      "exampleTr": "Cevap açık.",
+      "usage": "Kolayca fark edilen veya anlaşılan şeyleri niteler."
+    },
+    {
+      "word": "obviously",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "açıkça",
+        "belli ki"
+      ],
+      "exampleEn": "Obviously, we need more time.",
+      "exampleTr": "Belli ki daha fazla zamana ihtiyacımız var.",
+      "usage": "Bir sonucun açık olduğunu vurgular."
+    },
+    {
+      "word": "occasion",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "fırsat",
+        "özel durum",
+        "vesile"
+      ],
+      "exampleEn": "It was a special occasion.",
+      "exampleTr": "Özel bir gündü.",
+      "usage": "Belirli bir olay, zaman veya özel durumdur."
+    },
+    {
+      "word": "opposition",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "karşı çıkma",
+        "muhalefet"
+      ],
+      "exampleEn": "The proposal faced strong opposition.",
+      "exampleTr": "Öneri güçlü bir muhalefetle karşılaştı.",
+      "usage": "Bir düşünce veya plana karşı durma; siyasette muhalefet."
+    },
+    {
+      "word": "organization",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "kuruluş",
+        "organizasyon",
+        "düzen"
+      ],
+      "exampleEn": "She works for an international organization.",
+      "exampleTr": "Uluslararası bir kuruluşta çalışıyor.",
+      "usage": "Kurum, planlı düzen veya örgütlenme anlamına gelir."
+    },
+    {
+      "word": "participation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "katılım"
+      ],
+      "exampleEn": "Student participation is encouraged.",
+      "exampleTr": "Öğrenci katılımı teşvik ediliyor.",
+      "usage": "Bir etkinlik veya sürece katılma durumudur."
+    },
+    {
+      "word": "perspective",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "bakış açısı",
+        "perspektif"
+      ],
+      "exampleEn": "Try to see it from her perspective.",
+      "exampleTr": "Olayı onun bakış açısından görmeye çalış.",
+      "usage": "Bir konuyu değerlendirme biçimi veya görüş açısıdır."
+    },
+    {
+      "word": "possibility",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "olasılık",
+        "imkân"
+      ],
+      "exampleEn": "There is a possibility of rain.",
+      "exampleTr": "Yağmur yağma ihtimali var.",
+      "usage": "Bir şeyin gerçekleşebilme ihtimalidir."
+    },
+    {
+      "word": "previously",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "önceden",
+        "daha önce"
+      ],
+      "exampleEn": "I had previously worked there.",
+      "exampleTr": "Daha önce orada çalışmıştım.",
+      "usage": "Şimdiki zamandan önceki bir dönemi belirtir."
+    },
+    {
+      "word": "professional",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "profesyonel",
+        "mesleki"
+      ],
+      "exampleEn": "She gave a professional response.",
+      "exampleTr": "Profesyonel bir yanıt verdi.",
+      "usage": "Meslek standartlarına uygun veya uzmanlık gerektiren şeyleri niteler."
+    },
+    {
+      "word": "professional",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "uzman",
+        "profesyonel"
+      ],
+      "exampleEn": "You should ask a medical professional.",
+      "exampleTr": "Bir sağlık uzmanına danışmalısın.",
+      "usage": "Bir alanda eğitimli ve ücret karşılığı çalışan uzmandır."
+    },
+    {
+      "word": "profession",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "meslek",
+        "uzmanlık alanı"
+      ],
+      "exampleEn": "Teaching is a rewarding profession.",
+      "exampleTr": "Öğretmenlik tatmin edici bir meslektir.",
+      "usage": "Özel eğitim veya beceri gerektiren iştir."
+    },
+    {
+      "word": "professionalism",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "profesyonellik",
+        "meslek ahlakı"
+      ],
+      "exampleEn": "Her professionalism impressed the team.",
+      "exampleTr": "Profesyonelliği ekibi etkiledi.",
+      "usage": "İşini yetkin, sorumlu ve etik biçimde yapma niteliğidir."
+    },
+    {
+      "word": "proportion",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "oran",
+        "nispet"
+      ],
+      "exampleEn": "A large proportion of students passed.",
+      "exampleTr": "Öğrencilerin büyük bir bölümü geçti.",
+      "usage": "Bir bütün içindeki pay veya miktar oranıdır."
+    },
+    {
+      "word": "proportionate",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "orantılı",
+        "ölçülü"
+      ],
+      "exampleEn": "The response should be proportionate to the problem.",
+      "exampleTr": "Tepki sorunla orantılı olmalı.",
+      "usage": "Bir şeyin büyüklüğünün veya şiddetinin başka bir şeye uygun olmasını anlatır."
+    },
+    {
+      "word": "psychological",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "psikolojik",
+        "ruhsal"
+      ],
+      "exampleEn": "Stress can have psychological effects.",
+      "exampleTr": "Stresin psikolojik etkileri olabilir.",
+      "usage": "Zihin, duygu ve davranışla ilgili konuları niteler."
+    },
+    {
+      "word": "psychology",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "psikoloji"
+      ],
+      "exampleEn": "She is studying psychology.",
+      "exampleTr": "Psikoloji okuyor.",
+      "usage": "Zihin ve davranışları inceleyen bilim dalıdır."
+    },
+    {
+      "word": "recognition",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "tanınma",
+        "fark etme",
+        "takdir"
+      ],
+      "exampleEn": "The team received recognition for its work.",
+      "exampleTr": "Ekip çalışması nedeniyle takdir gördü.",
+      "usage": "Birini/şeyi tanıma veya başarısını takdir etme anlamına gelir."
+    },
+    {
+      "word": "recommendation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "tavsiye",
+        "öneri"
+      ],
+      "exampleEn": "I followed your recommendation.",
+      "exampleTr": "Tavsiyene uydum.",
+      "usage": "Bir şeyin yapılmasını öneren görüş veya tavsiyedir."
+    },
+    {
+      "word": "relationship",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ilişki",
+        "bağlantı"
+      ],
+      "exampleEn": "They have a good working relationship.",
+      "exampleTr": "İyi bir iş ilişkileri var.",
+      "usage": "İnsanlar veya şeyler arasındaki bağdır."
+    },
+    {
+      "word": "representative",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "temsilci"
+      ],
+      "exampleEn": "A company representative called me.",
+      "exampleTr": "Bir şirket temsilcisi beni aradı.",
+      "usage": "Bir kişi veya kurumu temsil eden kişidir."
+    },
+    {
+      "word": "representative",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "temsili",
+        "temsil eden"
+      ],
+      "exampleEn": "This sample is representative of the group.",
+      "exampleTr": "Bu örnek grubu temsil ediyor.",
+      "usage": "Bir bütünün özelliklerini yansıtan örnek veya unsur için kullanılır."
+    },
+    {
+      "word": "significance",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "önem",
+        "anlam"
+      ],
+      "exampleEn": "We discussed the significance of the discovery.",
+      "exampleTr": "Keşfin önemini tartıştık.",
+      "usage": "Bir olayın veya şeyin taşıdığı önem ya da anlamdır."
+    },
+    {
+      "word": "solution",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "çözüm",
+        "çözelti"
+      ],
+      "exampleEn": "We found a solution to the problem.",
+      "exampleTr": "Soruna bir çözüm bulduk.",
+      "usage": "Sorunu gideren yöntem; kimyada çözelti anlamına da gelir."
+    },
+    {
+      "word": "source",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "kaynak",
+        "menşe"
+      ],
+      "exampleEn": "Always check the source of information.",
+      "exampleTr": "Bilginin kaynağını daima kontrol et.",
+      "usage": "Bilginin, malzemenin veya enerjinin geldiği yerdir."
+    },
+    {
+      "word": "transform",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "dönüştürmek",
+        "değiştirmek"
+      ],
+      "exampleEn": "Education can transform lives.",
+      "exampleTr": "Eğitim hayatları değiştirebilir.",
+      "usage": "Bir şeyi belirgin biçimde başka bir hâle getirmektir."
+    },
+    {
+      "word": "transformation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "dönüşüm",
+        "değişim"
+      ],
+      "exampleEn": "The city has undergone a major transformation.",
+      "exampleTr": "Şehir büyük bir dönüşüm geçirdi.",
+      "usage": "Bir şeyin biçim veya niteliğinin önemli ölçüde değişmesidir."
+    },
+    {
+      "word": "trend",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "eğilim",
+        "trend"
+      ],
+      "exampleEn": "This is a growing trend.",
+      "exampleTr": "Bu, büyüyen bir eğilim.",
+      "usage": "Zaman içinde yaygınlaşan yönelim veya gelişmedir."
+    },
+    {
+      "word": "typically",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "genellikle",
+        "tipik olarak"
+      ],
+      "exampleEn": "The service typically takes two days.",
+      "exampleTr": "Hizmet genellikle iki gün sürer.",
+      "usage": "Olağan veya beklenen durumu anlatır."
+    },
+    {
+      "word": "unique",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "eşsiz",
+        "benzersiz",
+        "kendine özgü"
+      ],
+      "exampleEn": "Every person is unique.",
+      "exampleTr": "Her insan kendine özgüdür.",
+      "usage": "Benzeri olmayan veya belirgin özellik taşıyan şeyler için kullanılır."
+    },
+    {
+      "word": "uniquely",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "benzersiz biçimde",
+        "kendine özgü olarak"
+      ],
+      "exampleEn": "The building is uniquely designed.",
+      "exampleTr": "Bina kendine özgü biçimde tasarlanmış.",
+      "usage": "Bir niteliğin yalnızca o şeye özgü olduğunu belirtir."
+    },
+    {
+      "word": "valid",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "geçerli",
+        "makul"
+      ],
+      "exampleEn": "Your ticket is still valid.",
+      "exampleTr": "Biletin hâlâ geçerli.",
+      "usage": "Kural, belge, gerekçe veya düşüncenin kabul edilebilir olduğunu belirtir."
+    },
+    {
+      "word": "validity",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "geçerlilik",
+        "doğruluk"
+      ],
+      "exampleEn": "We questioned the validity of the results.",
+      "exampleTr": "Sonuçların geçerliliğini sorguladık.",
+      "usage": "Bir şeyin doğru, sağlam veya kabul edilebilir olma niteliğidir."
+    },
+    {
+      "word": "variety",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "çeşitlilik",
+        "çeşit"
+      ],
+      "exampleEn": "The shop sells a variety of products.",
+      "exampleTr": "Mağaza çeşitli ürünler satıyor.",
+      "usage": "Farklı tür veya seçeneklerin bulunmasıdır."
+    },
+    {
+      "word": "visible",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "görünür",
+        "görülebilir"
+      ],
+      "exampleEn": "The stars are visible tonight.",
+      "exampleTr": "Yıldızlar bu gece görülebiliyor.",
+      "usage": "Gözle görülebilen veya fark edilebilen şeyleri niteler."
+    },
+    {
+      "word": "visibility",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "görünürlük",
+        "görüş mesafesi"
+      ],
+      "exampleEn": "Fog reduced visibility on the road.",
+      "exampleTr": "Sis yolda görüş mesafesini azalttı.",
+      "usage": "Görülme durumu veya çevrenin ne kadar net görülebildiğidir."
+    },
+    {
+      "word": "voluntary",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "gönüllü",
+        "isteğe bağlı"
+      ],
+      "exampleEn": "Participation is voluntary.",
+      "exampleTr": "Katılım gönüllülük esasına bağlı.",
+      "usage": "Zorunlu olmadan kişinin kendi isteğiyle yapılanı niteler."
+    },
+    {
+      "word": "volunteer",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "gönüllü"
+      ],
+      "exampleEn": "A volunteer helped at the event.",
+      "exampleTr": "Etkinlikte bir gönüllü yardım etti.",
+      "usage": "Ücret almadan isteyerek yardım eden kişidir."
+    },
+    {
+      "word": "volunteer",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "gönüllü olmak",
+        "gönüllü olarak yapmak"
+      ],
+      "exampleEn": "She volunteered to organize the event.",
+      "exampleTr": "Etkinliği düzenlemek için gönüllü oldu.",
+      "usage": "Bir işi isteyerek üstlenmek veya ücretsiz yardım sunmaktır."
+    },
+    {
+      "word": "voluntary",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "gönüllü olarak"
+      ],
+      "exampleEn": "The work is done voluntarily.",
+      "exampleTr": "İş gönüllü olarak yapılıyor.",
+      "usage": "Bir eylemin zorunluluk olmadan yapıldığını belirtir."
+    },
+    {
+      "word": "whereas",
+      "partOfSpeech": "conjunction",
+      "level": "B2",
+      "meanings": [
+        "oysa",
+        "halbuki",
+        "iken"
+      ],
+      "exampleEn": "I prefer tea, whereas my brother likes coffee.",
+      "exampleTr": "Ben çayı tercih ederim, oysa kardeşim kahveyi sever.",
+      "usage": "İki durum veya görüş arasındaki karşıtlığı gösterir."
+    },
+    {
+      "word": "widespread",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "yaygın",
+        "geniş çaplı"
+      ],
+      "exampleEn": "The problem is widespread.",
+      "exampleTr": "Sorun yaygın.",
+      "usage": "Çok sayıda yer veya kişide görülen durumları niteler."
+    },
+    {
+      "word": "withdraw",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "geri çekmek",
+        "çekilmek",
+        "para çekmek"
+      ],
+      "exampleEn": "He withdrew money from the bank.",
+      "exampleTr": "Bankadan para çekti.",
+      "usage": "Para çekmek, başvuruyu/teklifi geri almak veya bir yerden çekilmek anlamına gelir."
+    },
+    {
+      "word": "withdrawal",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "geri çekilme",
+        "para çekme",
+        "yoksunluk"
+      ],
+      "exampleEn": "The withdrawal of the offer surprised us.",
+      "exampleTr": "Teklifin geri çekilmesi bizi şaşırttı.",
+      "usage": "Bir şeyin geri alınması/çekilmesi; bankacılıkta para çekme."
     }
   ]
 }
