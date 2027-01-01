@@ -32,7 +32,16 @@ public class MainActivity extends Activity {
         // Keep Android's default window fitting: the WebView starts below the
         // status bar, so the fixed web header cannot collide with system icons.
         webView = new WebView(this);
+        // Android 15 enforces edge-to-edge for targetSdk 35. Apply the real
+        // status-bar inset to the WebView so the fixed HTML app bar starts
+        // below system icons instead of drawing underneath them.
+        webView.setOnApplyWindowInsetsListener((view, insets) -> {
+            int topInset = insets.getSystemWindowInsetTop();
+            view.setPadding(0, topInset, 0, 0);
+            return insets;
+        });
         setContentView(webView);
+        webView.requestApplyInsets();
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
