@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "1",
+  "version": "2",
   "stories": [
     {
       "id": "the-lost-key",
@@ -331,6 +331,192 @@
           ],
           "answer": 2,
           "why": "Mahalle bahçesi, insanları dinlemenin somut ve anlamlı değişim başlatabileceğini gösteriyor."
+        }
+      ]
+    },
+    {
+      "id": "the-quiet-archive",
+      "title": "The Quiet Archive",
+      "level": "C1",
+      "minutes": 6,
+      "summary": "Bir arşiv görevlisi, unutulmaya yüz tutmuş mahalle hikâyelerini yeniden görünür kılıyor.",
+      "paragraphs": [
+        {
+          "en": "When Elif accepted a temporary position at the municipal archive, she expected little more than a routine exercise in cataloguing. Instead, she encountered boxes of letters, photographs, and handwritten accounts that had never been properly examined.",
+          "tr": "Elif belediye arşivinde geçici bir görevi kabul ettiğinde, kataloglamadan ibaret rutin bir iş bekliyordu. Bunun yerine, daha önce gerektiği gibi incelenmemiş mektuplar, fotoğraflar ve el yazısıyla tutulmuş anlatılarla dolu kutularla karşılaştı."
+        },
+        {
+          "en": "The material documented the lives of ordinary residents whose contributions rarely appeared in official histories. Some accounts contradicted familiar versions of local events; others revealed how much of the town's identity had been shaped by people who had since been overlooked.",
+          "tr": "Bu malzeme, katkıları resmî tarihlerde nadiren yer bulan sıradan sakinlerin hayatlarını belgeliyordu. Bazı anlatılar yerel olayların bilinen yorumlarıyla çelişiyor, diğerleri ise kasabanın kimliğinin artık göz ardı edilmiş insanlar tarafından ne ölçüde şekillendirildiğini ortaya koyuyordu."
+        },
+        {
+          "en": "Elif resisted the temptation to present every document as definitive evidence. Memories could be selective, dates were sometimes uncertain, and a single letter could not establish the whole truth. She began cross-checking accounts against newspapers, council records, and interviews with surviving witnesses.",
+          "tr": "Elif her belgeyi kesin kanıt olarak sunma eğilimine karşı koydu. Anılar seçici olabilirdi, tarihler bazen belirsizdi ve tek bir mektup bütün gerçeği ortaya koyamazdı. Anlatıları gazeteler, belediye kayıtları ve hayatta olan tanıklarla yaptığı görüşmeler üzerinden karşılaştırmaya başladı."
+        },
+        {
+          "en": "The resulting exhibition was modest, but its impact exceeded expectations. Visitors recognised relatives in the photographs and contributed details that helped resolve several inconsistencies. The archive had become less a storehouse of documents than a place where public memory could be examined and enriched.",
+          "tr": "Ortaya çıkan sergi mütevazıydı ancak etkisi beklentileri aştı. Ziyaretçiler fotoğraflarda akrabalarını tanıdı ve bazı tutarsızlıkların giderilmesine yardımcı olan ayrıntılar paylaştı. Arşiv, belge deposu olmaktan çıkıp ortak hafızanın incelenip zenginleştirilebildiği bir yere dönüşmüştü."
+        },
+        {
+          "en": "Elif eventually realised that preserving the past was not simply a matter of keeping objects intact. It also required asking whose experiences had been recorded, whose had been excluded, and how confidently any community could claim to know its own history.",
+          "tr": "Elif sonunda geçmişi korumanın yalnızca nesneleri sağlam tutmak anlamına gelmediğini fark etti. Aynı zamanda kimin deneyimlerinin kayda geçirildiğini, kiminkilerin dışarıda bırakıldığını ve herhangi bir topluluğun kendi tarihini bildiğini ne kadar güvenle iddia edebileceğini sorgulamayı gerektiriyordu."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cataloguing",
+          "meaning": "kataloglama, sınıflandırma"
+        },
+        {
+          "word": "encounter",
+          "meaning": "karşılaşmak"
+        },
+        {
+          "word": "contradict",
+          "meaning": "çelişmek"
+        },
+        {
+          "word": "definitive",
+          "meaning": "kesin, nihai"
+        },
+        {
+          "word": "cross-check",
+          "meaning": "karşılaştırarak doğrulamak"
+        },
+        {
+          "word": "inconsistency",
+          "meaning": "tutarsızlık"
+        },
+        {
+          "word": "exclude",
+          "meaning": "dışarıda bırakmak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Elif question some documents instead of accepting them immediately?",
+          "options": [
+            "They were written in a foreign language",
+            "Personal memories and isolated records might be incomplete or uncertain",
+            "The archive prohibited historical research"
+          ],
+          "answer": 1,
+          "why": "Elif anıların seçici olabileceğini ve tek bir belgenin bütün gerçeği kanıtlayamayacağını biliyordu."
+        },
+        {
+          "q": "What changed after the exhibition opened?",
+          "options": [
+            "Visitors helped identify people and clarify inconsistencies",
+            "The archive stopped accepting documents",
+            "All disagreements about local history disappeared"
+          ],
+          "answer": 0,
+          "why": "Ziyaretçiler fotoğraflardaki kişileri tanıdı ve bazı tutarsızlıkları açıklayan bilgiler sundu."
+        },
+        {
+          "q": "What is the central idea of the story?",
+          "options": [
+            "Official records are always unreliable",
+            "Preserving history also means examining whose experiences are represented",
+            "Old photographs are more valuable than written records"
+          ],
+          "answer": 1,
+          "why": "Hikâye, tarihî hafızayı korurken hangi deneyimlerin kaydedildiğini ve hangilerinin dışarıda kaldığını sorgulamanın önemini anlatıyor."
+        }
+      ]
+    },
+    {
+      "id": "the-price-of-convenience",
+      "title": "The Price of Convenience",
+      "level": "C2",
+      "minutes": 7,
+      "summary": "Bir şehir, verimlilik uğruna görünmez hâle gelen bedelleri tartışıyor.",
+      "paragraphs": [
+        {
+          "en": "The proposal was presented as an uncomplicated triumph of efficiency: a network of automated services would reduce waiting times, streamline administration, and allow residents to complete routine tasks without speaking to a single official. Its advocates described the system as both inevitable and universally beneficial.",
+          "tr": "Öneri, verimliliğin tartışmasız bir zaferi olarak sunuldu: Otomatik hizmetler ağı bekleme sürelerini azaltacak, idari süreçleri kolaylaştıracak ve sakinlerin tek bir görevliyle konuşmadan rutin işlemlerini tamamlamasını sağlayacaktı. Savunucuları sistemi hem kaçınılmaz hem de herkes için yararlı olarak nitelendirdi."
+        },
+        {
+          "en": "Yet the language of convenience concealed a distributional question. Those with reliable internet access, confidence in digital interfaces, and the time to navigate unfamiliar procedures stood to benefit most. Others risked being recast as inefficient users rather than people confronting barriers the system had failed to anticipate.",
+          "tr": "Ne var ki kolaylık söylemi, faydaların kimlere dağıtılacağına ilişkin bir soruyu gizliyordu. Güvenilir internet erişimi, dijital arayüzleri kullanma özgüveni ve yabancı süreçleri öğrenmeye zamanı olanlar en fazla yararı sağlayacaktı. Diğerleri ise sistemin öngöremediği engellerle karşılaşan kişiler olarak değil, verimsiz kullanıcılar olarak yeniden tanımlanma riski taşıyordu."
+        },
+        {
+          "en": "At a public hearing, a librarian challenged the assumption that removing human contact necessarily constituted progress. She acknowledged that automation could relieve staff of repetitive work, but argued that efficiency should be assessed alongside accessibility, accountability, and the possibility of meaningful human assistance.",
+          "tr": "Halk toplantısında bir kütüphaneci, insan temasını ortadan kaldırmanın mutlaka ilerleme anlamına geldiği varsayımına itiraz etti. Otomasyonun çalışanları tekrarlanan işlerden kurtarabileceğini kabul etti; ancak verimliliğin erişilebilirlik, hesap verebilirlik ve anlamlı insan desteği olanağıyla birlikte değerlendirilmesi gerektiğini savundu."
+        },
+        {
+          "en": "Her intervention shifted the debate. Rather than rejecting technology outright, the council commissioned an independent assessment and proposed a hybrid model: digital services for those who preferred them, alongside staffed support and non-digital alternatives. The revised plan was more expensive, though arguably more resilient.",
+          "tr": "Onun müdahalesi tartışmanın yönünü değiştirdi. Belediye teknolojiyi bütünüyle reddetmek yerine bağımsız bir değerlendirme yaptırdı ve karma bir model önerdi: Dijital hizmetleri tercih edenler için çevrim içi işlemler, bunların yanında personel desteği ve dijital olmayan seçenekler. Gözden geçirilmiş plan daha pahalıydı ancak savunulabilir biçimde daha dayanıklıydı."
+        },
+        {
+          "en": "The episode exposed a familiar mistake in public policy: treating what can be measured as though it were the entirety of what matters. Shorter queues were quantifiable; the reassurance of speaking to a patient person was not. The city ultimately chose a less elegant solution, but one that acknowledged the complexity of the people it was meant to serve.",
+          "tr": "Bu olay, kamu politikalarında sık görülen bir hatayı açığa çıkardı: Ölçülebilen şeyleri önemli olan her şeymiş gibi ele almak. Daha kısa kuyruklar sayısal olarak ölçülebilirdi; sabırlı biriyle konuşmanın verdiği güven ise ölçülemiyordu. Şehir sonunda daha az gösterişli ama hizmet etmeyi amaçladığı insanların karmaşıklığını kabul eden bir çözümü seçti."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "streamline",
+          "meaning": "sadeleştirerek verimli hâle getirmek"
+        },
+        {
+          "word": "advocate",
+          "meaning": "savunmak; savunucu"
+        },
+        {
+          "word": "distributional",
+          "meaning": "dağılıma / paylaşım biçimine ilişkin"
+        },
+        {
+          "word": "recast",
+          "meaning": "yeniden tanımlamak, başka bir çerçeveye oturtmak"
+        },
+        {
+          "word": "constitute",
+          "meaning": "oluşturmak, teşkil etmek"
+        },
+        {
+          "word": "accountability",
+          "meaning": "hesap verebilirlik"
+        },
+        {
+          "word": "hybrid",
+          "meaning": "karma, melez"
+        },
+        {
+          "word": "quantifiable",
+          "meaning": "sayısal olarak ölçülebilir"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What concern does the librarian raise?",
+          "options": [
+            "Automation should be banned in every public service",
+            "Efficiency alone does not capture accessibility and human support",
+            "Digital systems are always more expensive"
+          ],
+          "answer": 1,
+          "why": "Kütüphaneci verimliliğin yanında erişilebilirlik, hesap verebilirlik ve insan desteğinin de değerlendirilmesi gerektiğini savunuyor."
+        },
+        {
+          "q": "Why does the council choose a hybrid model?",
+          "options": [
+            "To combine digital convenience with staffed and non-digital support",
+            "To avoid conducting an assessment",
+            "To make every resident use the same service"
+          ],
+          "answer": 0,
+          "why": "Karma model hem dijital hizmetleri hem de insan desteği ve alternatif yolları koruyor."
+        },
+        {
+          "q": "What does the final paragraph criticise?",
+          "options": [
+            "The use of public libraries",
+            "The belief that measurable outcomes represent everything that matters",
+            "The existence of waiting times"
+          ],
+          "answer": 1,
+          "why": "Metin, ölçülebilen sonuçları önemli olan her şeyle eş tutma hatasını eleştiriyor."
         }
       ]
     }
