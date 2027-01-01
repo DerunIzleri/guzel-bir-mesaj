@@ -16,6 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 
+// Web lesson content is served from the updated English-learning site.
 public class MainActivity extends Activity {
     private WebView webView;
     private FrameLayout root;
