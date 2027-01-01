@@ -1020,16 +1020,25 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
       function addPersonalSentencePractice(){
        if(sentencePracticeAdded)return;sentencePracticeAdded=true;
        const exercise=el('div','card');exercise.append(el('b','','Şimdi kelimeyi kendin kullan: '+entry.v.word));
-       exercise.append(el('p','muted small','Anlamı: '+entry.v.meaning+'. Bu kelimeyi kullanarak hikâyedekinden farklı, kendi İngilizce cümleni yaz. En az dört kelime kullan.'));
+       exercise.append(el('p','muted small','Anlamı: '+entry.v.meaning+'. Bu kelimeyi kullanarak hikâyedekinden farklı, kendi İngilizce cümleni yaz. Öğretmen önce kelimeyi ve cümle yapısını kontrol edecek; bir sorun bulursa düzeltmeni isteyecek.'));
        const sentenceInput=el('textarea','field');sentenceInput.rows=3;sentenceInput.placeholder='Write your own sentence…';sentenceInput.setAttribute('aria-label','Hedef kelimeyle kendi İngilizce cümlen');
        const sentenceCheck=el('button','btn ghost','Cümlemi kontrol et');sentenceCheck.type='button';sentenceCheck.style.marginTop='8px';
        const sentenceFeedback=el('div','');sentenceFeedback.setAttribute('aria-live','polite');let sentenceRecorded=false;
        sentenceCheck.addEventListener('click',()=>{
-        const value=sentenceInput.value.trim(),tokens=value.split(/\s+/).filter(Boolean),hasWord=value.toLocaleLowerCase('en-US').includes(entry.v.word.toLocaleLowerCase('en-US'));
-        if(!value){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Önce kendi İngilizce cümleni yaz.';return;}
-        if(!hasWord){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='“'+entry.v.word+'” kelimesi cümlende yok. Anlamını düşünerek cümlene ekle ve yeniden dene.';return;}
-        if(tokens.length<4){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Kelimeyi kullandın. Şimdi en az dört kelimelik, daha tamamlanmış bir cümle kur.';return;}
-        sentenceFeedback.className='feedback';sentenceFeedback.textContent='Güzel! Hedef kelimeyi yeterince uzun bir cümlede kullandın. Şimdi cümlenin anlamını, zamanını ve özne-fiil uyumunu gözden geçir. Bu çevrimdışı kontrol dilbilgisini kesin olarak değerlendiremez.';
+        const value=sentenceInput.value.trim(),tokens=value.split(/\\s+/).filter(Boolean),lower=value.toLocaleLowerCase('en-US'),word=entry.v.word.toLocaleLowerCase('en-US');
+        let issue='';
+        if(!value)issue='Önce kendi İngilizce cümleni yaz.';
+        else if(!lower.includes(word))issue='Hedef kelime cümlende görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';
+        else if(tokens.length<4)issue='Cümlen biraz kısa. En az dört kelime kullanarak düşünceni tamamla.';
+        else if(!/^[A-Z]/.test(value))issue='Cümlenin ilk harfi büyük olmalı. Örneğin: “The…”, “I…” veya “My…”.';
+        else if(!/[.!?]$/.test(value))issue='Tamamlanmış İngilizce cümlelerin sonuna nokta, soru işareti veya ünlem koy.';
+        else if(/\\bi\\s+is\\b/i.test(value))issue='“I” öznesiyle “is” kullanılmaz. “I am …” yapısını kullanmalısın.';
+        else if(/\\b(he|she|it)\\s+are\\b/i.test(value))issue='“He / She / It” ile “are” değil, “is” kullanılır.';
+        else if(/\\b(we|they|you)\\s+is\\b/i.test(value))issue='“We / They / You” özneleriyle “is” değil, “are” kullanılır.';
+        else if(/\\b(he|she|it)\\s+have\\b/i.test(value))issue='Geniş zamanda “He / She / It” ile genellikle “has” kullanılır; “have” değil.';
+        else if(/\\b(i|we|they|you)\\s+has\\b/i.test(value))issue='“I / We / They / You” özneleriyle “has” değil, “have” kullanılır.';
+        if(issue){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Öğretmeninin notu: '+issue+' Düzelttikten sonra yeniden kontrol et.';return;}
+        sentenceFeedback.className='feedback';sentenceFeedback.textContent='Güzel ilerleme! Hedef kelime cümlende ve temel yazım kontrolleri tamam. Bu çevrimdışı öğretmen yalnızca bazı yaygın hataları yakalayabilir; cümlenin tüm dilbilgisi ve anlam doğruluğunu kesin olarak onaylayamaz. Cümleni bir kez daha oku.';
         if(!sentenceRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Kendi cümlesini kurma',topic:'Hikâye cümle üretimi: '+entry.story.title+' · '+entry.v.word,level:entry.story.level});sentenceRecorded=true;}
        });
        exercise.append(sentenceInput,sentenceCheck,sentenceFeedback);retry.append(exercise);
