@@ -121,6 +121,22 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-view-switch-outside{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 10px;padding:11px 12px;border:1px solid #e4def3;border-radius:14px;background:#f8f6ff}
 .grammar-view-switch-outside button{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid #d9d0ee;border-radius:22px;background:#fff;color:#514095;font-family:inherit;font-size:13px;font-weight:700}
 .grammar-view-switch-outside button.active{background:#e9e2ff;border-color:#9078d7}
+\n
+/* Mobile-first single-column lesson: remove comparison controls and horizontal scrolling */
+.grammar-view-switch,.grammar-view-switch-outside{display:none!important}
+.grammar-lesson{display:block;width:100%;padding:14px;margin:12px 0 18px;border-radius:18px;box-sizing:border-box}
+.grammar-lesson-head{margin-bottom:14px;padding-bottom:12px}
+.grammar-layout-grid,.grammar-layout-scroll{display:flex!important;flex-direction:column!important;gap:11px!important;overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
+.grammar-layout-grid>*,.grammar-layout-scroll>*{width:100%!important;min-width:0!important;flex:none!important;margin:0!important;box-sizing:border-box}
+.grammar-lesson-section,.grammar-formula,.grammar-teacher-tip,.grammar-practice{padding:13px;border-radius:14px}
+.grammar-lesson-section h4,.grammar-practice h4{font-size:15px;margin-bottom:7px}
+.grammar-lesson-section>p,.grammar-teacher-tip p{font-size:13px;line-height:1.55}
+.grammar-example-list{display:flex;flex-direction:column;gap:7px}
+.grammar-example{padding:10px;gap:9px;border-radius:11px}
+.grammar-example strong{font-size:14px}.grammar-example p{font-size:12px;margin-top:2px}
+.grammar-formula strong{font-size:14px;overflow-wrap:anywhere}
+.grammar-choices{display:grid;grid-template-columns:1fr;gap:7px}
+.grammar-choice{width:100%;min-height:44px;text-align:left;padding:10px 13px;font-family:inherit;font-size:14px}
 \n/* İki ders yerleşimini ayrı ayrı karşılaştırma */
 .grammar-view-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .grammar-view-switch span{font-size:12px;color:#777187;font-weight:650;margin-right:2px}
@@ -712,14 +728,7 @@ function renderLessons(){
   b.classList.add('selected');b.setAttribute('aria-pressed','true');
   const detail=openLesson(x);
   if(detail){
-   const viewBar=document.createElement('div');viewBar.className='grammar-view-switch grammar-view-switch-outside';
-   const viewLabel=document.createElement('span');viewLabel.textContent='Ders görünümü';
-   const gridBtn=document.createElement('button');gridBtn.type='button';gridBtn.textContent='Yan yana';gridBtn.className='active';
-   const scrollBtn=document.createElement('button');scrollBtn.type='button';scrollBtn.textContent='Yatay kartlar';
-   const setView=(mode)=>{detail.querySelector('.grammar-layout-grid,.grammar-layout-scroll').className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
-   gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
-   viewBar.append(viewLabel,gridBtn,scrollBtn);
-   b.insertAdjacentElement('afterend',viewBar);viewBar.insertAdjacentElement('afterend',detail);
+   b.insertAdjacentElement('afterend',detail);
    detail.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
  });
