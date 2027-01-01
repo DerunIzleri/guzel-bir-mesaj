@@ -1,0 +1,725 @@
+{
+  "title": "İngilizce–Türkçe Çekirdek Sözlük",
+  "version": "1.0.0",
+  "status": "curated-core",
+  "entryCount": 65,
+  "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
+  "entries": [
+    {
+      "word": "ability",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "yetenek",
+        "beceri"
+      ],
+      "exampleEn": "She has the ability to learn quickly.",
+      "exampleTr": "Hızlı öğrenme yeteneği var."
+    },
+    {
+      "word": "accept",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "kabul etmek"
+      ],
+      "exampleEn": "I accept your suggestion.",
+      "exampleTr": "Önerini kabul ediyorum."
+    },
+    {
+      "word": "account",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "hesap",
+        "müşteri hesabı"
+      ],
+      "exampleEn": "Please check your account.",
+      "exampleTr": "Lütfen hesabını kontrol et."
+    },
+    {
+      "word": "achieve",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "başarmak",
+        "elde etmek"
+      ],
+      "exampleEn": "You can achieve your goals.",
+      "exampleTr": "Hedeflerine ulaşabilirsin."
+    },
+    {
+      "word": "advice",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "tavsiye",
+        "öğüt"
+      ],
+      "exampleEn": "Can I give you some advice?",
+      "exampleTr": "Sana bir tavsiye verebilir miyim?"
+    },
+    {
+      "word": "affect",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "etkilemek"
+      ],
+      "exampleEn": "The weather can affect your mood.",
+      "exampleTr": "Hava durumu ruh hâlini etkileyebilir."
+    },
+    {
+      "word": "allow",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "izin vermek",
+        "olanak tanımak"
+      ],
+      "exampleEn": "They do not allow smoking here.",
+      "exampleTr": "Burada sigara içilmesine izin verilmiyor."
+    },
+    {
+      "word": "although",
+      "partOfSpeech": "conjunction",
+      "level": "B1",
+      "meanings": [
+        "-mesine rağmen",
+        "her ne kadar"
+      ],
+      "exampleEn": "Although it was late, we continued.",
+      "exampleTr": "Geç olmasına rağmen devam ettik."
+    },
+    {
+      "word": "amount",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "miktar",
+        "tutar"
+      ],
+      "exampleEn": "The amount is correct.",
+      "exampleTr": "Miktar doğru."
+    },
+    {
+      "word": "appear",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "görünmek",
+        "ortaya çıkmak"
+      ],
+      "exampleEn": "A message appeared on the screen.",
+      "exampleTr": "Ekranda bir mesaj belirdi."
+    },
+    {
+      "word": "apply",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "başvurmak",
+        "uygulamak"
+      ],
+      "exampleEn": "I want to apply for the job.",
+      "exampleTr": "İşe başvurmak istiyorum."
+    },
+    {
+      "word": "available",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "mevcut",
+        "uygun",
+        "erişilebilir"
+      ],
+      "exampleEn": "Is this room available?",
+      "exampleTr": "Bu oda müsait mi?"
+    },
+    {
+      "word": "avoid",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "kaçınmak",
+        "önlemek"
+      ],
+      "exampleEn": "Try to avoid common mistakes.",
+      "exampleTr": "Yaygın hatalardan kaçınmaya çalış."
+    },
+    {
+      "word": "behavior",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "davranış"
+      ],
+      "exampleEn": "His behavior was polite.",
+      "exampleTr": "Davranışı kibardı."
+    },
+    {
+      "word": "benefit",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "fayda",
+        "yarar",
+        "yarar sağlamak"
+      ],
+      "exampleEn": "Regular practice has many benefits.",
+      "exampleTr": "Düzenli çalışmanın birçok faydası vardır."
+    },
+    {
+      "word": "careful",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "dikkatli",
+        "özenli"
+      ],
+      "exampleEn": "Be careful with this file.",
+      "exampleTr": "Bu dosyayı kullanırken dikkatli ol."
+    },
+    {
+      "word": "cause",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "neden",
+        "sebep olmak"
+      ],
+      "exampleEn": "What caused the problem?",
+      "exampleTr": "Soruna ne sebep oldu?"
+    },
+    {
+      "word": "change",
+      "partOfSpeech": "noun/verb",
+      "level": "A1",
+      "meanings": [
+        "değişim",
+        "değiştirmek",
+        "değişmek"
+      ],
+      "exampleEn": "Things can change quickly.",
+      "exampleTr": "İşler hızla değişebilir."
+    },
+    {
+      "word": "choose",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "seçmek"
+      ],
+      "exampleEn": "Choose the correct answer.",
+      "exampleTr": "Doğru cevabı seç."
+    },
+    {
+      "word": "clear",
+      "partOfSpeech": "adjective/verb",
+      "level": "A2",
+      "meanings": [
+        "açık",
+        "net",
+        "temizlemek"
+      ],
+      "exampleEn": "Your explanation is clear.",
+      "exampleTr": "Açıklaman net."
+    },
+    {
+      "word": "common",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "yaygın",
+        "ortak"
+      ],
+      "exampleEn": "This is a common question.",
+      "exampleTr": "Bu yaygın bir soru."
+    },
+    {
+      "word": "compare",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "karşılaştırmak"
+      ],
+      "exampleEn": "Compare the two sentences.",
+      "exampleTr": "İki cümleyi karşılaştır."
+    },
+    {
+      "word": "complete",
+      "partOfSpeech": "adjective/verb",
+      "level": "A2",
+      "meanings": [
+        "tam",
+        "eksiksiz",
+        "tamamlamak"
+      ],
+      "exampleEn": "Please complete the form.",
+      "exampleTr": "Lütfen formu tamamla."
+    },
+    {
+      "word": "consider",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "düşünmek",
+        "değerlendirmek"
+      ],
+      "exampleEn": "We should consider another option.",
+      "exampleTr": "Başka bir seçeneği değerlendirmeliyiz."
+    },
+    {
+      "word": "continue",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "devam etmek",
+        "sürdürmek"
+      ],
+      "exampleEn": "Please continue reading.",
+      "exampleTr": "Lütfen okumaya devam et."
+    },
+    {
+      "word": "create",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "oluşturmak",
+        "yaratmak"
+      ],
+      "exampleEn": "They create useful tools.",
+      "exampleTr": "Yararlı araçlar oluşturuyorlar."
+    },
+    {
+      "word": "decision",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "karar"
+      ],
+      "exampleEn": "It was a difficult decision.",
+      "exampleTr": "Zor bir karardı."
+    },
+    {
+      "word": "develop",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "geliştirmek",
+        "gelişmek"
+      ],
+      "exampleEn": "We need to develop this skill.",
+      "exampleTr": "Bu beceriyi geliştirmemiz gerekiyor."
+    },
+    {
+      "word": "difference",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "fark",
+        "farklılık"
+      ],
+      "exampleEn": "What is the difference?",
+      "exampleTr": "Aradaki fark nedir?"
+    },
+    {
+      "word": "effective",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "etkili",
+        "verimli"
+      ],
+      "exampleEn": "This is an effective method.",
+      "exampleTr": "Bu etkili bir yöntem."
+    },
+    {
+      "word": "effort",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "çaba",
+        "gayret"
+      ],
+      "exampleEn": "Your effort matters.",
+      "exampleTr": "Çaban önemli."
+    },
+    {
+      "word": "environment",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "çevre",
+        "ortam"
+      ],
+      "exampleEn": "We should protect the environment.",
+      "exampleTr": "Çevreyi korumalıyız."
+    },
+    {
+      "word": "especially",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "özellikle"
+      ],
+      "exampleEn": "I enjoy reading, especially history.",
+      "exampleTr": "Okumaktan, özellikle tarihten hoşlanırım."
+    },
+    {
+      "word": "explain",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "açıklamak",
+        "izah etmek"
+      ],
+      "exampleEn": "Could you explain this rule?",
+      "exampleTr": "Bu kuralı açıklayabilir misin?"
+    },
+    {
+      "word": "experience",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "deneyim",
+        "tecrübe",
+        "deneyimlemek"
+      ],
+      "exampleEn": "It was a useful experience.",
+      "exampleTr": "Yararlı bir deneyimdi."
+    },
+    {
+      "word": "familiar",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "tanıdık",
+        "aşina"
+      ],
+      "exampleEn": "This word looks familiar.",
+      "exampleTr": "Bu kelime tanıdık geliyor."
+    },
+    {
+      "word": "feature",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "özellik",
+        "nitelik"
+      ],
+      "exampleEn": "This feature is useful.",
+      "exampleTr": "Bu özellik yararlı."
+    },
+    {
+      "word": "focus",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "odak",
+        "odaklanmak"
+      ],
+      "exampleEn": "Please focus on the main idea.",
+      "exampleTr": "Lütfen ana fikre odaklan."
+    },
+    {
+      "word": "goal",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "hedef",
+        "amaç"
+      ],
+      "exampleEn": "My goal is to speak English.",
+      "exampleTr": "Hedefim İngilizce konuşmak."
+    },
+    {
+      "word": "improve",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "geliştirmek",
+        "iyileştirmek"
+      ],
+      "exampleEn": "Practice helps you improve.",
+      "exampleTr": "Pratik yapmak gelişmene yardımcı olur."
+    },
+    {
+      "word": "include",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "içermek",
+        "dahil etmek"
+      ],
+      "exampleEn": "The price includes breakfast.",
+      "exampleTr": "Fiyata kahvaltı dahildir."
+    },
+    {
+      "word": "increase",
+      "partOfSpeech": "verb/noun",
+      "level": "A2",
+      "meanings": [
+        "artırmak",
+        "artış"
+      ],
+      "exampleEn": "We need to increase accuracy.",
+      "exampleTr": "Doğruluğu artırmamız gerekiyor."
+    },
+    {
+      "word": "issue",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "konu",
+        "sorun",
+        "mesele"
+      ],
+      "exampleEn": "We need to discuss this issue.",
+      "exampleTr": "Bu konuyu tartışmamız gerekiyor."
+    },
+    {
+      "word": "knowledge",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "bilgi",
+        "bilgi birikimi"
+      ],
+      "exampleEn": "Knowledge grows with practice.",
+      "exampleTr": "Bilgi pratikle gelişir."
+    },
+    {
+      "word": "likely",
+      "partOfSpeech": "adjective/adverb",
+      "level": "B1",
+      "meanings": [
+        "muhtemel",
+        "olası",
+        "büyük olasılıkla"
+      ],
+      "exampleEn": "It is likely to rain.",
+      "exampleTr": "Yağmur yağması muhtemel."
+    },
+    {
+      "word": "manage",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "yönetmek",
+        "başarmak",
+        "idare etmek"
+      ],
+      "exampleEn": "She manages a small team.",
+      "exampleTr": "Küçük bir ekibi yönetiyor."
+    },
+    {
+      "word": "necessary",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "gerekli",
+        "zorunlu"
+      ],
+      "exampleEn": "Is it necessary?",
+      "exampleTr": "Bu gerekli mi?"
+    },
+    {
+      "word": "notice",
+      "partOfSpeech": "verb/noun",
+      "level": "A2",
+      "meanings": [
+        "fark etmek",
+        "bildirim",
+        "duyuru"
+      ],
+      "exampleEn": "Did you notice the mistake?",
+      "exampleTr": "Hatayı fark ettin mi?"
+    },
+    {
+      "word": "opportunity",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "fırsat",
+        "olanak"
+      ],
+      "exampleEn": "This is a great opportunity.",
+      "exampleTr": "Bu harika bir fırsat."
+    },
+    {
+      "word": "perhaps",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "belki",
+        "belki de"
+      ],
+      "exampleEn": "Perhaps we can try again.",
+      "exampleTr": "Belki yeniden deneyebiliriz."
+    },
+    {
+      "word": "provide",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "sağlamak",
+        "sunmak"
+      ],
+      "exampleEn": "The course provides useful examples.",
+      "exampleTr": "Kurs yararlı örnekler sunuyor."
+    },
+    {
+      "word": "purpose",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "amaç",
+        "maksat"
+      ],
+      "exampleEn": "What is the purpose of this task?",
+      "exampleTr": "Bu görevin amacı nedir?"
+    },
+    {
+      "word": "receive",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "almak",
+        "teslim almak"
+      ],
+      "exampleEn": "I received your message.",
+      "exampleTr": "Mesajını aldım."
+    },
+    {
+      "word": "reliable",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "güvenilir"
+      ],
+      "exampleEn": "We need reliable information.",
+      "exampleTr": "Güvenilir bilgiye ihtiyacımız var."
+    },
+    {
+      "word": "require",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "gerektirmek",
+        "ihtiyaç duymak"
+      ],
+      "exampleEn": "This task requires patience.",
+      "exampleTr": "Bu görev sabır gerektirir."
+    },
+    {
+      "word": "result",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "sonuç",
+        "sonuçlanmak"
+      ],
+      "exampleEn": "The result was surprising.",
+      "exampleTr": "Sonuç şaşırtıcıydı."
+    },
+    {
+      "word": "similar",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "benzer"
+      ],
+      "exampleEn": "These words have similar meanings.",
+      "exampleTr": "Bu kelimelerin anlamları benzer."
+    },
+    {
+      "word": "suggest",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "önermek",
+        "teklif etmek"
+      ],
+      "exampleEn": "I suggest taking a short break.",
+      "exampleTr": "Kısa bir mola vermeyi öneriyorum."
+    },
+    {
+      "word": "support",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "destek",
+        "desteklemek"
+      ],
+      "exampleEn": "Thank you for your support.",
+      "exampleTr": "Desteğin için teşekkür ederim."
+    },
+    {
+      "word": "though",
+      "partOfSpeech": "conjunction/adverb",
+      "level": "B1",
+      "meanings": [
+        "-mesine rağmen",
+        "gerçi",
+        "yine de"
+      ],
+      "exampleEn": "It was difficult. I enjoyed it, though.",
+      "exampleTr": "Zordu. Yine de hoşuma gitti."
+    },
+    {
+      "word": "understand",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "anlamak"
+      ],
+      "exampleEn": "I understand the question.",
+      "exampleTr": "Soruyu anlıyorum."
+    },
+    {
+      "word": "useful",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "yararlı",
+        "kullanışlı"
+      ],
+      "exampleEn": "This is a useful example.",
+      "exampleTr": "Bu yararlı bir örnek."
+    },
+    {
+      "word": "value",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "değer",
+        "değer vermek"
+      ],
+      "exampleEn": "We value your feedback.",
+      "exampleTr": "Geri bildiriminize değer veriyoruz."
+    },
+    {
+      "word": "whether",
+      "partOfSpeech": "conjunction",
+      "level": "B1",
+      "meanings": [
+        "olup olmadığını",
+        "-ip -mediğini"
+      ],
+      "exampleEn": "I do not know whether he is coming.",
+      "exampleTr": "Onun gelip gelmeyeceğini bilmiyorum."
+    },
+    {
+      "word": "within",
+      "partOfSpeech": "preposition/adverb",
+      "level": "B1",
+      "meanings": [
+        "içinde",
+        "dahilinde"
+      ],
+      "exampleEn": "Please reply within two days.",
+      "exampleTr": "Lütfen iki gün içinde cevap ver."
+    }
+  ]
+}
