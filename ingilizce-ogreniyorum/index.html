@@ -316,7 +316,7 @@ $('knowWord').addEventListener('click',()=>{data.knownWords=Array.isArray(data.k
 // Bugünkü ders: yazılı cevapları kontrol et, yalnızca gerçekten tamamlanan adımları kabul et.
 const knownWordSet=new Set(words.map(w=>String(w[0]||'').toLowerCase().trim()));
 $('checkRecall').addEventListener('click',()=>{
- const entered=$('recallWords').value.toLowerCase().split(/[\\s,;]+/).map(x=>x.trim()).filter(Boolean);
+ const entered=$('recallWords').value.toLowerCase().split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);
  const unique=[...new Set(entered)];
  const known=unique.filter(w=>knownWordSet.has(w));
  const unknown=unique.filter(w=>!knownWordSet.has(w));
@@ -333,8 +333,8 @@ $('checkBe').addEventListener('click',()=>{
  $('beDone').checked=!!ok;$('beDone').disabled=!ok;
 });
 $('checkSentences').addEventListener('click',()=>{
- const lines=$('mySentences').value.split(/[\\n.!?]+/).map(x=>x.trim()).filter(Boolean);
- const checks=[/^i am\\b/i,/^i live\\b/i,/^i like\\b/i];
+ const lines=$('mySentences').value.split(/[\n.!?]+/).map(x=>x.trim()).filter(Boolean);
+ const checks=[/^i am\b/i,/^i live\b/i,/^i like\b/i];
  const hits=checks.map(re=>lines.some(line=>re.test(line)));
  $('sentenceFeedback').className='feedback '+(hits.every(Boolean)?'':'bad');
  $('sentenceFeedback').textContent=hits.every(Boolean)?'Üç kalıbı da kullandın. Güzel çalışma!':'Eksik kalıplar: '+['I am…','I live…','I like…'].filter((x,i)=>!hits[i]).join(', ')+'. Her biriyle bir cümle yaz.';
