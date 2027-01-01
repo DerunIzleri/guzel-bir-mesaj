@@ -782,14 +782,14 @@ updateChat();
 const KEY='ingilizce-ogreniyorum-learning-core-v1';
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const INTERVALS=[1,3,7,14,30,60];
-const fresh=()=>({version:1,targetLevel:'A1',adaptiveLevel:'A1',attempts:0,skills:{},topics:{},review:[],history:[],lastStudyDate:''});
+const fresh=()=>({version:2,targetLevel:'A1',adaptiveLevel:'A1',attempts:0,skills:{},topics:{},review:[],history:[],daily:{},lastStudyDate:''});
 let state=fresh();
 try{
  const old=JSON.parse(localStorage.getItem(KEY)||'null');
- if(old&&old.version===1)state={...fresh(),...old,skills:old.skills||{},topics:old.topics||{},review:Array.isArray(old.review)?old.review:[],history:Array.isArray(old.history)?old.history:[]};
+ if(old&&(old.version===1||old.version===2))state={...fresh(),...old,version:2,skills:old.skills||{},topics:old.topics||{},review:Array.isArray(old.review)?old.review:[],history:Array.isArray(old.history)?old.history:[],daily:old.daily||{}};
 }catch(_){}
 const rank=l=>Math.max(0,LEVELS.indexOf(l));
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Öğrenme verisi kaydedilemedi',e);}}
 function clean(s){return String(s||'').trim().slice(0,240);}
 function record(result){
@@ -806,6 +806,7 @@ function record(result){
    else state.review.push({topic,skill,stage:0,due:now+86400000,lastResult:'wrong'});
  }
  state.attempts++;state.lastStudyDate=today();
+ const day=state.daily[state.lastStudyDate]||(state.daily[state.lastStudyDate]={attempts:0,correct:0,wrong:0});day.attempts++;day[ok?'correct':'wrong']++;
  state.history.push({at:now,correct:ok,skill,topic,level});
  if(state.history.length>1200)state.history=state.history.slice(-1200);
  adapt();persist();window.dispatchEvent(new CustomEvent('english-learning-updated',{detail:summary()}));
@@ -824,8 +825,10 @@ function summary(){
  return {targetLevel:state.targetLevel,adaptiveLevel:state.adaptiveLevel,attempts:state.attempts,accuracy:total?Math.round(correct/total*100):0,dueReviews:state.review.filter(x=>x.due<=Date.now()).length,skills:state.skills,topics:state.topics};
 }
 function dueReviews(){return state.review.filter(x=>x.due<=Date.now()).sort((a,b)=>a.due-b.due).map(x=>({...x}));}
-function exportData(){return JSON.stringify(state,null,2);}
-window.EnglishLearning={record,setTargetLevel,summary,dueReviews,exportData,levels:LEVELS.slice()};
+function exportData(){return JSON.stringify({format:'benim-icin-ingilizce-backup',version:1,exportedAt:new Date().toISOString(),learning:state,teacher:(()=>{try{return JSON.parse(localStorage.getItem('ingilizce-ogreniyorum-teacher-v1')||'null')}catch(_){return null}})()},null,2);}
+function importData(raw){const backup=typeof raw==='string'?JSON.parse(raw):raw;if(!backup||backup.format!=='benim-icin-ingilizce-backup'||!backup.learning||!Array.isArray(backup.learning.history))throw new Error('Yedek dosyası tanınmadı.');const incoming=backup.learning;state={...fresh(),...incoming,version:2,skills:incoming.skills||{},topics:incoming.topics||{},review:Array.isArray(incoming.review)?incoming.review:[],history:Array.isArray(incoming.history)?incoming.history:[],daily:incoming.daily||{}};persist();if(backup.teacher)localStorage.setItem('ingilizce-ogreniyorum-teacher-v1',JSON.stringify(backup.teacher));window.location.reload();return true;}
+function renderDailyPanel(){const host=document.querySelector('.wrap');if(!host||document.getElementById('dailyLearningLog'))return;const panel=document.createElement('section');panel.className='section';panel.id='dailyLearningLog';const rows=Object.entries(state.daily).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14);const total=Object.values(state.daily).reduce((n,d)=>n+(d.attempts||0),0);panel.innerHTML='<h2>📅 Günlük öğrenme kayıtların</h2><p class="muted small">Çalışmaların gün gün kaydedilir. Uygulamayı kapatsan da aynı cihazda kaldığın yer korunur.</p><div class="grid"><div class="stat"><b>'+Object.keys(state.daily).length+'</b><span>Çalışılan gün</span></div><div class="stat"><b>'+total+'</b><span>Toplam cevap</span></div><div class="stat"><b>'+state.attempts+'</b><span>Toplam kayıt</span></div><div class="stat"><b>'+state.review.length+'</b><span>Tekrar listesi</span></div></div><div id="dailyRows" class="tablewrap" style="margin-top:10px"></div><div class="lesson-actions"><button type="button" class="btn" id="exportLearningBackup">Yedeği indir</button><button type="button" class="btn ghost" id="importLearningBackup">Yedeği geri yükle</button><input type="file" id="learningBackupFile" accept="application/json,.json" hidden></div><p class="small muted">Uygulama silinirse cihazdaki kayıtlar kaybolabilir. Ara sıra yedek indirip güvenli bir yerde sakla.</p>';const table=panel.querySelector('#dailyRows');if(rows.length)table.innerHTML='<table><thead><tr><th>Tarih</th><th>Çalışma</th><th>Doğru</th><th>Yanlış</th></tr></thead><tbody>'+rows.map(([date,d])=>'<tr><td>'+date+'</td><td>'+d.attempts+'</td><td>'+d.correct+'</td><td>'+d.wrong+'</td></tr>').join('')+'</tbody></table>';else table.textContent='Henüz günlük kayıt yok. İlk alıştırmanı tamamladığında burada görünecek.';const file=panel.querySelector('#learningBackupFile');panel.querySelector('#exportLearningBackup').addEventListener('click',()=>{const blob=new Blob([exportData()],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='benim-icin-ingilizce-yedek-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});panel.querySelector('#importLearningBackup').addEventListener('click',()=>file.click());file.addEventListener('change',async()=>{if(!file.files||!file.files[0])return;try{const raw=await file.files[0].text();if(confirm('Mevcut kayıtların seçtiğin yedekle değiştirilecek. Devam edilsin mi?'))importData(raw);}catch(e){alert('Yedek geri yüklenemedi: '+e.message);}finally{file.value='';}});host.appendChild(panel);}
+window.EnglishLearning={record,setTargetLevel,summary,dueReviews,exportData,importData,levels:LEVELS.slice()};persist();renderDailyPanel();
 persist();
 })();
 </script>
