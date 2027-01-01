@@ -117,7 +117,11 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 
 
 
-/* İki ders yerleşimini ayrı ayrı karşılaştırma */
+
+.grammar-view-switch-outside{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 10px;padding:11px 12px;border:1px solid #e4def3;border-radius:14px;background:#f8f6ff}
+.grammar-view-switch-outside button{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid #d9d0ee;border-radius:22px;background:#fff;color:#514095;font-family:inherit;font-size:13px;font-weight:700}
+.grammar-view-switch-outside button.active{background:#e9e2ff;border-color:#9078d7}
+\n/* İki ders yerleşimini ayrı ayrı karşılaştırma */
 .grammar-view-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .grammar-view-switch span{font-size:12px;color:#777187;font-weight:650;margin-right:2px}
 .grammar-view-switch button{border:1px solid #e3ddf1;border-radius:20px;background:#fff;color:#625a79;padding:8px 12px;font:600 12px inherit;cursor:pointer}
@@ -681,7 +685,7 @@ function openLesson(x){
  const setView=(mode)=>{content.className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
  gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
  viewBar.append(viewLabel,gridBtn,scrollBtn);
- panel.append(top,viewBar,content);
+ panel.append(top,content);
  return panel;
 }
 let selectedGrammarTopic=null;
@@ -707,7 +711,17 @@ function renderLessons(){
   if(wasOpen){b.classList.remove('selected');b.setAttribute('aria-pressed','false');return;}
   b.classList.add('selected');b.setAttribute('aria-pressed','true');
   const detail=openLesson(x);
-  if(detail){b.insertAdjacentElement('afterend',detail);detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  if(detail){
+   const viewBar=document.createElement('div');viewBar.className='grammar-view-switch grammar-view-switch-outside';
+   const viewLabel=document.createElement('span');viewLabel.textContent='Ders görünümü';
+   const gridBtn=document.createElement('button');gridBtn.type='button';gridBtn.textContent='Yan yana';gridBtn.className='active';
+   const scrollBtn=document.createElement('button');scrollBtn.type='button';scrollBtn.textContent='Yatay kartlar';
+   const setView=(mode)=>{detail.querySelector('.grammar-layout-grid,.grammar-layout-scroll').className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
+   gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
+   viewBar.append(viewLabel,gridBtn,scrollBtn);
+   b.insertAdjacentElement('afterend',viewBar);viewBar.insertAdjacentElement('afterend',detail);
+   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
  });
   topics.append(b);
  });
