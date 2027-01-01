@@ -1,6 +1,6 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "64",
+  "version": "65",
   "status": "curated-core",
   "entryCount": 1157,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
@@ -14127,7 +14127,8 @@
   ],
   "lastUpdated": "2027-01-01",
   "changeLog": [
-    "v63: 21 yeni, yinelenmeyen kelime; Türkçe anlam, örnek cümle ve kullanım notları eklendi."
+    "v63: 21 yeni, yinelenmeyen kelime; Türkçe anlam, örnek cümle ve kullanım notları eklendi.",
+    "v65: 18 doğrulanmış kelime ailesi ve ilişkili biçimleri eklendi; yeni kelime sayısı olarak sayılmadı."
   ],
   "changelog": [
     {
@@ -14135,6 +14136,183 @@
       "date": "2027-01-01",
       "added": 20,
       "note": "B2–C2 akademik, iş ve günlük ileri seviye kelime grubu; yinelenen başlıklar elendi."
+    },
+    {
+      "version": "65",
+      "date": "2027-01-01",
+      "added": 0,
+      "note": "18 doğrulanmış kelime ailesi tanımlandı; sözlük arayüzüne aile üyeleri arasında geçiş eklendi. Kelime sayısı değişmedi."
+    }
+  ],
+  "wordFamilies": [
+    {
+      "id": "act",
+      "base": "act",
+      "members": [
+        "act",
+        "action"
+      ],
+      "note": "Fiil ve isim biçimleri."
+    },
+    {
+      "id": "create",
+      "base": "create",
+      "members": [
+        "create",
+        "creative"
+      ],
+      "note": "Üretmek ve yaratıcı olma fikri."
+    },
+    {
+      "id": "develop",
+      "base": "develop",
+      "members": [
+        "develop",
+        "development"
+      ],
+      "note": "Geliştirmek ve gelişim."
+    },
+    {
+      "id": "inform",
+      "base": "inform",
+      "members": [
+        "inform",
+        "information"
+      ],
+      "note": "Bilgi vermek ve verilen bilgi."
+    },
+    {
+      "id": "produce",
+      "base": "produce",
+      "members": [
+        "produce",
+        "product",
+        "productive"
+      ],
+      "note": "Üretmek, ürün ve üretkenlik."
+    },
+    {
+      "id": "differ",
+      "base": "differ",
+      "members": [
+        "difference",
+        "different"
+      ],
+      "note": "Farklı olmak, fark ve farklılık."
+    },
+    {
+      "id": "possible",
+      "base": "possible",
+      "members": [
+        "possible",
+        "possibility"
+      ],
+      "note": "Mümkün olma ve olasılık."
+    },
+    {
+      "id": "rely",
+      "base": "rely",
+      "members": [
+        "rely",
+        "reliable",
+        "reliability"
+      ],
+      "note": "Güvenmek, güvenilir ve güvenilirlik."
+    },
+    {
+      "id": "analyze",
+      "base": "analyze",
+      "members": [
+        "analyze",
+        "analysis",
+        "analytical",
+        "analyst"
+      ],
+      "note": "Çözümlemek, analiz, analitik ve analist."
+    },
+    {
+      "id": "organize",
+      "base": "organize",
+      "members": [
+        "organize",
+        "organization"
+      ],
+      "note": "Düzenlemek ve organizasyon."
+    },
+    {
+      "id": "apply",
+      "base": "apply",
+      "members": [
+        "apply",
+        "application",
+        "applicant",
+        "applicable"
+      ],
+      "note": "Başvurmak/uygulamak ve ilişkili isim-sıfat biçimleri."
+    },
+    {
+      "id": "achieve",
+      "base": "achieve",
+      "members": [
+        "achieve",
+        "achievement"
+      ],
+      "note": "Başarmak ve başarı."
+    },
+    {
+      "id": "improve",
+      "base": "improve",
+      "members": [
+        "improve",
+        "improvement"
+      ],
+      "note": "İyileştirmek ve iyileşme."
+    },
+    {
+      "id": "aware",
+      "base": "aware",
+      "members": [
+        "aware",
+        "awareness"
+      ],
+      "note": "Farkında olmak ve farkındalık."
+    },
+    {
+      "id": "argue",
+      "base": "argue",
+      "members": [
+        "argue",
+        "argument",
+        "argumentative"
+      ],
+      "note": "Tartışmak, argüman ve tartışmacı."
+    },
+    {
+      "id": "benefit",
+      "base": "benefit",
+      "members": [
+        "benefit",
+        "beneficial"
+      ],
+      "note": "Fayda ve faydalı olma."
+    },
+    {
+      "id": "conclude",
+      "base": "conclude",
+      "members": [
+        "conclude",
+        "conclusion"
+      ],
+      "note": "Sonuca varmak ve sonuç."
+    },
+    {
+      "id": "vary",
+      "base": "vary",
+      "members": [
+        "variety",
+        "various"
+      ],
+      "note": "Çeşitlenme, çeşitlilik ve çeşitli."
     }
   ]
 }
