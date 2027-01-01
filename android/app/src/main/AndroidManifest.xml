@@ -3,7 +3,7 @@
     <application
         android:icon="@drawable/ic_launcher"
         android:allowBackup="true"
-        android:label="Learn English"
+        android:label="Benim İçin İngilizce"
         android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">
