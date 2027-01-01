@@ -1028,7 +1028,7 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
         const value=sentenceInput.value.trim(),tokens=value.split(/\s+/).filter(Boolean),lower=value.toLocaleLowerCase('en-US'),word=entry.v.word.toLocaleLowerCase('en-US');
         let issue='';
         if(!value)issue='Önce kendi İngilizce cümleni yaz.';
-        else if(!lower.includes(word))issue='Hedef kelime cümlende görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';
+        else if(!new RegExp('(^|[^a-z])'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\else if(!lower.includes(word))issue='Hedef kelime cümlende görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';')+'([^a-z]|$)','i').test(value))issue='Hedef kelime cümlende ayrı bir kelime olarak görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';
         else if(tokens.length<4)issue='Cümlen biraz kısa. En az dört kelime kullanarak düşünceni tamamla.';
         else if(!/^[A-Z]/.test(value))issue='Cümlenin ilk harfi büyük olmalı. Örneğin: “The…”, “I…” veya “My…”.';
         else if(!/[.!?]$/.test(value))issue='Tamamlanmış İngilizce cümlelerin sonuna nokta, soru işareti veya ünlem koy.';
@@ -1038,9 +1038,9 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
         else if(/\b(he|she|it)\s+have\b/i.test(value))issue='Geniş zamanda “He / She / It” ile genellikle “has” kullanılır; “have” değil.';
         else if(/\b(i|we|they|you)\s+has\b/i.test(value))issue='“I / We / They / You” özneleriyle “has” değil, “have” kullanılır.';
         else if(/\b(did)\s+(went|saw|ate|bought|made|took|came|got|had|was|were|wrote|spoke|ran|gave|found)\b/i.test(value))issue='“Did” yardımcı fiilinden sonra fiilin yalın hâli gelir. Örneğin “Did you go?”; “Did you went?” değil.';
-        else if(/\b(doesn't|does not|didn't|did not)\s+\w+s\b/i.test(value))issue='“Doesn’t / didn’t” sonrasında ana fiil yalın hâlde kullanılır. Örneğin “She doesn’t like…” veya “He didn’t go…”.';
+        else if(/\b(doesn't|does not|didn't|did not)\s+(likes|wants|needs|goes|does|has|plays|works|studies|watches|makes|takes|gets|knows|says|tries|uses|helps|eats|drinks|lives|comes|sees|buys|writes|speaks|runs|gives|finds)\b/i.test(value))issue='“Doesn’t / didn’t” sonrasında ana fiil yalın hâlde kullanılır. Örneğin “She doesn’t like…” veya “He didn’t go…”.';
         else if(/\b(can|could|should|would|must|may|might)\s+to\s+\w+/i.test(value))issue='“Can, could, should, would, must” gibi kip fiillerinden sonra “to” kullanılmaz. Örneğin “I can help.”';
-        else if(/\b(can|could|should|would|must|may|might)\s+\w+s\b/i.test(value))issue='Kip fiilinden sonra gelen ana fiil yalın hâlde olmalıdır. “She can speaks” yerine “She can speak” yaz.';
+        else if(/\b(can|could|should|would|must|may|might)\s+(speaks|goes|does|has|likes|wants|needs|plays|works|studies|watches|makes|takes|gets|knows|says|tries|uses|helps|eats|drinks|lives|comes|sees|buys|writes|runs|gives|finds)\b/i.test(value))issue='Kip fiilinden sonra gelen ana fiil yalın hâlde olmalıdır. “She can speaks” yerine “She can speak” yaz.';
         else if(/\bthere\s+is\s+(many|several|two|three|four|five)\b/i.test(value))issue='Çoğul isimlerle genellikle “there are” kullanılır. “There are many books.” örneğini incele.';
         else if(/\b(he|she|it)\s+don't\b/i.test(value))issue='“He / She / It” ile “don’t” yerine “doesn’t” kullanılır. Örneğin “She doesn’t know.”';
         else if(/\b(we|they|you)\s+was\b/i.test(value))issue='“We / They / You” özneleriyle geçmiş zamanda “were” kullanılır; “was” değil.';
