@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "63",
+  "version": "64",
   "status": "curated-core",
-  "entryCount": 1137,
+  "entryCount": 1157,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -13876,10 +13876,265 @@
       "exampleEn": "Your feedback is valuable to our team.",
       "exampleTr": "Geri bildirimin ekibimiz için değerli.",
       "usage": "Maddi veya manevi açıdan önemli ve yararlı olan."
+    },
+    {
+      "word": "arbitrary",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "keyfî",
+        "rastgele"
+      ],
+      "exampleEn": "The decision seemed arbitrary.",
+      "exampleTr": "Karar keyfî görünüyordu.",
+      "usage": "Açık bir neden, kural veya sistem olmadan yapılan seçimi anlatır."
+    },
+    {
+      "word": "coherent",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "tutarlı",
+        "anlaşılır",
+        "bütünlüklü"
+      ],
+      "exampleEn": "Please present a coherent argument.",
+      "exampleTr": "Lütfen tutarlı bir sav sun.",
+      "usage": "Fikirlerin mantıklı biçimde birbirine bağlandığı, anlaşılır bütün oluşturduğu durumları anlatır."
+    },
+    {
+      "word": "constrain",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "kısıtlamak",
+        "sınırlamak"
+      ],
+      "exampleEn": "A lack of time may constrain our choices.",
+      "exampleTr": "Zaman azlığı seçeneklerimizi kısıtlayabilir.",
+      "usage": "Birinin hareket alanını, seçeneklerini veya imkânlarını sınırlandırmaktır."
+    },
+    {
+      "word": "contemplate",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "iyice düşünmek",
+        "değerlendirmek"
+      ],
+      "exampleEn": "He is contemplating a career change.",
+      "exampleTr": "Kariyer değişikliğini ciddi ciddi düşünüyor.",
+      "usage": "Önemli bir karar veya konu üzerinde uzun ve dikkatli düşünmektir."
+    },
+    {
+      "word": "convey",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "iletmek",
+        "aktarmak",
+        "ifade etmek"
+      ],
+      "exampleEn": "Her tone conveyed disappointment.",
+      "exampleTr": "Ses tonu hayal kırıklığını yansıtıyordu.",
+      "usage": "Bilgi, duygu veya düşünceyi söz, yazı, görüntü ya da davranışla aktarmaktır."
+    },
+    {
+      "word": "deteriorate",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "kötüleşmek",
+        "bozulmak"
+      ],
+      "exampleEn": "The weather began to deteriorate.",
+      "exampleTr": "Hava durumu kötüleşmeye başladı.",
+      "usage": "Bir durumun, kalitenin veya sağlığın zamanla daha kötü hâle gelmesidir."
+    },
+    {
+      "word": "devise",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "tasarlamak",
+        "geliştirmek",
+        "planlamak"
+      ],
+      "exampleEn": "They devised a simple solution.",
+      "exampleTr": "Basit bir çözüm geliştirdiler.",
+      "usage": "Bir planı veya çözümü düşünerek ve yaratıcılık kullanarak ortaya çıkarmaktır."
+    },
+    {
+      "word": "discrepancy",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "tutarsızlık",
+        "uyuşmazlık",
+        "fark"
+      ],
+      "exampleEn": "We found a discrepancy in the figures.",
+      "exampleTr": "Rakamlar arasında bir tutarsızlık bulduk.",
+      "usage": "Birbirine uyması beklenen bilgiler, sayılar veya açıklamalar arasındaki farktır."
+    },
+    {
+      "word": "elaborate",
+      "partOfSpeech": "verb/adjective",
+      "level": "B2",
+      "meanings": [
+        "ayrıntılandırmak",
+        "ayrıntılı"
+      ],
+      "exampleEn": "Could you elaborate on your suggestion?",
+      "exampleTr": "Önerini biraz daha ayrıntılı açıklar mısın?",
+      "usage": "Fiil olarak bir konuyu ayrıntılı açıklamak; sıfat olarak çok ayrıntı içeren anlamındadır. 'Elaborate on' kalıbı kullanılır."
+    },
+    {
+      "word": "empirical",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "deneysel",
+        "gözleme dayalı"
+      ],
+      "exampleEn": "The theory needs empirical support.",
+      "exampleTr": "Teorinin gözleme ve deneye dayalı desteğe ihtiyacı var.",
+      "usage": "Bilgi veya sonuçların deney, gözlem ve ölçülebilir kanıtlara dayanmasını anlatır."
+    },
+    {
+      "word": "endeavor",
+      "partOfSpeech": "noun/verb",
+      "level": "C1",
+      "meanings": [
+        "çaba",
+        "gayret",
+        "çabalamak"
+      ],
+      "exampleEn": "Learning a language is a challenging endeavor.",
+      "exampleTr": "Dil öğrenmek zorlu bir çabadır.",
+      "usage": "Özellikle zor veya uzun süreli bir işi başarmak için gösterilen ciddi çabadır."
+    },
+    {
+      "word": "entail",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "gerektirmek",
+        "beraberinde getirmek"
+      ],
+      "exampleEn": "The role entails working at weekends.",
+      "exampleTr": "Bu görev hafta sonları çalışmayı gerektiriyor.",
+      "usage": "Bir işin veya kararın zorunlu olarak hangi işleri ya da sonuçları beraberinde getirdiğini anlatır."
+    },
+    {
+      "word": "foster",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "teşvik etmek",
+        "gelişmesini sağlamak"
+      ],
+      "exampleEn": "The program fosters creativity.",
+      "exampleTr": "Program yaratıcılığı teşvik ediyor.",
+      "usage": "Bir beceri, ilişki, fikir veya duygunun gelişmesine destek olmaktır."
+    },
+    {
+      "word": "mitigate",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "hafifletmek",
+        "azaltmak"
+      ],
+      "exampleEn": "These steps can mitigate the risks.",
+      "exampleTr": "Bu adımlar riskleri azaltabilir.",
+      "usage": "Olumsuz bir etkinin, zararın veya riskin şiddetini azaltmaktır."
+    },
+    {
+      "word": "notwithstanding",
+      "partOfSpeech": "preposition/adverb",
+      "level": "C2",
+      "meanings": [
+        "-e rağmen",
+        "buna rağmen"
+      ],
+      "exampleEn": "Notwithstanding the delay, the project was successful.",
+      "exampleTr": "Gecikmeye rağmen proje başarılı oldu.",
+      "usage": "'Despite' ile benzer anlamdadır; daha resmî ve hukuki/akademik metinlerde görülür."
+    },
+    {
+      "word": "obsolete",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "modası geçmiş",
+        "kullanım dışı kalmış"
+      ],
+      "exampleEn": "This software is now obsolete.",
+      "exampleTr": "Bu yazılım artık kullanım dışı kaldı.",
+      "usage": "Yeni yöntem veya teknoloji nedeniyle artık kullanılmayan ya da güncelliğini yitiren şeyleri anlatır."
+    },
+    {
+      "word": "prevalent",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "yaygın",
+        "sık görülen"
+      ],
+      "exampleEn": "This problem is prevalent in large cities.",
+      "exampleTr": "Bu sorun büyük şehirlerde yaygın.",
+      "usage": "Belirli bir yer veya dönemde sıkça görülen durumları anlatır."
+    },
+    {
+      "word": "rigorous",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "titiz",
+        "sıkı",
+        "ayrıntılı"
+      ],
+      "exampleEn": "The study followed a rigorous method.",
+      "exampleTr": "Çalışma titiz bir yöntem izledi.",
+      "usage": "Kurallara, kanıta ve ayrıntılara büyük özen gösteren yöntem veya incelemeler için kullanılır."
+    },
+    {
+      "word": "tentative",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "geçici",
+        "kesin olmayan",
+        "ihtiyatlı"
+      ],
+      "exampleEn": "We have a tentative date for the meeting.",
+      "exampleTr": "Toplantı için henüz kesinleşmemiş bir tarihimiz var.",
+      "usage": "Kesinleşmemiş, değişebilecek plan veya kararları anlatır."
+    },
+    {
+      "word": "validate",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "doğrulamak",
+        "geçerli kılmak"
+      ],
+      "exampleEn": "The results validate our approach.",
+      "exampleTr": "Sonuçlar yaklaşımımızı doğruluyor.",
+      "usage": "Bir bilginin, yöntemin veya sonucun doğru/geçerli olduğunu kanıtlarla desteklemektir."
     }
   ],
   "lastUpdated": "2027-01-01",
   "changeLog": [
     "v63: 21 yeni, yinelenmeyen kelime; Türkçe anlam, örnek cümle ve kullanım notları eklendi."
+  ],
+  "changelog": [
+    {
+      "version": "64",
+      "date": "2027-01-01",
+      "added": 20,
+      "note": "B2–C2 akademik, iş ve günlük ileri seviye kelime grubu; yinelenen başlıklar elendi."
+    }
   ]
 }
