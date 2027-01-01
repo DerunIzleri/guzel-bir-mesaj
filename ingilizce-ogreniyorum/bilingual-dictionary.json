@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "62",
+  "version": "63",
   "status": "curated-core",
-  "entryCount": 1116,
+  "entryCount": 1137,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -13629,6 +13629,257 @@
       "exampleEn": "They introduced a system whereby users can reset passwords online.",
       "exampleTr": "Kullanıcıların parolalarını çevrim içi sıfırlayabildiği bir sistem kurdular.",
       "usage": "Bir yöntemi veya mekanizmayı açıklayan resmî bağlaç."
+    },
+    {
+      "word": "aisle",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "koridor",
+        "geçiş yolu"
+      ],
+      "exampleEn": "You can find the cereal in the next aisle.",
+      "exampleTr": "Tahıllı ürünleri bir sonraki reyonda bulabilirsin.",
+      "usage": "Mağaza, uçak veya tiyatro gibi yerlerdeki sıra arası geçiş yolu."
+    },
+    {
+      "word": "ankle",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ayak bileği"
+      ],
+      "exampleEn": "He hurt his ankle while running.",
+      "exampleTr": "Koşarken ayak bileğini incitti.",
+      "usage": "Ayağı bacağın alt kısmına bağlayan eklem."
+    },
+    {
+      "word": "apologize",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "özür dilemek"
+      ],
+      "exampleEn": "You should apologize for being late.",
+      "exampleTr": "Geç kaldığın için özür dilemelisin.",
+      "usage": "Bir hata veya rahatsızlık için üzgün olduğunu ifade etmek."
+    },
+    {
+      "word": "beard",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "sakal"
+      ],
+      "exampleEn": "He has a short beard.",
+      "exampleTr": "Kısa bir sakalı var.",
+      "usage": "Erkeklerin çene ve yanak bölgesinde çıkan yüz kılları."
+    },
+    {
+      "word": "bitter",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "acı",
+        "acımsı"
+      ],
+      "exampleEn": "This coffee tastes too bitter.",
+      "exampleTr": "Bu kahvenin tadı fazla acı.",
+      "usage": "Tat için kullanılır; ayrıca kırgın veya sert duyguları anlatabilir."
+    },
+    {
+      "word": "celebrate",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "kutlamak"
+      ],
+      "exampleEn": "We celebrate her birthday every year.",
+      "exampleTr": "Onun doğum gününü her yıl kutlarız.",
+      "usage": "Özel bir günü veya başarıyı etkinlikle anmak."
+    },
+    {
+      "word": "cheerful",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "neşeli",
+        "şen"
+      ],
+      "exampleEn": "Her cheerful voice made everyone smile.",
+      "exampleTr": "Neşeli sesi herkesi gülümsetti.",
+      "usage": "Mutlu ve olumlu bir ruh hâlini veya tavrı anlatır."
+    },
+    {
+      "word": "clue",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "ipucu",
+        "belirti"
+      ],
+      "exampleEn": "The message gave us a clue about the problem.",
+      "exampleTr": "Mesaj bize sorun hakkında bir ipucu verdi.",
+      "usage": "Bir şeyi anlamaya veya çözmeye yardımcı olan bilgi."
+    },
+    {
+      "word": "delay",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "gecikme",
+        "geciktirmek"
+      ],
+      "exampleEn": "The train was delayed by twenty minutes.",
+      "exampleTr": "Tren yirmi dakika gecikti.",
+      "usage": "Bir şeyin planlanan zamandan daha geç gerçekleşmesi."
+    },
+    {
+      "word": "deserve",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "hak etmek",
+        "layık olmak"
+      ],
+      "exampleEn": "You deserve a chance to explain.",
+      "exampleTr": "Açıklama yapma şansını hak ediyorsun.",
+      "usage": "Bir davranış veya niteliğin sonucunda bir şeyi hak etmek."
+    },
+    {
+      "word": "despite",
+      "partOfSpeech": "preposition",
+      "level": "B1",
+      "meanings": [
+        "-e rağmen"
+      ],
+      "exampleEn": "Despite the rain, we went for a walk.",
+      "exampleTr": "Yağmura rağmen yürüyüşe çıktık.",
+      "usage": "Zıtlık bildirir ve ardından isim veya -ing alır; tam cümle için although kullanılır."
+    },
+    {
+      "word": "embarrassed",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "utanmış",
+        "mahcup"
+      ],
+      "exampleEn": "I felt embarrassed when I forgot his name.",
+      "exampleTr": "Adını unuttuğumda mahcup oldum.",
+      "usage": "Sosyal bir durumda utanma veya rahatsızlık hissetmek."
+    },
+    {
+      "word": "equipment",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ekipman",
+        "donanım"
+      ],
+      "exampleEn": "The laboratory needs new safety equipment.",
+      "exampleTr": "Laboratuvarın yeni güvenlik ekipmanlarına ihtiyacı var.",
+      "usage": "Bir işi yapmak için kullanılan araç ve gereçlerin tümü; sayılamayan isimdir."
+    },
+    {
+      "word": "exhausted",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "çok yorgun",
+        "bitkin"
+      ],
+      "exampleEn": "I was exhausted after the long journey.",
+      "exampleTr": "Uzun yolculuktan sonra bitkindim.",
+      "usage": "Çok fazla fiziksel veya zihinsel yorgunluğu anlatır."
+    },
+    {
+      "word": "impress",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "etkilemek",
+        "hayran bırakmak"
+      ],
+      "exampleEn": "Her presentation impressed the audience.",
+      "exampleTr": "Sunumu dinleyicileri etkiledi.",
+      "usage": "Birinde güçlü ve olumlu bir izlenim bırakmak."
+    },
+    {
+      "word": "insist",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "ısrar etmek"
+      ],
+      "exampleEn": "He insisted on paying for dinner.",
+      "exampleTr": "Akşam yemeğinin parasını ödemekte ısrar etti.",
+      "usage": "Bir görüşü veya isteği güçlü biçimde savunmak; insist on kullanılır."
+    },
+    {
+      "word": "struggle",
+      "partOfSpeech": "verb/noun",
+      "level": "B1",
+      "meanings": [
+        "zorlanmak",
+        "mücadele"
+      ],
+      "exampleEn": "Many learners struggle with pronunciation.",
+      "exampleTr": "Birçok öğrenci telaffuz konusunda zorlanıyor.",
+      "usage": "Bir işi başarmak için güçlük yaşamak veya çaba göstermek."
+    },
+    {
+      "word": "tend",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "eğiliminde olmak",
+        "genellikle yapmak"
+      ],
+      "exampleEn": "People tend to learn better with regular practice.",
+      "exampleTr": "İnsanlar düzenli pratikle genellikle daha iyi öğrenir.",
+      "usage": "Bir şeyi çoğunlukla yapma eğilimini belirtir; tend to + fiil."
+    },
+    {
+      "word": "thorough",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "kapsamlı",
+        "titiz",
+        "ayrıntılı"
+      ],
+      "exampleEn": "The technician carried out a thorough inspection.",
+      "exampleTr": "Teknisyen kapsamlı bir inceleme yaptı.",
+      "usage": "Bir işin hiçbir önemli ayrıntı atlanmadan yapılmasını anlatır."
+    },
+    {
+      "word": "typical",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "tipik",
+        "alışılmış"
+      ],
+      "exampleEn": "This is a typical example of the problem.",
+      "exampleTr": "Bu, sorunun tipik bir örneğidir.",
+      "usage": "Bir gruba veya duruma özgü yaygın özelliği taşıyan."
+    },
+    {
+      "word": "valuable",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "değerli",
+        "kıymetli"
+      ],
+      "exampleEn": "Your feedback is valuable to our team.",
+      "exampleTr": "Geri bildirimin ekibimiz için değerli.",
+      "usage": "Maddi veya manevi açıdan önemli ve yararlı olan."
     }
+  ],
+  "lastUpdated": "2027-01-01",
+  "changeLog": [
+    "v63: 21 yeni, yinelenmeyen kelime; Türkçe anlam, örnek cümle ve kullanım notları eklendi."
   ]
 }
