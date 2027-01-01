@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": 4,
+  "version": 5,
   "status": "curated-core",
-  "entryCount": 990,
+  "entryCount": 1007,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -12055,6 +12055,209 @@
       "exampleEn": "The judge announced the acquittal.",
       "exampleTr": "Yargıç beraat kararını açıkladı.",
       "usage": "Suçlamadan hukuken aklanma kararı."
+    },
+    {
+      "word": "behaviour",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "davranış",
+        "tavır"
+      ],
+      "exampleEn": "His behaviour was very polite.",
+      "exampleTr": "Davranışı çok kibardı.",
+      "usage": "Bir kişinin veya hayvanın hareket ve tepki biçimi; British spelling."
+    },
+    {
+      "word": "belong",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "ait olmak",
+        "mensup olmak"
+      ],
+      "exampleEn": "This book belongs to me.",
+      "exampleTr": "Bu kitap bana ait.",
+      "usage": "belong to kalıbıyla sahiplik veya üyelik bildirir."
+    },
+    {
+      "word": "belonging",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "aidiyet",
+        "ait olma duygusu"
+      ],
+      "exampleEn": "A sense of belonging is important.",
+      "exampleTr": "Aidiyet duygusu önemlidir.",
+      "usage": "Bir yere veya gruba ait hissetme durumu."
+    },
+    {
+      "word": "breath",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "nefes",
+        "soluk"
+      ],
+      "exampleEn": "Take a deep breath.",
+      "exampleTr": "Derin bir nefes al.",
+      "usage": "Nefes alma eyleminde alınan/verilen hava; isimdir."
+    },
+    {
+      "word": "breathe",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "nefes almak",
+        "solumak"
+      ],
+      "exampleEn": "Try to breathe slowly.",
+      "exampleTr": "Yavaşça nefes almaya çalış.",
+      "usage": "Havanın akciğerlere alınıp verilmesidir; fiildir."
+    },
+    {
+      "word": "briefly",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "kısaca",
+        "kısa süreliğine"
+      ],
+      "exampleEn": "She briefly explained the process.",
+      "exampleTr": "Süreci kısaca açıkladı.",
+      "usage": "Bir konuyu az sözle anlatmayı veya kısa süreyi belirtir."
+    },
+    {
+      "word": "calculate",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "hesaplamak",
+        "hesabını yapmak"
+      ],
+      "exampleEn": "We need to calculate the total cost.",
+      "exampleTr": "Toplam maliyeti hesaplamamız gerekiyor.",
+      "usage": "Sayılarla işlem yaparak bir sonuç bulmaktır."
+    },
+    {
+      "word": "calculation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "hesaplama",
+        "hesap"
+      ],
+      "exampleEn": "The calculation was correct.",
+      "exampleTr": "Hesaplama doğruydu.",
+      "usage": "Matematiksel işlem veya hesaplama sonucu."
+    },
+    {
+      "word": "calculator",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "hesap makinesi"
+      ],
+      "exampleEn": "Use a calculator if necessary.",
+      "exampleTr": "Gerekirse hesap makinesi kullan.",
+      "usage": "Matematiksel işlemleri yapan cihaz veya yazılım."
+    },
+    {
+      "word": "capable",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "yetenekli",
+        "gücü yeten"
+      ],
+      "exampleEn": "She is capable of solving the problem.",
+      "exampleTr": "Sorunu çözebilecek yeteneğe sahip.",
+      "usage": "capable of + isim/gerund yapısıyla bir şeyi yapabilme niteliği."
+    },
+    {
+      "word": "capability",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "yetenek",
+        "kapasite"
+      ],
+      "exampleEn": "The system has advanced capabilities.",
+      "exampleTr": "Sistemin gelişmiş yetenekleri var.",
+      "usage": "Bir işi yapabilme gücü veya işlevsel kapasite."
+    },
+    {
+      "word": "capably",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "yeterli beceriyle",
+        "yetkin biçimde"
+      ],
+      "exampleEn": "He handled the task capably.",
+      "exampleTr": "Görevi yetkin biçimde yürüttü.",
+      "usage": "Bir işi becerikli ve yeterli şekilde yapmayı belirtir."
+    },
+    {
+      "word": "carefully",
+      "partOfSpeech": "adverb",
+      "level": "A1",
+      "meanings": [
+        "dikkatlice",
+        "özenle"
+      ],
+      "exampleEn": "Read the instructions carefully.",
+      "exampleTr": "Talimatları dikkatlice oku.",
+      "usage": "Bir eylemin dikkat ve özenle yapıldığını belirtir."
+    },
+    {
+      "word": "carefulness",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "dikkatlilik",
+        "özen"
+      ],
+      "exampleEn": "Carefulness is important when handling glass.",
+      "exampleTr": "Camla çalışırken dikkatli olmak önemlidir.",
+      "usage": "Hata ve zararı önlemek için gösterilen özen."
+    },
+    {
+      "word": "careless",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "dikkatsiz",
+        "özensiz"
+      ],
+      "exampleEn": "A careless mistake cost us time.",
+      "exampleTr": "Dikkatsiz bir hata bize zaman kaybettirdi.",
+      "usage": "Yeterince dikkat göstermeyen kişi veya davranışı niteler."
+    },
+    {
+      "word": "carelessly",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "dikkatsizce",
+        "özensizce"
+      ],
+      "exampleEn": "He carelessly left the door open.",
+      "exampleTr": "Kapıyı dikkatsizce açık bıraktı.",
+      "usage": "Bir eylemin gereken özen gösterilmeden yapıldığını belirtir."
+    },
+    {
+      "word": "carelessness",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "dikkatsizlik",
+        "ihmal"
+      ],
+      "exampleEn": "The accident was caused by carelessness.",
+      "exampleTr": "Kaza dikkatsizlikten kaynaklandı.",
+      "usage": "Dikkat ve özen eksikliği."
     }
   ]
 }
