@@ -29,14 +29,9 @@ public class MainActivity extends Activity {
                 View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
         );
 
+        // Keep Android's default window fitting: the WebView starts below the
+        // status bar, so the fixed web header cannot collide with system icons.
         webView = new WebView(this);
-        webView.setFitsSystemWindows(false);
-        webView.setOnApplyWindowInsetsListener((view, insets) -> {
-            // getSystemWindowInsetTop is compatible with older Android versions too.
-            int topInset = insets.getSystemWindowInsetTop();
-            view.setPadding(0, topInset, 0, 0);
-            return insets;
-        });
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
