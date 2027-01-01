@@ -1,8 +1,8 @@
 {
-  "name": "Learn English",
-  "short_name": "Learn English",
-  "description": "A1–C2 English learning and practice with your personal teacher.",
-  "lang": "en",
+  "name": "Benim İçin İngilizce",
+  "short_name": "Benim İçin İngilizce",
+  "description": "Kişisel öğretmeninle İngilizce öğren ve pratik yap.",
+  "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
