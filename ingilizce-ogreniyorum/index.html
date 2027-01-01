@@ -942,6 +942,36 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
  function render(){
   const story=stories[current];host.replaceChildren();
   const top=el('div','day');top.append(el('span','tag',story.level+' · '+story.minutes+' dk'),el('small','muted',(current+1)+' / '+stories.length));host.append(top);
+  const due=window.EnglishLearning?window.EnglishLearning.dueReviews().filter(item=>item.topic.startsWith('Hikâye: ')): [];
+  const dueWords=due.map(item=>{
+   const label=item.topic.slice('Hikâye: '.length),split=label.lastIndexOf(' · ');
+   if(split<0)return null;
+   const title=label.slice(0,split),word=label.slice(split+3);
+   for(const s of stories){if(s.title!==title)continue;const v=s.vocabulary.find(x=>x.word===word);if(v)return {item,story:s,v};}
+   return null;
+  }).filter(Boolean);
+  if(dueWords.length){
+   const review=el('div','card');review.append(el('h3','','Günü gelen kelime tekrarları'),el('p','muted small','Daha önce zorlandığın kelimeler tekrar zamanı geldiğinde burada görünür. Doğru cevap verdikçe sonraki tekrar aralığı uzar.'));
+   const reviewState={};
+   dueWords.forEach((entry,ri)=>{
+    const box=el('div','question');box.append(el('b','',(ri+1)+'. '+entry.v.word));
+    const distractors=[];
+    for(const s of stories)for(const v of s.vocabulary)if(v.meaning!==entry.v.meaning&&!distractors.includes(v.meaning))distractors.push(v.meaning);
+    const choices=[entry.v.meaning,...distractors.slice(0,2)];
+    const choiceWrap=el('div','choices');
+    choices.forEach((meaning,oi)=>{const label=el('label','choice'),radio=document.createElement('input');radio.type='radio';radio.name='due-story-review-'+ri;radio.value=String(oi);radio.addEventListener('change',()=>reviewState[ri]=oi);label.append(radio,el('span','',meaning));choiceWrap.append(label);});
+    box.append(choiceWrap);review.append(box);
+   });
+   const feedback=el('p','feedback'),check=el('button','btn','Tekrarları kontrol et');check.type='button';check.addEventListener('click',()=>{
+    const missing=dueWords.filter((x,i)=>reviewState[i]===undefined).length;
+    if(missing){feedback.className='feedback bad';feedback.textContent=missing+' tekrar sorusunu henüz cevaplamadın.';return;}
+    let score=0;
+    dueWords.forEach((entry,i)=>{const ok=reviewState[i]===0;if(ok)score++;window.EnglishLearning.record({correct:ok,skill:'Hikâye kelime bilgisi',topic:entry.item.topic,level:entry.story.level});});
+    feedback.className='feedback'+(score===dueWords.length?'':' bad');
+    feedback.textContent='Tekrar sonucu: '+score+'/'+dueWords.length+'. '+(score===dueWords.length?'Harika! Bir sonraki tekrar aralığın uzatıldı.':'Yanlış yaptığın kelimeler yarın yeniden tekrar listesine alınacak.');
+    check.disabled=true;
+   });review.append(feedback,check);host.append(review);
+  }
   const picker=el('select','field');picker.setAttribute('aria-label','Hikâye seç');stories.forEach((s,i)=>{const o=el('option','',s.title);o.value=String(i);picker.append(o);});picker.value=String(current);picker.style.margin='10px 0';picker.addEventListener('change',()=>{current=Number(picker.value);showTr=false;resetPractice();render();});host.append(picker,el('h3','',story.title),el('p','muted small',story.summary));
   const read=el('div','card');story.paragraphs.forEach(p=>{const block=el('div','');block.style.marginBottom='13px';block.append(el('p','english',p.en));if(showTr)block.append(el('p','translation',p.tr));read.append(block);});host.append(read);
   const toggle=el('button','btn ghost',showTr?'Türkçe çeviriyi gizle':'Türkçe çeviriyi göster');toggle.type='button';toggle.addEventListener('click',()=>{showTr=!showTr;render();});host.append(toggle);
