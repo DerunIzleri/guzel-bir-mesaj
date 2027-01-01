@@ -300,6 +300,7 @@ words.push(...[
 
  // 9.000 kelimelik ana kelime havuzu: mevcut menü ve ana sayfa korunur.
 fetch('./vocabulary-9000.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ window.EnglishVocabularyIndex=new Set(data.words.map(w=>String(w||'').toLocaleLowerCase('en-US').trim()).filter(Boolean));
  const existing=new Set(words.map(w=>w[0].toLowerCase()));
  const extra=data.words.filter(w=>!existing.has(w.toLowerCase())).map((w,i)=>[w,'__TRANSLATE__','I am learning the word '+w+'.','Bu kelimeyi öğreniyorum: '+w+'.',i<1000?'A1':i<2500?'A2':i<4500?'B1':i<6500?'B2':i<8000?'C1':'C2']);
  words=words.concat(extra);
@@ -318,12 +319,13 @@ $('nextWord').addEventListener('click',()=>{data.wordIndex=(data.wordIndex+1)%wo
 $('knowWord').addEventListener('click',()=>{data.knownWords=Array.isArray(data.knownWords)?data.knownWords:[];const current=words[data.wordIndex%words.length][0];if(!data.knownWords.includes(current))data.knownWords.push(current);data.words=data.knownWords.length;data.wordIndex=(data.wordIndex+1)%words.length;save();paint();showWord()});showWord();
 
 // Bugünkü ders: yazılı cevapları kontrol et, yalnızca gerçekten tamamlanan adımları kabul et.
-const knownWordSet=new Set(words.map(w=>String(w[0]||'').toLowerCase().trim()));
+const knownWordSet=new Set(words.map(w=>String(w[0]||'').toLocaleLowerCase('en-US').trim()));
+function isKnownEnglishWord(word){const key=String(word||'').toLocaleLowerCase('en-US').replace(/^[^a-z]+|[^a-z'-]+$/g,'');return !!key&&(knownWordSet.has(key)||(window.EnglishVocabularyIndex&&window.EnglishVocabularyIndex.has(key)));}
 $('checkRecall').addEventListener('click',()=>{
  const entered=$('recallWords').value.toLowerCase().split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);
  const unique=[...new Set(entered)];
- const known=unique.filter(w=>knownWordSet.has(w));
- const unknown=unique.filter(w=>!knownWordSet.has(w));
+ const known=unique.filter(w=>isKnownEnglishWord(w));
+ const unknown=unique.filter(w=>!isKnownEnglishWord(w));
  $('recallFeedback').className='feedback '+(unique.length>=3&&known.length>=3?'':'bad');
  if(unique.length<3){$('recallFeedback').textContent='En az 3 farklı kelime yazmalısın.';$('recallDone').checked=false;$('recallDone').disabled=true;return;}
  if(known.length>=3){$('recallFeedback').textContent='Güzel! Sözlükte bulunan kelimeler: '+known.join(', ')+'.';$('recallDone').disabled=false;$('recallDone').checked=true;}
