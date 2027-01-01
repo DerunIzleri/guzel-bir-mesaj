@@ -194,6 +194,7 @@ const practiceBank=[
 ['C2','He ___ forgotten the appointment; he wrote it down.',['must have','might not have','can’t have'],2,'Can’t have geçmişte bir şeyin gerçekleşmiş olamayacağı çıkarımını verir.'],
 ['C2','Not only ___ the deadline, but she also improved the result.',['she met','did she meet','met she'],1,'Not only başta olduğunda yardımcı fiil özneden önce gelir.']
 ];
+window.practiceBank=practiceBank;
 let practicePool=[],practiceCurrent=null,practiceSeen=[];
 function levelRank(l){return ['A1','A2','B1','B2','C1','C2'].indexOf(l)}
 function getLevel(){return levelRank(data.level)>=0?data.level:'A1'}
@@ -392,7 +393,7 @@ const labels={positive:'Olumlu cümle',negative:'Olumsuz cümle',question:'Soru 
 const out=document.getElementById('sentenceOutput');out.classList.remove('hidden');
 out.innerHTML='<b>'+sentence+'</b><p class="small">Tür: '+labels[form]+'. Şimdi özneyi, zamanı veya cümle türünü değiştirerek aynı fikri yeniden kur.</p>';
 });
-const quiz=practiceBank.map(q=>[q[1],q[2],q[3],q[4],q[0]]);
+const quiz=window.practiceBank.map(q=>[q[1],q[2],q[3],q[4],q[0]]);
 let qi=0,grammarSeen=[];function showQ(){const level=window.getStudyLevel();let pool=quiz.filter(q=>q[4]===level);if(!pool.length)pool=quiz.filter(q=>levelRank(q[4])<=levelRank(level));let fresh=pool.filter(q=>!grammarSeen.includes(q[0]));if(!fresh.length){grammarSeen=[];fresh=pool.slice()}const q=fresh[Math.floor(Math.random()*fresh.length)];grammarSeen.push(q[0]);document.getElementById('grammarQuestion').textContent='['+q[4]+'] '+q[0];const box=document.getElementById('grammarChoices');box.innerHTML='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=String.fromCharCode(65+i)+') '+v;b.addEventListener('click',()=>{document.getElementById('grammarFeedback').className='feedback'+(i===q[2]?'':' bad');document.getElementById('grammarFeedback').textContent=(i===q[2]?'Doğru! ':'Henüz değil. Doğru cevap: '+q[1][q[2]]+'. ')+q[3];[...box.children].forEach(x=>x.disabled=true)});box.appendChild(b)});document.getElementById('grammarFeedback').textContent='';}
 document.getElementById('nextGrammarQuestion').addEventListener('click',showQ);showQ();
 })();
