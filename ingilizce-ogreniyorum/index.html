@@ -936,23 +936,57 @@ render();
 'use strict';
 const host=document.getElementById('storyApp');if(!host)return;
 fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi yüklenemedi');return r.json();}).then(data=>{
- const stories=data.stories||[];let current=0,showTr=false,answers={};
+ const stories=data.stories||[];let current=0,showTr=false,answers={},vocabAnswers={},vocabChecked=false;
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ const resetPractice=()=>{answers={};vocabAnswers={};vocabChecked=false;};
  function render(){
   const story=stories[current];host.replaceChildren();
   const top=el('div','day');top.append(el('span','tag',story.level+' · '+story.minutes+' dk'),el('small','muted',(current+1)+' / '+stories.length));host.append(top);
-  const picker=el('select','field');picker.setAttribute('aria-label','Hikâye seç');stories.forEach((s,i)=>{const o=el('option','',s.title);o.value=String(i);picker.append(o);});picker.value=String(current);picker.style.margin='10px 0';picker.addEventListener('change',()=>{current=Number(picker.value);showTr=false;answers={};render();});host.append(picker,el('h3','',story.title),el('p','muted small',story.summary));
+  const picker=el('select','field');picker.setAttribute('aria-label','Hikâye seç');stories.forEach((s,i)=>{const o=el('option','',s.title);o.value=String(i);picker.append(o);});picker.value=String(current);picker.style.margin='10px 0';picker.addEventListener('change',()=>{current=Number(picker.value);showTr=false;resetPractice();render();});host.append(picker,el('h3','',story.title),el('p','muted small',story.summary));
   const read=el('div','card');story.paragraphs.forEach(p=>{const block=el('div','');block.style.marginBottom='13px';block.append(el('p','english',p.en));if(showTr)block.append(el('p','translation',p.tr));read.append(block);});host.append(read);
   const toggle=el('button','btn ghost',showTr?'Türkçe çeviriyi gizle':'Türkçe çeviriyi göster');toggle.type='button';toggle.addEventListener('click',()=>{showTr=!showTr;render();});host.append(toggle);
   const vocab=el('div','card');vocab.append(el('h3','','Hikâyeden kelimeler'));const list=el('div','grid');story.vocabulary.forEach(v=>{const item=el('div','stat');item.append(el('b','',v.word),el('span','',v.meaning));list.append(item);});vocab.append(list);host.append(vocab);
+
+  const practice=el('div','card');practice.append(el('h3','','Kelime bilgisini dene'),el('p','muted small','Her kelimenin doğru Türkçe karşılığını seç. Kontrol ettiğinde öğretmen sistemi sonucunu öğrenme kaydına işler.'));
+  const vocabBoxes=[];
+  story.vocabulary.forEach((v,vi)=>{
+   const box=el('div','question');box.append(el('b','',(vi+1)+'. “'+v.word+'” ne demek?'));
+   const candidates=[v.meaning];
+   for(let step=1;step<story.vocabulary.length&&candidates.length<3;step++){const m=story.vocabulary[(vi+step)%story.vocabulary.length].meaning;if(!candidates.includes(m))candidates.push(m);}
+   const options=candidates.map((meaning,index)=>({meaning,correct:meaning===v.meaning,sort:(vi*3+index)%5})).sort((a,b)=>a.sort-b.sort);
+   const choices=el('div','choices');
+   options.forEach((option,oi)=>{const label=el('label','choice'),radio=document.createElement('input');radio.type='radio';radio.name='story-vocab-'+story.id+'-'+vi;radio.value=String(oi);radio.checked=vocabAnswers[vi]===oi;radio.addEventListener('change',()=>{vocabAnswers[vi]=oi;});label.append(radio,el('span','',option.meaning));choices.append(label);});
+   box.append(choices);if(vocabChecked){const good=options[vocabAnswers[vi]]&&options[vocabAnswers[vi]].correct;box.append(el('div','feedback'+(good?'':' bad'),(good?'Doğru! ':'Tekrar dene. Doğru karşılık: '+v.meaning+'. ')+(good?'Bu kelimenin anlamını doğru hatırladın.':'Kelime listesindeki açıklamayı yeniden oku.')));}
+   practice.append(box);vocabBoxes.push(box);
+  });
+  const vocabStatus=el('p','feedback');vocabStatus.id='storyVocabStatus';
+  const vocabCheck=el('button','btn','Kelime cevaplarımı kontrol et');vocabCheck.type='button';vocabCheck.addEventListener('click',()=>{
+   const missing=story.vocabulary.filter((v,i)=>vocabAnswers[i]===undefined).length;if(missing){vocabStatus.className='feedback bad';vocabStatus.textContent=missing+' kelime sorusunu henüz cevaplamadın.';return;}
+   if(!vocabChecked){story.vocabulary.forEach((v,i)=>{const selected=vocabBoxes[i].querySelectorAll('.choice')[vocabAnswers[i]],good=selected&&selected.textContent.trim()===v.meaning;if(window.EnglishLearning)window.EnglishLearning.record({correct:!!good,skill:'Hikâye kelime bilgisi',topic:'Hikâye: '+story.title+' · '+v.word,level:story.level});});vocabChecked=true;}
+   render();
+  });
+  practice.append(vocabStatus,vocabCheck);host.append(practice);
+
+  const writing=el('div','card');writing.append(el('h3','','Kendi cümleni kur'),el('p','muted small','Seçtiğin kelimeyi anlamına uygun, en az dört kelimelik özgün bir İngilizce cümlede kullan.'));
+  const target=el('select','field');target.setAttribute('aria-label','Cümlede kullanılacak kelime');story.vocabulary.forEach(v=>{const o=el('option','',v.word+' — '+v.meaning);o.value=v.word;target.append(o);});writing.append(target);
+  const sentence=el('textarea','field');sentence.rows=3;sentence.style.marginTop='8px';sentence.placeholder='Write your own English sentence…';sentence.setAttribute('aria-label','İngilizce örnek cümlen');writing.append(sentence);
+  const writingFeedback=el('div','');writingFeedback.setAttribute('aria-live','polite');
+  const writingCheck=el('button','btn ghost','Cümlemi gözden geçir');writingCheck.type='button';writingCheck.style.marginTop='8px';writingCheck.addEventListener('click',()=>{
+   const value=sentence.value.trim(),word=target.value.toLocaleLowerCase('en-US'),text=value.toLocaleLowerCase('en-US'),hasWord=text.includes(word),count=value.split(/\s+/).filter(Boolean).length;
+   if(!value){writingFeedback.className='feedback bad';writingFeedback.textContent='Önce İngilizce bir cümle yaz.';return;}
+   writingFeedback.className='feedback'+(hasWord&&count>=4?'':' bad');
+   if(!hasWord)writingFeedback.textContent='Seçtiğin “'+target.value+'” ifadesi cümlende görünmüyor. Kelimeyi anlamına uygun biçimde ekleyip yeniden dene.';
+   else if(count<4)writingFeedback.textContent='Kelimeyi kullandın; ancak daha açıklayıcı, en az dört kelimelik bir cümle yazmayı dene.';
+   else writingFeedback.textContent='Güzel başlangıç: hedef kelime cümlende yer alıyor. Şimdi zaman uyumunu, özne-fiil ilişkisini ve kelimenin bağlama uygunluğunu kontrol et. Bu çevrimdışı kontrol dilbilgisini kesin olarak puanlamaz.';
+  });writing.append(writingCheck,writingFeedback);host.append(writing);
+
   const quiz=el('div','card');quiz.id='storyQuiz';quiz.append(el('h3','','Okuduğunu anlama'));story.questions.forEach((q,qi)=>{const box=el('div','question');box.append(el('b','',(qi+1)+'. '+q.q));const choices=el('div','choices');q.options.forEach((option,oi)=>{const label=el('label','choice');const radio=document.createElement('input');radio.type='radio';radio.name='story-'+story.id+'-'+qi;radio.value=String(oi);radio.checked=answers[qi]===oi;radio.addEventListener('change',()=>{answers[qi]=oi;});label.append(radio,el('span','',option));choices.append(label);});box.append(choices);if(answers[qi]!==undefined){const good=answers[qi]===q.answer;box.append(el('div','feedback'+(good?'':' bad'),(good?'Doğru. ':'Yanlış. Doğru cevap: '+q.options[q.answer]+'. ')+q.why));}quiz.append(box);});
   const status=el('p','feedback');status.id='storyStatus';quiz.append(status);const check=el('button','btn','Cevaplarımı kontrol et');check.type='button';check.addEventListener('click',()=>{const missing=story.questions.filter((q,i)=>answers[i]===undefined).length;if(missing){status.textContent=missing+' soruyu henüz cevaplamadın.';return;}const score=story.questions.filter((q,i)=>answers[i]===q.answer).length;status.textContent='Sonuç: '+score+'/'+story.questions.length+' doğru. '+(score===story.questions.length?'Harika!':'Açıklamaları incele ve tekrar dene.');renderFeedback();});quiz.append(check);host.append(quiz);
-  const actions=el('div','lesson-actions');const prev=el('button','btn ghost','← Önceki');prev.type='button';prev.disabled=current===0;prev.addEventListener('click',()=>{current--;showTr=false;answers={};render();});const next=el('button','btn','Sonraki hikâye →');next.type='button';next.disabled=current===stories.length-1;next.addEventListener('click',()=>{current++;showTr=false;answers={};render();});actions.append(prev,next);host.append(actions);
+  const actions=el('div','lesson-actions');const prev=el('button','btn ghost','← Önceki');prev.type='button';prev.disabled=current===0;prev.addEventListener('click',()=>{current--;showTr=false;resetPractice();render();});const next=el('button','btn','Sonraki hikâye →');next.type='button';next.disabled=current===stories.length-1;next.addEventListener('click',()=>{current++;showTr=false;resetPractice();render();});actions.append(prev,next);host.append(actions);
  }
  function renderFeedback(){const story=stories[current],quiz=host.querySelector('#storyQuiz');if(!quiz)return;quiz.querySelectorAll('.question').forEach((box,i)=>{const q=story.questions[i],good=answers[i]===q.answer;let f=box.querySelector('.feedback');if(!f){f=el('div','feedback');box.append(f);}f.className='feedback'+(good?'':' bad');f.textContent=(good?'Doğru. ':'Yanlış. Doğru cevap: '+q.options[q.answer]+'. ')+q.why;});}
  render();
 }).catch(err=>{host.textContent='Hikâyeler şu anda yüklenemedi. Sayfayı yenileyerek tekrar dene.';console.error(err);});
-})();
-</script>
+})();</script>
 
 </body></html>
