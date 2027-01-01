@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": 3,
+  "version": 4,
   "status": "curated-core",
-  "entryCount": 919,
+  "entryCount": 990,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -11214,6 +11214,847 @@
       "exampleEn": "The figure is biographically significant.",
       "exampleTr": "Bu figür biyografik açıdan önemlidir.",
       "usage": "Bir kişinin yaşam öyküsü açısından değerlendirmeyi belirtir."
+    },
+    {
+      "word": "abnormal",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "anormal",
+        "olağan dışı"
+      ],
+      "exampleEn": "The test result was abnormal.",
+      "exampleTr": "Test sonucu normal dışıydı.",
+      "usage": "Beklenen veya olağan durumdan farklı olanı niteler."
+    },
+    {
+      "word": "abnormally",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "anormal biçimde",
+        "olağan dışı şekilde"
+      ],
+      "exampleEn": "The machine was operating abnormally.",
+      "exampleTr": "Makine olağan dışı şekilde çalışıyordu.",
+      "usage": "Bir durumun normalden farklı gerçekleştiğini belirtir."
+    },
+    {
+      "word": "abolish",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "kaldırmak",
+        "feshetmek"
+      ],
+      "exampleEn": "The law was abolished last year.",
+      "exampleTr": "Yasa geçen yıl kaldırıldı.",
+      "usage": "Bir sistemi, yasayı veya uygulamayı resmen sona erdirmektir."
+    },
+    {
+      "word": "abolition",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "kaldırılma",
+        "fesih"
+      ],
+      "exampleEn": "The abolition of the tax was welcomed.",
+      "exampleTr": "Verginin kaldırılması memnuniyetle karşılandı.",
+      "usage": "Bir yasa veya uygulamanın resmen sona erdirilmesidir."
+    },
+    {
+      "word": "abortion",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "kürtaj",
+        "gebeliğin sonlandırılması"
+      ],
+      "exampleEn": "The article discusses abortion laws.",
+      "exampleTr": "Makale kürtaj yasalarını ele alıyor.",
+      "usage": "Tıbbi ve hukuki bağlamda kullanılan terim."
+    },
+    {
+      "word": "abundance",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "bolluk",
+        "çok miktarda bulunma"
+      ],
+      "exampleEn": "The region has an abundance of water.",
+      "exampleTr": "Bölgede bol miktarda su var.",
+      "usage": "Bir şeyin ihtiyaçtan fazla veya çok miktarda bulunması."
+    },
+    {
+      "word": "abundant",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "bol",
+        "bereketli"
+      ],
+      "exampleEn": "Wildlife is abundant in the area.",
+      "exampleTr": "Bölgede yaban hayatı bol miktarda bulunuyor.",
+      "usage": "Çok miktarda mevcut olanı niteler."
+    },
+    {
+      "word": "abundantly",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "bol miktarda",
+        "fazlasıyla"
+      ],
+      "exampleEn": "The evidence is abundantly clear.",
+      "exampleTr": "Kanıtlar son derece açık.",
+      "usage": "Bir şeyin çok miktarda veya çok açık olduğunu vurgular."
+    },
+    {
+      "word": "accelerate",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "hızlandırmak",
+        "ivmelenmek"
+      ],
+      "exampleEn": "The car began to accelerate.",
+      "exampleTr": "Araba hızlanmaya başladı.",
+      "usage": "Hızın veya gelişme oranının artmasıdır."
+    },
+    {
+      "word": "acceleration",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "hızlanma",
+        "ivme"
+      ],
+      "exampleEn": "The vehicle's acceleration is impressive.",
+      "exampleTr": "Aracın hızlanması etkileyici.",
+      "usage": "Hızın artması veya fiziksel ivme."
+    },
+    {
+      "word": "accelerator",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "hızlandırıcı",
+        "gaz pedalı"
+      ],
+      "exampleEn": "Press the accelerator gently.",
+      "exampleTr": "Gaz pedalına yavaşça bas.",
+      "usage": "Araçta hızı artıran pedal veya süreci hızlandıran unsur."
+    },
+    {
+      "word": "accessible",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "erişilebilir",
+        "ulaşılabilir"
+      ],
+      "exampleEn": "The building is accessible by bus.",
+      "exampleTr": "Binaya otobüsle ulaşılabiliyor.",
+      "usage": "Ulaşılması, kullanılması veya anlaşılması kolay olanı niteler."
+    },
+    {
+      "word": "accessibility",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "erişilebilirlik"
+      ],
+      "exampleEn": "The website has improved accessibility.",
+      "exampleTr": "Web sitesinin erişilebilirliği iyileştirildi.",
+      "usage": "Herkesin, özellikle engelli bireylerin, bir hizmete ulaşabilme kolaylığı."
+    },
+    {
+      "word": "accessibly",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "erişilebilir biçimde"
+      ],
+      "exampleEn": "The information is presented accessibly.",
+      "exampleTr": "Bilgi erişilebilir bir biçimde sunuluyor.",
+      "usage": "Bilginin kolay anlaşılır veya ulaşılır biçimde sunulmasını anlatır."
+    },
+    {
+      "word": "accidental",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "kazara olan",
+        "istem dışı"
+      ],
+      "exampleEn": "The damage was accidental.",
+      "exampleTr": "Hasar kazara meydana geldi.",
+      "usage": "Kasıt olmadan gerçekleşen olayları niteler."
+    },
+    {
+      "word": "accidentally",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "kazara",
+        "yanlışlıkla"
+      ],
+      "exampleEn": "I accidentally deleted the file.",
+      "exampleTr": "Dosyayı yanlışlıkla sildim.",
+      "usage": "Bir eylemin istemeden gerçekleştiğini belirtir."
+    },
+    {
+      "word": "accident",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "kaza",
+        "talihsiz olay"
+      ],
+      "exampleEn": "He was injured in a car accident.",
+      "exampleTr": "Bir araba kazasında yaralandı.",
+      "usage": "İstenmeden meydana gelen ve zarar doğurabilen olay."
+    },
+    {
+      "word": "acclaim",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "övgü",
+        "takdir"
+      ],
+      "exampleEn": "The film received international acclaim.",
+      "exampleTr": "Film uluslararası övgü aldı.",
+      "usage": "Kamuoyundan veya eleştirmenlerden gelen güçlü takdir."
+    },
+    {
+      "word": "acclaim",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "övmek",
+        "takdir etmek"
+      ],
+      "exampleEn": "Critics acclaimed her performance.",
+      "exampleTr": "Eleştirmenler performansını övdü.",
+      "usage": "Bir başarıyı veya kişiyi açıkça takdir etmektir."
+    },
+    {
+      "word": "acclaimed",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "övgü almış",
+        "takdir edilmiş"
+      ],
+      "exampleEn": "It is an acclaimed novel.",
+      "exampleTr": "Övgü almış bir roman.",
+      "usage": "Eleştirmenler veya kamuoyu tarafından beğenilmiş olanı niteler."
+    },
+    {
+      "word": "acclamation",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "alkışla onaylama",
+        "tezahürat"
+      ],
+      "exampleEn": "The decision was greeted with acclamation.",
+      "exampleTr": "Karar alkışlarla karşılandı.",
+      "usage": "Bir kişiye veya karara topluca ve coşkuyla destek gösterilmesidir."
+    },
+    {
+      "word": "accommodate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "yer sağlamak",
+        "uyum sağlamak",
+        "karşılamak"
+      ],
+      "exampleEn": "The hotel can accommodate 200 guests.",
+      "exampleTr": "Otel 200 konuğu ağırlayabilir.",
+      "usage": "Kişi veya ihtiyaca yer/olanak sağlamak; accommodate to değişime uyum sağlamak."
+    },
+    {
+      "word": "accommodating",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "yardımsever",
+        "uyumlu"
+      ],
+      "exampleEn": "The staff were very accommodating.",
+      "exampleTr": "Personel oldukça yardımcı ve anlayışlıydı.",
+      "usage": "Başkalarının ihtiyaçlarına uyum göstermeye istekli kişiyi niteler."
+    },
+    {
+      "word": "accommodatingly",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "yardımsever biçimde"
+      ],
+      "exampleEn": "They responded accommodatingly to the request.",
+      "exampleTr": "Talebe anlayışlı biçimde yanıt verdiler.",
+      "usage": "Bir isteğe kolaylık sağlayacak biçimde karşılık vermeyi anlatır."
+    },
+    {
+      "word": "accompaniment",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "eşlik",
+        "refakat",
+        "eşlik eden müzik"
+      ],
+      "exampleEn": "The song has piano accompaniment.",
+      "exampleTr": "Şarkıya piyano eşlik ediyor.",
+      "usage": "Bir şeyi tamamlayan veya ona eşlik eden unsur."
+    },
+    {
+      "word": "accompanist",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "eşlikçi müzisyen"
+      ],
+      "exampleEn": "The singer thanked her accompanist.",
+      "exampleTr": "Şarkıcı eşlikçi müzisyenine teşekkür etti.",
+      "usage": "Bir soliste enstrümanla eşlik eden müzisyen."
+    },
+    {
+      "word": "accord",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "anlaşma",
+        "uyum"
+      ],
+      "exampleEn": "The countries reached an accord.",
+      "exampleTr": "Ülkeler anlaşmaya vardı.",
+      "usage": "Taraflar arasında sağlanan resmî veya genel uzlaşma."
+    },
+    {
+      "word": "accord",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "vermek",
+        "tanımak",
+        "uygun düşmek"
+      ],
+      "exampleEn": "The award accords recognition to young artists.",
+      "exampleTr": "Ödül genç sanatçıları takdir ediyor.",
+      "usage": "accord something to someone bir hak veya statü tanımak; accord with uyumlu olmak."
+    },
+    {
+      "word": "accordance",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "uyum",
+        "uygunluk"
+      ],
+      "exampleEn": "The work was done in accordance with the rules.",
+      "exampleTr": "İş kurallara uygun olarak yapıldı.",
+      "usage": "in accordance with kalıbıyla bir kurala uygunluğu anlatır."
+    },
+    {
+      "word": "accordingly",
+      "partOfSpeech": "adverb",
+      "level": "B1",
+      "meanings": [
+        "buna göre",
+        "gereğince"
+      ],
+      "exampleEn": "The plan changed, and we acted accordingly.",
+      "exampleTr": "Plan değişti ve biz de buna göre hareket ettik.",
+      "usage": "Önceki bilgi veya duruma uygun hareket etmeyi belirtir."
+    },
+    {
+      "word": "accountability",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "hesap verebilirlik",
+        "sorumluluk"
+      ],
+      "exampleEn": "Public accountability is essential.",
+      "exampleTr": "Kamusal hesap verebilirlik çok önemlidir.",
+      "usage": "Karar ve eylemler için açıklama yapma ve sorumluluk üstlenme yükümlülüğü."
+    },
+    {
+      "word": "accountable",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "hesap verebilir",
+        "sorumlu"
+      ],
+      "exampleEn": "Managers are accountable for their decisions.",
+      "exampleTr": "Yöneticiler kararlarından sorumludur.",
+      "usage": "Bir eylem veya sonuç için açıklama ve sorumluluk taşıyan."
+    },
+    {
+      "word": "accountably",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "hesap verebilir şekilde"
+      ],
+      "exampleEn": "The funds must be managed accountably.",
+      "exampleTr": "Fonlar hesap verebilir biçimde yönetilmelidir.",
+      "usage": "Kaynak ve kararların denetlenebilir sorumlulukla yönetilmesini belirtir."
+    },
+    {
+      "word": "accountancy",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "muhasebecilik",
+        "muhasebe mesleği"
+      ],
+      "exampleEn": "She plans to study accountancy.",
+      "exampleTr": "Muhasebe eğitimi almayı planlıyor.",
+      "usage": "Muhasebe mesleği veya alanı; özellikle British English."
+    },
+    {
+      "word": "accountant",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "muhasebeci"
+      ],
+      "exampleEn": "The accountant prepared the annual report.",
+      "exampleTr": "Muhasebeci yıllık raporu hazırladı.",
+      "usage": "Mali kayıtları ve hesapları düzenleyen uzman."
+    },
+    {
+      "word": "accounting",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "muhasebe"
+      ],
+      "exampleEn": "Accounting records must be accurate.",
+      "exampleTr": "Muhasebe kayıtları doğru olmalı.",
+      "usage": "Mali işlemlerin kaydedilmesi ve raporlanması alanı."
+    },
+    {
+      "word": "accounting",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "muhasebeyle ilgili"
+      ],
+      "exampleEn": "The company follows accounting standards.",
+      "exampleTr": "Şirket muhasebe standartlarına uyuyor.",
+      "usage": "Muhasebe kayıt ve uygulamalarıyla ilgili olanı niteler."
+    },
+    {
+      "word": "accumulate",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "biriktirmek",
+        "birikmek"
+      ],
+      "exampleEn": "Dust can accumulate quickly.",
+      "exampleTr": "Toz hızla birikebilir.",
+      "usage": "Zaman içinde miktar veya sayı olarak artmak/biriktirmek."
+    },
+    {
+      "word": "accumulation",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "birikim",
+        "biriktirme"
+      ],
+      "exampleEn": "The accumulation of data takes time.",
+      "exampleTr": "Veri birikimi zaman alır.",
+      "usage": "Zaman içinde bir araya gelen miktar veya süreç."
+    },
+    {
+      "word": "accumulative",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "birikimli",
+        "birikerek artan"
+      ],
+      "exampleEn": "The effect is accumulative.",
+      "exampleTr": "Etki birikimlidir.",
+      "usage": "Zaman içinde birikerek artan etki veya süreci niteler."
+    },
+    {
+      "word": "accumulator",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "akümülatör",
+        "biriktirici"
+      ],
+      "exampleEn": "The accumulator stores electrical energy.",
+      "exampleTr": "Akümülatör elektrik enerjisini depolar.",
+      "usage": "Enerji veya başka bir şeyi biriktiren cihaz/unsur."
+    },
+    {
+      "word": "accusation",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "suçlama",
+        "itham"
+      ],
+      "exampleEn": "He denied the accusation.",
+      "exampleTr": "Suçlamayı reddetti.",
+      "usage": "Bir kişiyi yanlış veya yasa dışı davranışla itham eden ifade."
+    },
+    {
+      "word": "accuse",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "suçlamak",
+        "itham etmek"
+      ],
+      "exampleEn": "They accused him of lying.",
+      "exampleTr": "Onu yalan söylemekle suçladılar.",
+      "usage": "accuse someone of something/doing something yapısıyla kullanılır."
+    },
+    {
+      "word": "accuser",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "suçlayan kişi",
+        "itham eden"
+      ],
+      "exampleEn": "The accuser gave a statement.",
+      "exampleTr": "Suçlayan kişi ifade verdi.",
+      "usage": "Bir başkasını suçlayan kişi."
+    },
+    {
+      "word": "accusing",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "suçlayıcı",
+        "itham eden"
+      ],
+      "exampleEn": "She gave him an accusing look.",
+      "exampleTr": "Ona suçlayıcı bir bakış attı.",
+      "usage": "Birini suçlu gösteren söz veya tavrı niteler."
+    },
+    {
+      "word": "accusingly",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "suçlayıcı biçimde"
+      ],
+      "exampleEn": "He looked at me accusingly.",
+      "exampleTr": "Bana suçlayıcı biçimde baktı.",
+      "usage": "Birini suçlar gibi davranmayı veya konuşmayı anlatır."
+    },
+    {
+      "word": "accusatory",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "itham edici",
+        "suçlayıcı"
+      ],
+      "exampleEn": "His tone sounded accusatory.",
+      "exampleTr": "Üslubu suçlayıcı geliyordu.",
+      "usage": "Suçlama veya itham içeren söz ve tavrı niteler."
+    },
+    {
+      "word": "accusatorily",
+      "partOfSpeech": "adverb",
+      "level": "C2",
+      "meanings": [
+        "itham eder biçimde"
+      ],
+      "exampleEn": "The question was phrased accusatorily.",
+      "exampleTr": "Soru itham eder biçimde ifade edilmişti.",
+      "usage": "Suçlayıcı bir üslupla konuşma veya yazma biçimini belirtir."
+    },
+    {
+      "word": "accusatorial",
+      "partOfSpeech": "adjective",
+      "level": "C2",
+      "meanings": [
+        "suçlayıcı",
+        "ithamla ilgili"
+      ],
+      "exampleEn": "The debate became accusatorial.",
+      "exampleTr": "Tartışma suçlayıcı bir hâl aldı.",
+      "usage": "İtham veya suçlama niteliği taşıyan; seyrek kullanılır."
+    },
+    {
+      "word": "accusatorially",
+      "partOfSpeech": "adverb",
+      "level": "C2",
+      "meanings": [
+        "suçlayıcı bir tarzda"
+      ],
+      "exampleEn": "He spoke accusatorially.",
+      "exampleTr": "Suçlayıcı bir tarzda konuştu.",
+      "usage": "İtham edici üslubu anlatan seyrek bir zarftır."
+    },
+    {
+      "word": "acoustic",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "akustik",
+        "sesle ilgili"
+      ],
+      "exampleEn": "The hall has excellent acoustic design.",
+      "exampleTr": "Salonun akustik tasarımı çok iyi.",
+      "usage": "Sesin oluşumu, yayılması veya mekândaki niteliğiyle ilgili."
+    },
+    {
+      "word": "acoustically",
+      "partOfSpeech": "adverb",
+      "level": "B2",
+      "meanings": [
+        "akustik açıdan"
+      ],
+      "exampleEn": "The room is acoustically well designed.",
+      "exampleTr": "Oda akustik açıdan iyi tasarlanmış.",
+      "usage": "Ses özellikleri bakımından değerlendirmeyi anlatır."
+    },
+    {
+      "word": "acoustics",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "akustik",
+        "ses bilimi"
+      ],
+      "exampleEn": "The acoustics of the theatre are excellent.",
+      "exampleTr": "Tiyatronun akustiği mükemmel.",
+      "usage": "Sesin mekânlarda yayılması ve algılanmasıyla ilgili özellikler/bilim."
+    },
+    {
+      "word": "acquaint",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "tanıştırmak",
+        "haberdar etmek"
+      ],
+      "exampleEn": "Please acquaint yourself with the guidelines.",
+      "exampleTr": "Lütfen yönergeleri öğren.",
+      "usage": "acquaint someone with something birini bir konuya aşina kılmak."
+    },
+    {
+      "word": "acquaintance",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "tanıdık",
+        "tanışıklık"
+      ],
+      "exampleEn": "He is an old acquaintance of mine.",
+      "exampleTr": "O benim eski bir tanıdığım.",
+      "usage": "Yakın arkadaş olmayan, tanınan kişi veya tanışıklık durumu."
+    },
+    {
+      "word": "acquaintanceship",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "tanışıklık ilişkisi"
+      ],
+      "exampleEn": "Their acquaintanceship began at university.",
+      "exampleTr": "Tanışıklıkları üniversitede başladı.",
+      "usage": "İki kişi arasındaki tanışıklık ilişkisi."
+    },
+    {
+      "word": "acquainted",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "aşina",
+        "tanışık"
+      ],
+      "exampleEn": "Are you acquainted with the procedure?",
+      "exampleTr": "Prosedüre aşina mısın?",
+      "usage": "be acquainted with bir kişi veya konu hakkında bilgi sahibi olmak."
+    },
+    {
+      "word": "acquiesce",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "istemeyerek kabul etmek",
+        "boyun eğmek"
+      ],
+      "exampleEn": "She finally acquiesced to the proposal.",
+      "exampleTr": "Sonunda öneriyi istemeyerek kabul etti.",
+      "usage": "İtiraz etmese de isteksizce bir kararı kabul etmektir."
+    },
+    {
+      "word": "acquiescence",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "rıza gösterme",
+        "boyun eğme"
+      ],
+      "exampleEn": "His silence was seen as acquiescence.",
+      "exampleTr": "Sessizliği rıza olarak görüldü.",
+      "usage": "Açıkça desteklemeden itiraz etmeyerek kabul etme durumu."
+    },
+    {
+      "word": "acquiescent",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "boyun eğen",
+        "itiraz etmeyen"
+      ],
+      "exampleEn": "The committee was acquiescent.",
+      "exampleTr": "Komite itiraz etmedi.",
+      "usage": "Karşı çıkmadan kabul etme eğilimini niteler."
+    },
+    {
+      "word": "acquiescently",
+      "partOfSpeech": "adverb",
+      "level": "C2",
+      "meanings": [
+        "itiraz etmeden",
+        "boyun eğerek"
+      ],
+      "exampleEn": "He nodded acquiescently.",
+      "exampleTr": "İtiraz etmeden başını salladı.",
+      "usage": "İsteksiz veya sessizce kabul etmeyi anlatan seyrek bir zarf."
+    },
+    {
+      "word": "acquirable",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "edinilebilir",
+        "elde edilebilir"
+      ],
+      "exampleEn": "The skill is acquirable through practice.",
+      "exampleTr": "Bu beceri pratikle edinilebilir.",
+      "usage": "Çaba veya süreçle elde edilebilen şeyi niteler."
+    },
+    {
+      "word": "acquirer",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "edinen",
+        "satın alan kurum"
+      ],
+      "exampleEn": "The acquirer completed the purchase.",
+      "exampleTr": "Satın alan kurum işlemi tamamladı.",
+      "usage": "Bir varlığı, şirketi veya hakkı edinen kişi/kurum."
+    },
+    {
+      "word": "acquisitive",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "edinmeye düşkün",
+        "biriktirmeci"
+      ],
+      "exampleEn": "He has an acquisitive attitude towards books.",
+      "exampleTr": "Kitap edinmeye düşkün bir tutumu var.",
+      "usage": "Sürekli mal, bilgi veya güç edinme isteğini niteler."
+    },
+    {
+      "word": "acquisitively",
+      "partOfSpeech": "adverb",
+      "level": "C2",
+      "meanings": [
+        "edinme hırsıyla"
+      ],
+      "exampleEn": "He looked at the collection acquisitively.",
+      "exampleTr": "Koleksiyona edinme hırsıyla baktı.",
+      "usage": "Bir şeyi elde etme arzusuyla davranmayı anlatan seyrek zarf."
+    },
+    {
+      "word": "acquisitiveness",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "edinme hırsı",
+        "biriktirme tutkusu"
+      ],
+      "exampleEn": "Her acquisitiveness worried her family.",
+      "exampleTr": "Biriktirme tutkusu ailesini endişelendirdi.",
+      "usage": "Sürekli sahip olma veya edinme isteği."
+    },
+    {
+      "word": "acquit",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "beraat ettirmek",
+        "aklamak"
+      ],
+      "exampleEn": "The court acquitted the defendant.",
+      "exampleTr": "Mahkeme sanığı beraat ettirdi.",
+      "usage": "Mahkemenin suçlamadan dolayı kişiyi suçsuz bulması."
+    },
+    {
+      "word": "acquittal",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "beraat",
+        "aklanma"
+      ],
+      "exampleEn": "The acquittal surprised the public.",
+      "exampleTr": "Beraat kararı kamuoyunu şaşırttı.",
+      "usage": "Mahkemenin sanığın suçsuz olduğuna karar vermesi."
+    },
+    {
+      "word": "acquitted",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "beraat etmiş",
+        "aklanmış"
+      ],
+      "exampleEn": "The acquitted man left the court.",
+      "exampleTr": "Beraat eden adam mahkemeden ayrıldı.",
+      "usage": "Suçlamadan mahkeme kararıyla kurtulmuş kişiyi niteler."
+    },
+    {
+      "word": "acquitting",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "beraat ettirme",
+        "aklama işlemi"
+      ],
+      "exampleEn": "The acquitting of the accused ended the trial.",
+      "exampleTr": "Sanığın beraat ettirilmesi davayı sona erdirdi.",
+      "usage": "Bir sanığın suçsuz bulunması eylemi; isim-fiil kullanımı seyrektir."
+    },
+    {
+      "word": "acquittal",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "beraat",
+        "aklanma"
+      ],
+      "exampleEn": "The judge announced the acquittal.",
+      "exampleTr": "Yargıç beraat kararını açıkladı.",
+      "usage": "Suçlamadan hukuken aklanma kararı."
     }
   ]
 }
