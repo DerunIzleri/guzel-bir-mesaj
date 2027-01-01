@@ -123,7 +123,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 <h2>🎬 Duyguya duyarlı altyazı çevirisi</h2>
 <p class="muted">SRT altyazı dosyanı yükle. Altyazıları zaman kodlarıyla birlikte görüntüleyebilir, Türkçe karşılıklarını düzenleyebilir ve yeniden SRT olarak kaydedebilirsin.</p>
 <div class="notice"><b>Çeviri doğruluğu:</b> Bu ilk sürüm çevrimdışı çalışır. Kayıtlı sözlükte tam karşılığı bulunan ifadeleri önerir; diğer satırları boş bırakır. Bilmediği cümleleri uydurmaz. Duygu/üslup seçimi çeviri taslağına rehberlik eder; ses tonunu henüz analiz etmez.</div>
-<div class="card"><label for="subtitleFile"><b>1. SRT dosyasını seç</b></label><input class="field" id="subtitleFile" type="file" accept=".srt,text/plain" style="margin-top:8px"><p class="small muted" id="subtitleFileInfo">Yalnızca .srt dosyaları desteklenir.</p></div>
+<div class="card"><b>1. SRT altyazı dosyanı ekle</b><p class="small muted">Telefonundan veya bilgisayarından .srt dosyasını seç.</p><input id="subtitleFile" type="file" accept=".srt,text/plain,application/x-subrip" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="btn" id="subtitleChooseFile" type="button">📂 Altyazı dosyası seç</button><p class="small muted" id="subtitleFileInfo" aria-live="polite">Henüz dosya seçilmedi.</p></div>
 <div class="two">
 <div><label for="subtitleTone"><b>2. Çeviri tonu</b></label><select class="field" id="subtitleTone"><option value="natural">Doğal ve akıcı</option><option value="literal">Birebir ve sadık</option><option value="emotional">Duyguyu yansıtan</option><option value="formal">Resmî</option><option value="casual">Günlük ve samimi</option></select></div>
 <div><label for="subtitleMood"><b>3. Sahnenin duygusu</b></label><select class="field" id="subtitleMood"><option value="auto">Bağlama göre ben seçeceğim</option><option value="angry">Öfkeli / gergin</option><option value="sad">Üzgün / kırgın</option><option value="happy">Mutlu / neşeli</option><option value="loving">Sevgi dolu</option><option value="fearful">Korkulu / endişeli</option><option value="sarcastic">Alaycı / ironik</option><option value="neutral">Nötr</option></select></div>
@@ -825,6 +825,7 @@ persist();
 'use strict';
 const file=document.getElementById('subtitleFile'),prepare=document.getElementById('subtitlePrepare'),exportBtn=document.getElementById('subtitleExport'),editor=document.getElementById('subtitleEditor'),status=document.getElementById('subtitleStatus'),info=document.getElementById('subtitleFileInfo');
 if(!file||!prepare||!exportBtn||!editor)return;
+document.getElementById('subtitleChooseFile')?.addEventListener('click',()=>file.click());
 let cues=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseSrt(raw){
