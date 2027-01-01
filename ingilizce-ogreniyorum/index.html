@@ -737,11 +737,17 @@ function renderLessons(){
   b.addEventListener('click',()=>{
    const page=document.getElementById('grammarTopicPage');
    const content=document.getElementById('grammarTopicContent');
+   if(!page||!content){console.error('Gramer ders sayfası bulunamadı.');return;}
    content.replaceChildren();
    const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer menüsüne dön';
-   back.addEventListener('click',()=>{window.openAppPage('home');document.getElementById('openMenu').click();grammarMenuTopics.hidden=false;grammarMenuToggle.setAttribute('aria-expanded','true');});
+   back.addEventListener('click',()=>{window.openAppPage('home');grammarMenuTopics.hidden=false;grammarMenuToggle.setAttribute('aria-expanded','true');grammarMenuToggle.querySelector('b').textContent='－';document.getElementById('openMenu').click();});
    content.append(back,openLesson(x));
-   window.openAppPage('grammar-topic-page');
+   document.body.classList.remove('show-home','show-layout','show-teacher','show-methods','show-progress');
+   document.querySelectorAll('.wrap>section.section').forEach(section=>section.classList.remove('active-page'));
+   page.classList.add('active-page');
+   document.body.classList.add('show-page');
+   history.replaceState(null,'','#grammar-topic-page');
+   window.scrollTo({top:0,behavior:'smooth'});
    document.getElementById('closeMenu').click();
   });
   grammarMenuTopics.append(b);
