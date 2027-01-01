@@ -682,6 +682,7 @@ function openLesson(x){
  gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
  viewBar.append(viewLabel,gridBtn,scrollBtn);
  panel.append(top,viewBar,content);
+ return panel;
 }
 let selectedGrammarTopic=null;
 function renderLessons(){
@@ -705,8 +706,7 @@ function renderLessons(){
   const oldDetail=document.getElementById('grammarLessonDetail');if(oldDetail)oldDetail.remove();
   if(wasOpen){b.classList.remove('selected');b.setAttribute('aria-pressed','false');return;}
   b.classList.add('selected');b.setAttribute('aria-pressed','true');
-  openLesson(x);
-  const detail=document.getElementById('grammarLessonDetail');
+  const detail=openLesson(x);
   if(detail){b.insertAdjacentElement('afterend',detail);detail.scrollIntoView({behavior:'smooth',block:'nearest'});}
  });
   topics.append(b);
