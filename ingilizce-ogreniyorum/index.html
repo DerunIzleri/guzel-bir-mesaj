@@ -339,20 +339,78 @@ $('checkBe').addEventListener('click',()=>{
  $('beFeedback').textContent=ok?'Doğru! “She” ile “is” kullanılır.':'Tekrar dene. “She” üçüncü tekil şahıstır; doğru cevap “is”.';
  $('beDone').checked=!!ok;$('beDone').disabled=!ok;
 });
-$('checkSentences').addEventListener('click',()=>{
- const lines=$('mySentences').value.split(/[\n.!?]+/).map(x=>x.trim()).filter(Boolean);
- const checks=[/^i am\b/i,/^i live\b/i,/^i like\b/i];
- const hits=checks.map(re=>lines.some(line=>re.test(line)));
- $('sentenceFeedback').className='feedback '+(hits.every(Boolean)?'':'bad');
- $('sentenceFeedback').textContent=hits.every(Boolean)?'Üç kalıbı da kullandın. Güzel çalışma!':'Eksik kalıplar: '+['I am…','I live…','I like…'].filter((x,i)=>!hits[i]).join(', ')+'. Her biriyle bir cümle yaz.';
- $('sentencesDone').checked=hits.every(Boolean);$('sentencesDone').disabled=!hits.every(Boolean);
-});
+function splitPracticeSentences(raw){
+ return raw.replace(/\r/g,'\n').split(/\n|(?=\s+I\s+(?:am|live|like)\b)/i).map(x=>x.trim().replace(/[.!?]+$/,'')).filter(Boolean);
+}
+function analyzePracticeSentence(sentence,kind){
+ const s=sentence.trim(),low=s.toLowerCase();
+ if(kind==='am'){
+  if(!/^i\s+am\b/i.test(s))return {ok:false,issue:'Cümle “I am” ile başlamalı.',fix:'I am human.'};
+  if(/^i am a human$/i.test(s))return {ok:true,note:'Dilbilgisi doğru. Daha doğal ve kısa kullanım: “I am human.”'};
+  if(/^i am\s+\w+/i.test(s))return {ok:true,note:'“I am” yapısını doğru kullanmışsın. Devamındaki ifadeyi de bağlama göre kontrol et.'};
+  return {ok:false,issue:'“I am” sonrasında bir özellik, isim veya durum gelmeli.',fix:'I am happy. / I am a student.'};
+ }
+ if(kind==='live'){
+  if(!/^i\s+live\b/i.test(s))return {ok:false,issue:'Cümle “I live” ile başlamalı.',fix:'I live in Adana.'};
+  if(/^i lives+(?:in|at|on)/i.test(s))return {ok:true,note:'Yer bildiren edatı doğru kullanmışsın.'};
+  if(/^i lives+(?:here|there|abroad|nearby)/i.test(s))return {ok:true,note:'Bu kullanım doğru; yer zarfı edatsız kullanılabilir.'};
+  const place=s.replace(/^i live\s+/i,'');
+  if(/^moon$/i.test(place))return {ok:false,issue:'“Live” sonrasında bu anlamda “on” edatı ve genellikle “the” gerekir.',fix:'I live on the Moon.'};
+  return {ok:false,issue:'Yaşadığın yeri söylerken genellikle in, at veya on gerekir.',fix:'I live in Adana. / I live on a farm.'};
+ }
+ if(kind==='like'){
+  if(!/^i\s+like\b/i.test(s))return {ok:false,issue:'Cümle “I like” ile başlamalı.',fix:'I like blue.'};
+  if(/^i likes+w+/i.test(s))return {ok:true,note:'Cümle dilbilgisi bakımından kurulmuş. Daha ayrıntılı ifade ekleyebilirsin.'};
+  return {ok:false,issue:'“Like” sonrasında sevdiğin şey veya etkinlik gelmeli.',fix:'I like music. / I like reading.'};
+ }
+ return {ok:false,issue:'Cümle tanınamadı.',fix:'I am happy. / I live in Adana. / I like music.'};
+}
+function renderSentenceFeedback(){
+ const raw=$('mySentences').value.trim();
+ if(!raw){$('sentenceFeedback').className='feedback bad';$('sentenceFeedback').textContent='Önce üç cümleni yaz.';return false;}
+ const sentences=splitPracticeSentences(raw);
+ const specs=[['I am','am'],['I live','live'],['I like','like']];
+ const results=specs.map(([label,kind])=>{const line=sentences.find(x=>new RegExp('^'+label.replace(' ','\\s+')+'\\b','i').test(x));return {label,line,result:line?analyzePracticeSentence(line,kind):{ok:false,issue:'Bu cümleyi bulamadım.',fix:kind==='am'?'I am happy.':kind==='live'?'I live in Adana.':'I like music.'}};});
+ const good=results.filter(x=>x.result.ok).length;
+ $('sentenceFeedback').className='feedback '+(good===3?'':'bad');
+ $('sentenceFeedback').innerHTML='<b>'+good+'/3 cümle uygun.</b><ul>'+results.map(x=>'<li><b>'+x.label+':</b> '+(x.line?x.line.replace(/&/g,'&amp;').replace(/</g,'&lt;'):'Yazılmamış')+'<br>'+(x.result.ok?'✓ '+x.result.note:'✗ '+x.result.issue+'<br><b>Düzeltme:</b> '+x.result.fix)+'</li>').join('')+'</ul>';
+ $('sentencesDone').checked=good===3;$('sentencesDone').disabled=good!==3;
+ if(window.EnglishLearning)window.EnglishLearning.record({correct:good===3,skill:'Cümle kurma',topic:'I am / I live / I like',level:'A1'});
+ return good===3;
+}
+$('checkSentences').addEventListener('click',renderSentenceFeedback);
 $('speakSentences').addEventListener('click',()=>{
  const text=$('mySentences').value.trim();
  if(!text){$('lessonFeedback').className='feedback bad';$('lessonFeedback').textContent='Önce üçüncü adıma cümlelerini yaz.';return;}
  if(!('speechSynthesis' in window)){ $('lessonFeedback').className='feedback bad';$('lessonFeedback').textContent='Bu tarayıcı seslendirmeyi desteklemiyor. Cümlelerini kendin sesli oku.';return;}
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';window.speechSynthesis.speak(utterance);
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.9;window.speechSynthesis.speak(utterance);
 });
+(function addSpeechRecognition(){
+ const button=document.createElement('button');button.type='button';button.className='btn ghost';button.id='recognizeSentences';button.textContent='🎙️ Okuduğumu dinle ve kontrol et';
+ $('speakSentences').after(button);
+ const out=document.createElement('div');out.id='speechFeedback';out.className='feedback';out.setAttribute('aria-live','polite');button.after(out);
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){button.addEventListener('click',()=>{out.className='feedback bad';out.textContent='Bu tarayıcı ses tanımayı desteklemiyor. Seslendirme düğmesi yalnızca örnek cümleyi okur; telaffuzunu ölçmez. Chrome’da mikrofon izni ve ses tanıma desteği gerekir.';});return;}
+ button.addEventListener('click',()=>{
+  const expected=$('mySentences').value.trim();
+  if(!expected){out.className='feedback bad';out.textContent='Önce okuyacağın İngilizce cümleleri yaz.';return;}
+  const recognition=new SR();recognition.lang='en-US';recognition.continuous=false;recognition.interimResults=false;
+  button.disabled=true;button.textContent='Dinliyorum…';out.className='feedback';out.textContent='Mikrofon izni istenebilir. Cümlelerini şimdi sesli oku.';
+  recognition.onresult=e=>{
+   const heard=e.results[0][0].transcript;
+   const norm=x=>x.toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+   const a=norm(expected).split(' '),b=norm(heard).split(' ');
+   let same=0;b.forEach((w,i)=>{if(w===a[i])same++;});
+   const ratio=Math.round(100*same/Math.max(a.length,b.length,1));
+   out.className='feedback '+(ratio>=85?'':'bad');
+   out.innerHTML='<b>Tarayıcının duyduğu:</b> '+heard.replace(/</g,'&lt;')+'<br><b>Yazdığın metin:</b> '+expected.replace(/</g,'&lt;')+'<br><b>Kelime eşleşmesi:</b> %'+ratio+'<p>Bu oran yalnızca konuşma tanımanın yazdığın metinle kelime eşleşmesini gösterir; gerçek telaffuz puanı değildir. Yanlış duyulan kelimeleri tekrar söyleyip yeniden deneyebilirsin.</p>';
+  };
+  recognition.onerror=e=>{out.className='feedback bad';out.textContent='Ses tanıma hatası: '+e.error+'. Mikrofon iznini, internet bağlantısını ve tarayıcı desteğini kontrol et.';};
+  recognition.onend=()=>{button.disabled=false;button.textContent='🎙️ Tekrar oku ve kontrol et';};
+  try{recognition.start();}catch(e){button.disabled=false;button.textContent='🎙️ Okuduğumu dinle ve kontrol et';out.className='feedback bad';out.textContent='Mikrofon başlatılamadı. Biraz sonra tekrar dene.';}
+ });
+})();
+
 $('finishLesson').addEventListener('click',()=>{let checked=[...document.querySelectorAll('.task')].filter(x=>x.checked).length;if(checked<4){$('lessonFeedback').className='feedback bad';$('lessonFeedback').textContent='Dört adımı da tamamlamanı öneririm. Bitiremediysen sorun değil; kaldığın yerden devam edebilirsin.';return}data.done++;let today=new Date().toISOString().slice(0,10);if(data.lastDay!==today){data.streak++;data.lastDay=today}save();paint();$('lessonFeedback').className='feedback';$('lessonFeedback').textContent='Tebrikler! Bugünkü çalışmanı tamamladın. Yarın kısa tekrar ile devam edeceğiz.';});
 })();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Çevrimdışı destek etkinleştirilemedi",err)));}</script>
