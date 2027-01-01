@@ -116,7 +116,21 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .drawer-links .drawer-home-link span{background:#ded8ff;color:#5140a7;font-size:20px}
 
 
-/* Modern, okunaklı gramer ders alanı */
+
+/* İki ders yerleşimini ayrı ayrı karşılaştırma */
+.grammar-view-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.grammar-view-switch span{font-size:12px;color:#777187;font-weight:650;margin-right:2px}
+.grammar-view-switch button{border:1px solid #e3ddf1;border-radius:20px;background:#fff;color:#625a79;padding:8px 12px;font:600 12px inherit;cursor:pointer}
+.grammar-view-switch button.active{background:#eee9ff;border-color:#9a87dc;color:#514095}
+.grammar-layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch}
+.grammar-layout-grid>*{min-width:0;margin:0}
+.grammar-layout-grid .grammar-practice{grid-column:1/-1}
+.grammar-layout-scroll{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.grammar-layout-scroll>*{flex:0 0 84%;min-width:0;scroll-snap-align:start;margin:0}
+.grammar-layout-scroll .grammar-example-list{display:grid;grid-template-columns:1fr}
+.grammar-layout-scroll .grammar-practice{display:flex;flex-direction:column}
+@media(max-width:600px){.grammar-layout-grid{grid-template-columns:1fr}.grammar-layout-grid .grammar-practice{grid-column:auto}.grammar-layout-scroll>*{flex-basis:88%}}
+\n/* Modern, okunaklı gramer ders alanı */
 .grammar-lesson{display:flex;flex-direction:column;gap:16px;margin:14px 0 20px;padding:18px;border:1px solid #e5def8;border-radius:22px;background:#fff;box-shadow:0 12px 32px rgba(61,45,112,.09);width:100%;box-sizing:border-box}
 .grammar-lesson-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:13px;border-bottom:1px solid #eeeaf7}
 .grammar-lesson-eyebrow{display:inline-block;color:#7962c7;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:6px}
@@ -658,7 +672,16 @@ function openLesson(x){
  const correct=opts[1];const choices=document.createElement('div');choices.className='grammar-choices';const feedback=document.createElement('p');feedback.className='grammar-feedback';
  opts.forEach(v=>{const btn=document.createElement('button');btn.type='button';btn.className='grammar-choice';btn.textContent=v;btn.addEventListener('click',()=>{feedback.className='grammar-feedback '+(v===correct?'correct':'incorrect');feedback.textContent=v===correct?'✓ Doğru cevap. '+g.tip:'Tekrar deneyelim. Doğru cevap: '+correct+'. '+g.tip;});choices.append(btn);});
  practice.append(practiceTitle,q,choices,feedback);
- panel.append(top,intro,formula,exSection,tip,practice);
+ const viewBar=document.createElement('div');viewBar.className='grammar-view-switch';
+ const viewLabel=document.createElement('span');viewLabel.textContent='Görünüm:';
+ const gridBtn=document.createElement('button');gridBtn.type='button';gridBtn.textContent='Yan yana';gridBtn.className='active';
+ const scrollBtn=document.createElement('button');scrollBtn.type='button';scrollBtn.textContent='Yatay kartlar';
+ const content=document.createElement('div');content.className='grammar-layout-grid';
+ const sections=[intro,formula,exSection,tip,practice];sections.forEach(el=>content.append(el));
+ const setView=(mode)=>{content.className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
+ gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
+ viewBar.append(viewLabel,gridBtn,scrollBtn);
+ panel.append(top,viewBar,content);
 }
 let selectedGrammarTopic=null;
 function renderLessons(){
