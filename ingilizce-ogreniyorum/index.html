@@ -116,12 +116,12 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .drawer-links .drawer-home-link span{background:#ded8ff;color:#5140a7;font-size:20px}
 
 /* Gramer konuları: önce başlıklar, seçim yapılınca ilgili açıklama kartı görünür. */
-.grammar-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#grammarLessons{display:block!important;width:100%;min-width:0}#grammarLessons>p{margin:12px 0 8px}.grammar-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;width:100%}
 .grammar-topic-button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:54px;padding:12px 13px;border:1px solid #e6e0f5;border-radius:13px;background:linear-gradient(135deg,#fff,#f7f4ff);color:#35286f;font-family:inherit;font-size:14px;font-weight:650;line-height:1.35;cursor:pointer}
 .grammar-topic-button small{flex:none;border-radius:20px;padding:3px 8px;background:#eeeaff;color:#7655c5;font-size:11px;font-weight:800}
 .grammar-topic-button.selected{border-color:#8b75e8;background:linear-gradient(120deg,#eeeaff,#f5f1ff);box-shadow:0 0 0 2px #8b75e81a}
 .grammar-topic-card{margin-top:13px;border-color:#dcd3fa;background:linear-gradient(145deg,#fbf9ff,#f1f7ff)}
-@media(max-width:420px){.grammar-topic-list{grid-template-columns:1fr}.grammar-topic-button{min-height:49px}}
+@media(max-width:600px){.grammar-topic-list{grid-template-columns:1fr}.grammar-topic-button{min-height:49px}}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 </head><body><div class="wrap">
