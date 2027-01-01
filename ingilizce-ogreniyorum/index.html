@@ -1025,7 +1025,16 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
        const sentenceCheck=el('button','btn ghost','Cümlemi kontrol et');sentenceCheck.type='button';sentenceCheck.style.marginTop='8px';
        const sentenceFeedback=el('div','');sentenceFeedback.setAttribute('aria-live','polite');let sentenceRecorded=false;
        sentenceCheck.addEventListener('click',()=>{
-        const value=sentenceInput.value.trim(),tokens=value.split(/\\s+/).filter(Boolean),escaped=entry.v.word.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\retry.append(answerChoices,retryFeedback,retryButton);detail.box.append(retry);'),hasWord=new RegExp('(^|[^a-z])'+escaped+'([^a-z]|$)','i').test(value);
+        const value=sentenceInput.value.trim(),tokens=value.split(/\s+/).filter(Boolean),hasWord=value.toLocaleLowerCase('en-US').includes(entry.v.word.toLocaleLowerCase('en-US'));
+        if(!value){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Önce kendi İngilizce cümleni yaz.';return;}
+        if(!hasWord){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='“'+entry.v.word+'” kelimesi cümlende yok. Anlamını düşünerek cümlene ekle ve yeniden dene.';return;}
+        if(tokens.length<4){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Kelimeyi kullandın. Şimdi en az dört kelimelik, daha tamamlanmış bir cümle kur.';return;}
+        sentenceFeedback.className='feedback';sentenceFeedback.textContent='Güzel! Hedef kelimeyi yeterince uzun bir cümlede kullandın. Şimdi cümlenin anlamını, zamanını ve özne-fiil uyumunu gözden geçir. Bu çevrimdışı kontrol dilbilgisini kesin olarak değerlendiremez.';
+        if(!sentenceRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Kendi cümlesini kurma',topic:'Hikâye cümle üretimi: '+entry.story.title+' · '+entry.v.word,level:entry.story.level});sentenceRecorded=true;}
+       });
+       exercise.append(sentenceInput,sentenceCheck,sentenceFeedback);retry.append(exercise);
+      }
+      retry.append(answerChoices,retryFeedback,retryButton);'),hasWord=new RegExp('(^|[^a-z])'+escaped+'([^a-z]|$)','i').test(value);
         if(!value){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Önce kendi İngilizce cümleni yaz.';return;}
         if(!hasWord){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='“'+entry.v.word+'” kelimesi cümlende yok. Anlamını düşünerek cümlene ekle ve yeniden dene.';return;}
         if(tokens.length<4){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Kelimeyi kullandın. Şimdi en az dört kelimelik, daha tamamlanmış bir cümle kur.';return;}
