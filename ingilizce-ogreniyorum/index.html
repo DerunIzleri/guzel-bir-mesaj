@@ -538,7 +538,7 @@ let stats={correct:0,wrong:0,review:[],history:[]};
 try{stats={...stats,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
 function save(){try{localStorage.setItem(key,JSON.stringify(stats))}catch(e){}}
 function paint(){const total=stats.correct+stats.wrong,accuracy=total?Math.round(stats.correct/total*100):0;$('trackedCorrect').textContent=stats.correct;$('trackedWrong').textContent=stats.wrong;$('trackedAccuracy').textContent='%'+accuracy;$('trackedReviews').textContent=stats.review.length;$('trackedAdvice').textContent=total<5?'Biraz daha soru çöz; yeterli veri oluşunca eksik konularını göstereceğim.':accuracy>=85?'Çok iyi gidiyorsun. Bir üst zorluk düzeyinde pratik yapabilirsin.':accuracy>=60?'Temelin gelişiyor. Yanlış yaptığın soruları tekrar et.':'Biraz yavaşla; açıklamaları oku ve tekrar sorularına dön.'}
-function record(ok,source,question){stats[ok?'correct':'wrong']++;if(!ok&&question&&!stats.review.includes(question))stats.review.push(question);stats.history.push({ok,source,question,at:Date.now()});if(stats.history.length>250)stats.history=stats.history.slice(-250);save();paint()}
+function record(ok,source,question){if(window.EnglishLearning)window.EnglishLearning.record({correct:ok,skill:source,topic:question||source,question:question||'',level:window.getStudyLevel?window.getStudyLevel():'A1'});stats[ok?'correct':'wrong']++;if(!ok&&question&&!stats.review.includes(question))stats.review.push(question);stats.history.push({ok,source,question,at:Date.now()});if(stats.history.length>250)stats.history=stats.history.slice(-250);save();paint()}
 paint();
 const seen=new WeakSet();
 function watchFeedback(id,source,questionId){const el=$(id);if(!el)return;const observer=new MutationObserver(()=>{const text=el.textContent||'';if(!text.trim())return;const token=text+'|'+(el.className||'');if(el.dataset.lastTracked===token)return;el.dataset.lastTracked=token;if(/Doğru!|Doğruya çok yakın|kontrol başarılı|Üç doğru cevap/i.test(text))record(true,source,questionId?$(questionId)?.textContent:'');else if(/doğru cevap|tekrar dene|Tam eşleşmedi|Eksik kalıplar|Bu kez olmadı|Henüz değil/i.test(text))record(false,source,questionId?$(questionId)?.textContent:'')});observer.observe(el,{childList:true,subtree:true,characterData:true})}
@@ -569,4 +569,59 @@ function updateChat(){chat.href='https://chatgpt.com/?q='+encodeURIComponent('Ac
 $('askLocalTeacher').addEventListener('click',()=>{const text=q.value.trim();if(!text){answer.className='feedback bad';answer.textContent='Önce merak ettiğin konuyu Türkçe veya İngilizce yaz.';return}answer.className='feedback';answer.innerHTML=explain(text);updateChat();});
 q.addEventListener('input',updateChat);
 })();
-</script></body></html>
+</script>
+<script>
+/* Ortak öğrenme altyapısı: seviye, beceri ustalığı ve aralıklı tekrar */
+(function(){
+'use strict';
+const KEY='ingilizce-ogreniyorum-learning-core-v1';
+const LEVELS=['A1','A2','B1','B2','C1','C2'];
+const INTERVALS=[1,3,7,14,30,60];
+const fresh=()=>({version:1,targetLevel:'A1',adaptiveLevel:'A1',attempts:0,skills:{},topics:{},review:[],history:[],lastStudyDate:''});
+let state=fresh();
+try{
+ const old=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(old&&old.version===1)state={...fresh(),...old,skills:old.skills||{},topics:old.topics||{},review:Array.isArray(old.review)?old.review:[],history:Array.isArray(old.history)?old.history:[]};
+}catch(_){}
+const rank=l=>Math.max(0,LEVELS.indexOf(l));
+const today=()=>new Date().toISOString().slice(0,10);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Öğrenme verisi kaydedilemedi',e);}}
+function clean(s){return String(s||'').trim().slice(0,240);}
+function record(result){
+ const skill=clean(result.skill)||'Genel',topic=clean(result.topic)||skill,level=LEVELS.includes(result.level)?result.level:state.adaptiveLevel;
+ const ok=!!result.correct,now=Date.now(),sk=state.skills[skill]||(state.skills[skill]={correct:0,wrong:0,streak:0});
+ sk[ok?'correct':'wrong']=(sk[ok?'correct':'wrong']||0)+1;sk.streak=ok?(sk.streak||0)+1:0;
+ const tp=state.topics[topic]||(state.topics[topic]={correct:0,wrong:0,level});
+ tp[ok?'correct':'wrong']=(tp[ok?'correct':'wrong']||0)+1;tp.level=level;tp.lastSeen=now;
+ const existing=state.review.find(x=>x.topic===topic);
+ if(ok){
+   if(existing){existing.stage=Math.min(INTERVALS.length-1,(existing.stage||0)+1);existing.due=now+INTERVALS[existing.stage]*86400000;existing.lastResult='correct';}
+ }else{
+   if(existing){existing.stage=0;existing.due=now+86400000;existing.lastResult='wrong';}
+   else state.review.push({topic,skill,stage:0,due:now+86400000,lastResult:'wrong'});
+ }
+ state.attempts++;state.lastStudyDate=today();
+ state.history.push({at:now,correct:ok,skill,topic,level});
+ if(state.history.length>1200)state.history=state.history.slice(-1200);
+ adapt();persist();window.dispatchEvent(new CustomEvent('english-learning-updated',{detail:summary()}));
+}
+function adapt(){
+ const recent=state.history.slice(-30);
+ if(recent.length<12)return;
+ const accuracy=recent.filter(x=>x.correct).length/recent.length;
+ const current=rank(state.adaptiveLevel),target=rank(state.targetLevel);
+ if(accuracy>=.85&&current<target)state.adaptiveLevel=LEVELS[current+1];
+ else if(accuracy<.55&&current>0)state.adaptiveLevel=LEVELS[current-1];
+}
+function setTargetLevel(level){if(!LEVELS.includes(level))return false;state.targetLevel=level;if(rank(state.adaptiveLevel)>rank(level))state.adaptiveLevel=level;persist();return true;}
+function summary(){
+ const total=state.history.length,correct=state.history.filter(x=>x.correct).length;
+ return {targetLevel:state.targetLevel,adaptiveLevel:state.adaptiveLevel,attempts:state.attempts,accuracy:total?Math.round(correct/total*100):0,dueReviews:state.review.filter(x=>x.due<=Date.now()).length,skills:state.skills,topics:state.topics};
+}
+function dueReviews(){return state.review.filter(x=>x.due<=Date.now()).sort((a,b)=>a.due-b.due).map(x=>({...x}));}
+function exportData(){return JSON.stringify(state,null,2);}
+window.EnglishLearning={record,setTargetLevel,summary,dueReviews,exportData,levels:LEVELS.slice()};
+persist();
+})();
+</script>
+</body></html>
