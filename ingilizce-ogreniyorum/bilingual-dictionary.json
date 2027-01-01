@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": 7,
+  "version": 8,
   "status": "curated-core",
-  "entryCount": 1026,
+  "entryCount": 1064,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -12493,6 +12493,484 @@
       "exampleEn": "Please confirm your appointment by email.",
       "exampleTr": "Lütfen randevunu e-postayla teyit et.",
       "usage": "Bilginin doğru olduğunu veya bir düzenlemenin kesinleştiğini bildirmek."
+    },
+    {
+      "word": "analyze",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "analiz etmek",
+        "çözümlemek"
+      ],
+      "exampleEn": "We need to analyze the survey results.",
+      "exampleTr": "Anket sonuçlarını analiz etmemiz gerekiyor.",
+      "usage": "Bir konuyu ayrıntılı inceleyerek parçalarını ve ilişkilerini anlamak."
+    },
+    {
+      "word": "category",
+      "partOfSpeech": "noun",
+      "level": "B1",
+      "meanings": [
+        "kategori",
+        "sınıf",
+        " tür"
+      ],
+      "exampleEn": "Put each word into the correct category.",
+      "exampleTr": "Her kelimeyi doğru kategoriye yerleştir.",
+      "usage": "Benzer özellik taşıyan şeylerin oluşturduğu grup."
+    },
+    {
+      "word": "cease",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "sona ermek",
+        "durdurmak",
+        "kesmek"
+      ],
+      "exampleEn": "The company decided to cease operations.",
+      "exampleTr": "Şirket faaliyetlerini durdurmaya karar verdi.",
+      "usage": "Bir eylemi veya faaliyeti sona erdirmek; daha resmî kullanım."
+    },
+    {
+      "word": "clarify",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "açıklığa kavuşturmak",
+        "netleştirmek"
+      ],
+      "exampleEn": "Could you clarify your question?",
+      "exampleTr": "Sorunu biraz daha netleştirebilir misin?",
+      "usage": "Karışık veya belirsiz bir bilgiyi anlaşılır hâle getirmek."
+    },
+    {
+      "word": "compensate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "telafi etmek",
+        "tazmin etmek"
+      ],
+      "exampleEn": "The company offered to compensate the customers.",
+      "exampleTr": "Şirket müşterileri telafi etmeyi teklif etti.",
+      "usage": "Kayıp veya zararı para ya da başka bir yolla karşılamak; compensate for sth."
+    },
+    {
+      "word": "competent",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "yetkin",
+        "yeterli",
+        "becerikli"
+      ],
+      "exampleEn": "She is a competent network administrator.",
+      "exampleTr": "O, yetkin bir ağ yöneticisidir.",
+      "usage": "Bir işi gerekli bilgi ve beceriyle yapabilecek düzeyde olan."
+    },
+    {
+      "word": "compile",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "derlemek",
+        "bir araya toplamak"
+      ],
+      "exampleEn": "We compiled a list of useful expressions.",
+      "exampleTr": "Yararlı ifadelerden oluşan bir liste derledik.",
+      "usage": "Bilgi veya öğeleri tek bir belgede/listede toplamak."
+    },
+    {
+      "word": "comprehensive",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "kapsamlı",
+        "ayrıntılı"
+      ],
+      "exampleEn": "The guide provides a comprehensive overview.",
+      "exampleTr": "Rehber kapsamlı bir genel bakış sunuyor.",
+      "usage": "Bir konunun önemli yönlerinin tamamını kapsayan."
+    },
+    {
+      "word": "conclude",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "sonuçlandırmak",
+        "sonuca varmak",
+        "bitirmek"
+      ],
+      "exampleEn": "We can conclude that the method works.",
+      "exampleTr": "Yöntemin işe yaradığı sonucuna varabiliriz.",
+      "usage": "Bir tartışmayı/işi bitirmek veya kanıtlardan sonuç çıkarmak."
+    },
+    {
+      "word": "consent",
+      "partOfSpeech": "noun/verb",
+      "level": "B2",
+      "meanings": [
+        "rıza",
+        "onay",
+        "rıza göstermek"
+      ],
+      "exampleEn": "You need the user's consent before sharing the data.",
+      "exampleTr": "Verileri paylaşmadan önce kullanıcının rızasını almalısın.",
+      "usage": "Bir şeye özgür iradeyle izin verme; consent to sth."
+    },
+    {
+      "word": "controversial",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "tartışmalı",
+        "ihtilaflı"
+      ],
+      "exampleEn": "The proposal remains controversial.",
+      "exampleTr": "Öneri hâlâ tartışmalı.",
+      "usage": "Güçlü ve farklı görüşlere yol açan."
+    },
+    {
+      "word": "conventional",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "geleneksel",
+        "alışılagelmiş",
+        "klasik"
+      ],
+      "exampleEn": "They chose a conventional teaching method.",
+      "exampleTr": "Alışılagelmiş bir öğretim yöntemi seçtiler.",
+      "usage": "Genel kabul gören veya yaygın biçimde kullanılan."
+    },
+    {
+      "word": "coordinate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "koordine etmek",
+        "eşgüdüm sağlamak"
+      ],
+      "exampleEn": "She coordinates the work of three teams.",
+      "exampleTr": "Üç ekibin çalışmalarını koordine ediyor.",
+      "usage": "Birden fazla kişi veya faaliyetin uyum içinde çalışmasını sağlamak."
+    },
+    {
+      "word": "criteria",
+      "partOfSpeech": "noun plural",
+      "level": "B2",
+      "meanings": [
+        "ölçütler",
+        "kriterler"
+      ],
+      "exampleEn": "The candidates must meet the selection criteria.",
+      "exampleTr": "Adaylar seçim ölçütlerini karşılamalıdır.",
+      "usage": "Bir değerlendirmede kullanılan standartlar; criterion kelimesinin çoğulu."
+    },
+    {
+      "word": "derive",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "elde etmek",
+        "türetmek",
+        "kaynaklanmak"
+      ],
+      "exampleEn": "Many English words derive from Latin.",
+      "exampleTr": "Birçok İngilizce kelime Latince kökenlidir.",
+      "usage": "Bir kaynaktan gelmek veya bir şeyden sonuç/yarar elde etmek; derive from."
+    },
+    {
+      "word": "distinct",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "farklı",
+        "belirgin",
+        "ayrı"
+      ],
+      "exampleEn": "The two concepts have distinct meanings.",
+      "exampleTr": "İki kavramın farklı anlamları vardır.",
+      "usage": "Diğerlerinden açıkça ayrılan veya kolayca ayırt edilen."
+    },
+    {
+      "word": "diverse",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "çeşitli",
+        "farklı",
+        "çok yönlü"
+      ],
+      "exampleEn": "The course includes a diverse range of topics.",
+      "exampleTr": "Kurs çok çeşitli konuları içeriyor.",
+      "usage": "Birbirinden farklı tür veya özellikleri barındıran."
+    },
+    {
+      "word": "entity",
+      "partOfSpeech": "noun",
+      "level": "C1",
+      "meanings": [
+        "varlık",
+        "kuruluş",
+        "tüzel kişilik"
+      ],
+      "exampleEn": "Each department operates as a separate entity.",
+      "exampleTr": "Her departman ayrı bir birim olarak faaliyet gösterir.",
+      "usage": "Bağımsız varlığı olan kişi, kurum veya yapı."
+    },
+    {
+      "word": "equivalent",
+      "partOfSpeech": "adjective/noun",
+      "level": "B2",
+      "meanings": [
+        "eşdeğer",
+        "denk",
+        "karşılık"
+      ],
+      "exampleEn": "This certificate is equivalent to a diploma.",
+      "exampleTr": "Bu sertifika bir diplomaya eşdeğerdir.",
+      "usage": "Değer, anlam veya işlev bakımından denk olan şey."
+    },
+    {
+      "word": "exclude",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "hariç tutmak",
+        "dışlamak"
+      ],
+      "exampleEn": "The price excludes delivery costs.",
+      "exampleTr": "Fiyata teslimat masrafları dâhil değildir.",
+      "usage": "Birini veya bir şeyi kapsamın dışında bırakmak."
+    },
+    {
+      "word": "feasible",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "uygulanabilir",
+        "yapılabilir",
+        "mümkün"
+      ],
+      "exampleEn": "We need a feasible solution within the budget.",
+      "exampleTr": "Bütçe dâhilinde uygulanabilir bir çözüme ihtiyacımız var.",
+      "usage": "Mevcut koşullarda gerçekleştirilebilecek olan."
+    },
+    {
+      "word": "framework",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "çerçeve",
+        "yapı",
+        "iskelet"
+      ],
+      "exampleEn": "The policy provides a framework for future decisions.",
+      "exampleTr": "Politika gelecekteki kararlar için bir çerçeve sunuyor.",
+      "usage": "Bir sistemi veya çalışmayı düzenleyen temel yapı."
+    },
+    {
+      "word": "incentive",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "teşvik",
+        "özendirici unsur"
+      ],
+      "exampleEn": "The bonus is an incentive to work harder.",
+      "exampleTr": "Prim, daha çok çalışmak için bir teşviktir.",
+      "usage": "Bir kişiyi belirli bir davranışa yönelten ödül veya neden."
+    },
+    {
+      "word": "inefficient",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "verimsiz",
+        "etkisiz"
+      ],
+      "exampleEn": "The old process is slow and inefficient.",
+      "exampleTr": "Eski süreç yavaş ve verimsiz.",
+      "usage": "Zaman veya kaynakları iyi kullanamayan."
+    },
+    {
+      "word": "inherent",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "doğasında bulunan",
+        "özünde var olan"
+      ],
+      "exampleEn": "Every system has inherent limitations.",
+      "exampleTr": "Her sistemin doğasında bulunan sınırlamaları vardır.",
+      "usage": "Bir şeyin ayrılmaz ve temel özelliği olan."
+    },
+    {
+      "word": "innovative",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "yenilikçi",
+        "özgün"
+      ],
+      "exampleEn": "The team developed an innovative solution.",
+      "exampleTr": "Ekip yenilikçi bir çözüm geliştirdi.",
+      "usage": "Yeni fikir veya yöntem kullanan."
+    },
+    {
+      "word": "integrate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "bütünleştirmek",
+        "entegre etmek"
+      ],
+      "exampleEn": "We need to integrate the new tool with the system.",
+      "exampleTr": "Yeni aracı sisteme entegre etmemiz gerekiyor.",
+      "usage": "Ayrı parçaları birlikte çalışacak biçimde birleştirmek."
+    },
+    {
+      "word": "legitimate",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "meşru",
+        "yasal",
+        "geçerli"
+      ],
+      "exampleEn": "The user has a legitimate reason to request access.",
+      "exampleTr": "Kullanıcının erişim istemek için geçerli bir nedeni var.",
+      "usage": "Yasa, kural veya makul gerekçeler bakımından kabul edilebilir."
+    },
+    {
+      "word": "monitor",
+      "partOfSpeech": "verb/noun",
+      "level": "B1",
+      "meanings": [
+        "izlemek",
+        "takip etmek",
+        "monitör"
+      ],
+      "exampleEn": "We monitor network traffic every day.",
+      "exampleTr": "Ağ trafiğini her gün izliyoruz.",
+      "usage": "Bir süreci düzenli gözlemlemek; isim olarak ekran/izleme cihazı."
+    },
+    {
+      "word": "mutual",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "karşılıklı",
+        "ortak"
+      ],
+      "exampleEn": "Mutual respect is essential in a team.",
+      "exampleTr": "Bir ekipte karşılıklı saygı çok önemlidir.",
+      "usage": "İki veya daha fazla tarafın paylaştığı ya da birbirine yönelttiği."
+    },
+    {
+      "word": "perceive",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "algılamak",
+        "fark etmek",
+        "olarak görmek"
+      ],
+      "exampleEn": "Children may perceive the situation differently.",
+      "exampleTr": "Çocuklar durumu farklı algılayabilir.",
+      "usage": "Bir şeyi duyular veya düşünce yoluyla anlama/yorumlama."
+    },
+    {
+      "word": "prohibit",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "yasaklamak",
+        "men etmek"
+      ],
+      "exampleEn": "The rules prohibit smoking in this area.",
+      "exampleTr": "Kurallar bu alanda sigara içilmesini yasaklıyor.",
+      "usage": "Bir davranışı yasa veya kuralla engellemek."
+    },
+    {
+      "word": "reluctant",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "isteksiz",
+        "gönülsüz"
+      ],
+      "exampleEn": "He was reluctant to share his opinion.",
+      "exampleTr": "Fikrini paylaşmaya isteksizdi.",
+      "usage": "Bir şeyi yapmak istemeyen veya tereddüt eden."
+    },
+    {
+      "word": "resolve",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "çözmek",
+        "gidermek",
+        "karara bağlamak"
+      ],
+      "exampleEn": "The technician resolved the network issue.",
+      "exampleTr": "Teknisyen ağ sorununu çözdü.",
+      "usage": "Bir problemi çözmek veya anlaşmazlığı sona erdirmek."
+    },
+    {
+      "word": "retain",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "korumak",
+        "muhafaza etmek",
+        "akılda tutmak"
+      ],
+      "exampleEn": "It is difficult to retain new vocabulary without practice.",
+      "exampleTr": "Pratik yapmadan yeni kelimeleri akılda tutmak zordur.",
+      "usage": "Bir şeyi kaybetmeden saklamak veya bellekte tutmak."
+    },
+    {
+      "word": "substantial",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "önemli miktarda",
+        "kayda değer",
+        "esaslı"
+      ],
+      "exampleEn": "The project requires a substantial investment.",
+      "exampleTr": "Proje kayda değer bir yatırım gerektiriyor.",
+      "usage": "Miktar, derece veya önem bakımından büyük."
+    },
+    {
+      "word": "undergo",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "geçirmek",
+        "maruz kalmak",
+        "yaşamak"
+      ],
+      "exampleEn": "The system will undergo major changes.",
+      "exampleTr": "Sistem büyük değişiklikler geçirecek.",
+      "usage": "Bir süreç, değişim veya deneyim yaşamak."
+    },
+    {
+      "word": "yield",
+      "partOfSpeech": "verb/noun",
+      "level": "B2",
+      "meanings": [
+        "verim sağlamak",
+        "ürün vermek",
+        "teslim olmak",
+        "getiri"
+      ],
+      "exampleEn": "The new method may yield better results.",
+      "exampleTr": "Yeni yöntem daha iyi sonuçlar verebilir.",
+      "usage": "Bir sonuç/ürün üretmek; ayrıca baskı altında geri adım atmak veya yatırım getirisi."
     }
   ]
 }
