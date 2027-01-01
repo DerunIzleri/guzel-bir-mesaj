@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": 6,
+  "version": 7,
   "status": "curated-core",
-  "entryCount": 1025,
+  "entryCount": 1026,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -12480,6 +12480,19 @@
       "exampleEn": "Do not waste your time.",
       "exampleTr": "Zamanını boşa harcama.",
       "usage": "Zaman/para/kaynakları gereksiz kullanmak; isim olarak atık veya israf."
+    },
+    {
+      "word": "confirm",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "doğrulamak",
+        "teyit etmek",
+        "onaylamak"
+      ],
+      "exampleEn": "Please confirm your appointment by email.",
+      "exampleTr": "Lütfen randevunu e-postayla teyit et.",
+      "usage": "Bilginin doğru olduğunu veya bir düzenlemenin kesinleştiğini bildirmek."
     }
   ]
 }
