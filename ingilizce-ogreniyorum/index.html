@@ -17,7 +17,7 @@ body{background:radial-gradient(circle at 8% 0%,#e8edff 0,transparent 32%),#f5f6
 
 /* Premium renkli arayüz — tasarım katmanı */
 :root{--navy:#17153f;--blue:#635bff;--sky:#f0edff;--ink:#201d42;--muted:#777493;--line:#e9e5f5;--bg:#f7f5ff}
-body{background:linear-gradient(145deg,#f4f1ff 0%,#f8faff 46%,#eff8ff 100%);color:var(--ink);padding-top:124px}
+body{background:linear-gradient(145deg,#f4f1ff 0%,#f8faff 46%,#eff8ff 100%);color:var(--ink);padding-top:80px}
 .appbar{background:rgba(250,249,255,.9);border-bottom:1px solid #e9e4fb;box-shadow:0 5px 24px #352a7610}
 .brand-mark{background:linear-gradient(135deg,#755cff 0%,#a34de8 55%,#ed6bc2 100%);box-shadow:0 8px 20px #8058e844}
 .menu-trigger{border:1px solid #e6e0fa;background:linear-gradient(145deg,#fff,#f5f1ff);box-shadow:0 7px 20px #4c388b12}
@@ -94,7 +94,7 @@ body.show-progress #progress{display:block}
 body.show-home #homeScreen{display:block!important}
 body.show-home .footer{display:none!important}
 /* Mobil sabit başlığın karşılama kartını örtmesini önle. */
-@media(max-width:600px){body{padding-top:76px!important}.home-screen{margin-top:76px!important}.home-screen .hero{scroll-margin-top:90px}}
+@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.home-screen .hero{scroll-margin-top:90px}}
 /* Ana ekran görünür kalır; yalnızca menüden seçilen alt sayfalar açılır. */
 .drawer-category{padding:13px 16px 5px;font-size:10px;font-weight:800;letter-spacing:1px;color:#7c70b4}.dialogue-line{padding:10px 12px;margin:7px 0;border-radius:12px;background:#f1f3ff}.dialogue-line b{display:block;font-size:11px;color:#6554b8;margin-bottom:3px}
 
@@ -109,7 +109,8 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 
 .drawer-links .drawer-home-link{background:linear-gradient(120deg,#f0edff,#f5f8ff);color:#5545a8;font-weight:800;border:1px solid #e5defa;margin-bottom:8px}
 .drawer-links .drawer-home-link span{background:#ded8ff;color:#5140a7;font-size:20px}
-</style>\n<style>/* iPhone safe-area support for installed home-screen app */@supports(padding:env(safe-area-inset-top)){@media(max-width:600px){body{padding-top:124px!important}.appbar{top:0;height:64px;padding-top:0}}}</style>
+</style>
+<style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 </head><body><div class="wrap">
 
 <div class="appbar"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">✍️ GRAMER ÖĞRENİYORUM</div><a href="#grammar"><span>✍</span> Gramer ve cümle kurma</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
