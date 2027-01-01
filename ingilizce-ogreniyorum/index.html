@@ -114,6 +114,14 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 
 .drawer-links .drawer-home-link{background:linear-gradient(120deg,#f0edff,#f5f8ff);color:#5545a8;font-weight:800;border:1px solid #e5defa;margin-bottom:8px}
 .drawer-links .drawer-home-link span{background:#ded8ff;color:#5140a7;font-size:20px}
+
+/* Gramer konuları: önce başlıklar, seçim yapılınca ilgili açıklama kartı görünür. */
+.grammar-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.grammar-topic-button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:54px;padding:12px 13px;border:1px solid #e6e0f5;border-radius:13px;background:linear-gradient(135deg,#fff,#f7f4ff);color:#35286f;font:650 14px/1.35 inherit;cursor:pointer}
+.grammar-topic-button small{flex:none;border-radius:20px;padding:3px 8px;background:#eeeaff;color:#7655c5;font-size:11px;font-weight:800}
+.grammar-topic-button.selected{border-color:#8b75e8;background:linear-gradient(120deg,#eeeaff,#f5f1ff);box-shadow:0 0 0 2px #8b75e81a}
+.grammar-topic-card{margin-top:13px;border-color:#dcd3fa;background:linear-gradient(145deg,#fbf9ff,#f1f7ff)}
+@media(max-width:420px){.grammar-topic-list{grid-template-columns:1fr}.grammar-topic-button{min-height:49px}}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 </head><body><div class="wrap">
@@ -615,7 +623,36 @@ function openLesson(x){
  panel.append(close,h,what,formTitle,form,exTitle,examples,note,practiceTitle,q,choices,feedback);
  panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function renderLessons(){const level=document.getElementById('grammarLevel').value,q=document.getElementById('grammarTopic').value.toLocaleLowerCase('tr');lessonsBox.innerHTML='';const filtered=lessons.filter(x=>(level==='all'||x[0]===level)&&(!q||(x[1]+' '+x[2]+' '+x[3]).toLocaleLowerCase('tr').includes(q)));if(!filtered.length){lessonsBox.textContent='Bu seviyede eşleşen konu bulunamadı.';return;}filtered.forEach(x=>{const d=document.createElement('article');d.className='stat';const tag=document.createElement('span');tag.className='tag';tag.textContent=x[0];const h=document.createElement('h3');h.style.marginTop='8px';h.textContent=x[1];const p=document.createElement('p');p.className='english';p.textContent=x[2];const desc=document.createElement('p');desc.className='small muted';desc.textContent=x[3];const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='Konuyu öğren';b.addEventListener('click',()=>openLesson(x));d.append(tag,h,p,desc,b);lessonsBox.append(d);});}
+let selectedGrammarTopic=null;
+function renderLessons(){
+ const level=document.getElementById('grammarLevel').value;
+ const q=document.getElementById('grammarTopic').value.toLocaleLowerCase('tr');
+ lessonsBox.innerHTML='';
+ const filtered=lessons.filter(x=>(level==='all'||x[0]===level)&&(!q||(x[1]+' '+x[2]+' '+x[3]).toLocaleLowerCase('tr').includes(q)));
+ if(!filtered.length){lessonsBox.textContent='Bu seviyede eşleşen konu bulunamadı.';return;}
+ if(!filtered.some(x=>x[1]===selectedGrammarTopic))selectedGrammarTopic=null;
+ const topics=document.createElement('div');topics.className='grammar-topic-list';
+ const heading=document.createElement('p');heading.className='small muted';heading.textContent='Öğrenmek istediğin konu başlığını seç. Açıklama kartı yalnızca seçtiğin konu için görünecek.';lessonsBox.append(heading);
+ filtered.forEach(x=>{
+  const b=document.createElement('button');b.type='button';b.className='grammar-topic-button'+(selectedGrammarTopic===x[1]?' selected':'');
+  b.setAttribute('aria-pressed',String(selectedGrammarTopic===x[1]));
+  const name=document.createElement('span');name.textContent=x[1];
+  const levelTag=document.createElement('small');levelTag.textContent=x[0];
+  b.append(name,levelTag);b.addEventListener('click',()=>{selectedGrammarTopic=selectedGrammarTopic===x[1]?null:x[1];renderLessons();});
+  topics.append(b);
+ });
+ lessonsBox.append(topics);
+ const selected=filtered.find(x=>x[1]===selectedGrammarTopic);
+ if(selected){
+  const d=document.createElement('article');d.className='stat grammar-topic-card';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=selected[0];
+  const h=document.createElement('h3');h.style.marginTop='8px';h.textContent=selected[1];
+  const p=document.createElement('p');p.className='english';p.textContent=selected[2];
+  const desc=document.createElement('p');desc.className='small muted';desc.textContent=selected[3];
+  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='Konuyu öğren';b.addEventListener('click',()=>openLesson(selected));
+  d.append(tag,h,p,desc,b);lessonsBox.append(d);
+ }
+}
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);document.getElementById('grammarTopic').addEventListener('input',renderLessons);renderLessons();
 const forms={
 present:s=>s==='He'||s==='She'?s+' learns English '+document.getElementById('sentenceExtra').value+'.':s+' '+document.getElementById('sentenceVerb').value+' '+document.getElementById('sentenceExtra').value+'.',
