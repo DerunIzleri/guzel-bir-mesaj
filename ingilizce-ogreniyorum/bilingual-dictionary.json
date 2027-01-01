@@ -1,6 +1,6 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "curated-core",
   "entryCount": 161,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
@@ -35,7 +35,8 @@
         "müşteri hesabı"
       ],
       "exampleEn": "Please check your account.",
-      "exampleTr": "Lütfen hesabını kontrol et."
+      "exampleTr": "Lütfen hesabını kontrol et.",
+      "usage": "Banka, internet veya müşteri hesaplarından söz ederken kullanılır. 'Take into account' kalıbında ise 'dikkate almak' anlamına gelir."
     },
     {
       "word": "achieve",
@@ -89,7 +90,8 @@
         "her ne kadar"
       ],
       "exampleEn": "Although it was late, we continued.",
-      "exampleTr": "Geç olmasına rağmen devam ettik."
+      "exampleTr": "Geç olmasına rağmen devam ettik.",
+      "usage": "Zıtlık veya beklenmeyen bir sonucu anlatırken kullanılır. Ardından özne ve fiil içeren tam bir cümle gelir. Resmî ve günlük anlatımda kullanılabilir."
     },
     {
       "word": "amount",
@@ -122,7 +124,8 @@
         "uygulamak"
       ],
       "exampleEn": "I want to apply for the job.",
-      "exampleTr": "İşe başvurmak istiyorum."
+      "exampleTr": "İşe başvurmak istiyorum.",
+      "usage": "Bir işe veya programa başvururken 'apply for'; bir şeyi bir yere/yüzeye uygularken 'apply ... to ...' kullanılır. Kural ve yöntemlerin uygulanması için de kullanılır."
     },
     {
       "word": "available",
@@ -134,7 +137,8 @@
         "erişilebilir"
       ],
       "exampleEn": "Is this room available?",
-      "exampleTr": "Bu oda müsait mi?"
+      "exampleTr": "Bu oda müsait mi?",
+      "usage": "Bir şeyin mevcut, erişilebilir veya bir kişinin müsait olduğunu belirtir. Ürün, hizmet, oda, zaman ve kaynaklar için sık kullanılır."
     },
     {
       "word": "avoid",
@@ -145,7 +149,8 @@
         "önlemek"
       ],
       "exampleEn": "Try to avoid common mistakes.",
-      "exampleTr": "Yaygın hatalardan kaçınmaya çalış."
+      "exampleTr": "Yaygın hatalardan kaçınmaya çalış.",
+      "usage": "İstenmeyen bir şeyden kaçınmayı anlatır. Ardından isim veya fiilin -ing biçimi gelir: avoid mistakes, avoid driving."
     },
     {
       "word": "behavior",
@@ -167,7 +172,8 @@
         "yarar sağlamak"
       ],
       "exampleEn": "Regular practice has many benefits.",
-      "exampleTr": "Düzenli çalışmanın birçok faydası vardır."
+      "exampleTr": "Düzenli çalışmanın birçok faydası vardır.",
+      "usage": "İsim olarak sağlanan yararı; fiil olarak bir şeyden yarar görmeyi anlatır. 'Benefit from' = bir şeyden fayda görmek."
     },
     {
       "word": "careful",
@@ -189,7 +195,8 @@
         "sebep olmak"
       ],
       "exampleEn": "What caused the problem?",
-      "exampleTr": "Soruna ne sebep oldu?"
+      "exampleTr": "Soruna ne sebep oldu?",
+      "usage": "İsim olarak neden; fiil olarak bir sonuca yol açmak anlamındadır. Sorunlar, değişimler ve sonuçları açıklarken kullanılır."
     },
     {
       "word": "change",
@@ -201,7 +208,8 @@
         "değişmek"
       ],
       "exampleEn": "Things can change quickly.",
-      "exampleTr": "İşler hızla değişebilir."
+      "exampleTr": "İşler hızla değişebilir.",
+      "usage": "Bir şeyin farklı hâle gelmesini veya bir şeyi değiştirmeyi anlatır. İsim olarak değişiklik/değişim anlamına da gelir."
     },
     {
       "word": "choose",
@@ -223,7 +231,8 @@
         "temizlemek"
       ],
       "exampleEn": "Your explanation is clear.",
-      "exampleTr": "Açıklaman net."
+      "exampleTr": "Açıklaman net.",
+      "usage": "Anlaşılır veya belirgin olan şeyleri anlatır. Fiil olarak temizlemek ya da bir alanı boşaltmak anlamında da kullanılır."
     },
     {
       "word": "common",
@@ -256,7 +265,8 @@
         "tamamlamak"
       ],
       "exampleEn": "Please complete the form.",
-      "exampleTr": "Lütfen formu tamamla."
+      "exampleTr": "Lütfen formu tamamla.",
+      "usage": "Bir işi bitirmek için fiil; eksiksiz/tam bir şeyi tanımlamak için sıfat olarak kullanılır."
     },
     {
       "word": "consider",
@@ -387,7 +397,8 @@
         "deneyimlemek"
       ],
       "exampleEn": "It was a useful experience.",
-      "exampleTr": "Yararlı bir deneyimdi."
+      "exampleTr": "Yararlı bir deneyimdi.",
+      "usage": "Yaşanmış olay veya birikim anlamında isim; bir olayı yaşamak anlamında fiildir. İş deneyimi ve kişisel deneyim bağlamlarında yaygındır."
     },
     {
       "word": "familiar",
@@ -420,7 +431,8 @@
         "odaklanmak"
       ],
       "exampleEn": "Please focus on the main idea.",
-      "exampleTr": "Lütfen ana fikre odaklan."
+      "exampleTr": "Lütfen ana fikre odaklan.",
+      "usage": "Dikkati bir konuya yöneltmek veya ana noktayı belirtmek için kullanılır. 'Focus on' kalıbı yaygındır."
     },
     {
       "word": "goal",
@@ -476,7 +488,8 @@
         "mesele"
       ],
       "exampleEn": "We need to discuss this issue.",
-      "exampleTr": "Bu konuyu tartışmamız gerekiyor."
+      "exampleTr": "Bu konuyu tartışmamız gerekiyor.",
+      "usage": "Bir konu, mesele veya sorun hakkında konuşurken kullanılır. İş, teknoloji, toplum ve günlük tartışmalarda yaygındır."
     },
     {
       "word": "knowledge",
@@ -499,7 +512,8 @@
         "büyük olasılıkla"
       ],
       "exampleEn": "It is likely to rain.",
-      "exampleTr": "Yağmur yağması muhtemel."
+      "exampleTr": "Yağmur yağması muhtemel.",
+      "usage": "Bir olayın gerçekleşmesinin muhtemel olduğunu belirtir. 'Be likely to + fiil' kalıbı sık kullanılır."
     },
     {
       "word": "manage",
@@ -511,7 +525,8 @@
         "idare etmek"
       ],
       "exampleEn": "She manages a small team.",
-      "exampleTr": "Küçük bir ekibi yönetiyor."
+      "exampleTr": "Küçük bir ekibi yönetiyor.",
+      "usage": "Bir işi/ekibi yönetmek veya zor bir işi başarıyla halletmek anlamına gelir. 'Manage to do' = yapmayı başarmak."
     },
     {
       "word": "necessary",
@@ -534,7 +549,8 @@
         "duyuru"
       ],
       "exampleEn": "Did you notice the mistake?",
-      "exampleTr": "Hatayı fark ettin mi?"
+      "exampleTr": "Hatayı fark ettin mi?",
+      "usage": "Bir şeyi fark etmek anlamında fiil; resmî duyuru/bildirim anlamında isim olarak kullanılır."
     },
     {
       "word": "opportunity",
@@ -567,7 +583,8 @@
         "sunmak"
       ],
       "exampleEn": "The course provides useful examples.",
-      "exampleTr": "Kurs yararlı örnekler sunuyor."
+      "exampleTr": "Kurs yararlı örnekler sunuyor.",
+      "usage": "Birine bir şey sağlamak veya sunmak için kullanılır. 'Provide someone with something' ve 'provide something for someone' kalıpları yaygındır."
     },
     {
       "word": "purpose",
@@ -599,7 +616,8 @@
         "güvenilir"
       ],
       "exampleEn": "We need reliable information.",
-      "exampleTr": "Güvenilir bilgiye ihtiyacımız var."
+      "exampleTr": "Güvenilir bilgiye ihtiyacımız var.",
+      "usage": "Bir kişiye, kaynağa, bilgiye veya sisteme güvenilebildiğini anlatır. Haber, veri, hizmet ve insanları tanımlarken kullanılır."
     },
     {
       "word": "require",
@@ -610,7 +628,8 @@
         "ihtiyaç duymak"
       ],
       "exampleEn": "This task requires patience.",
-      "exampleTr": "Bu görev sabır gerektirir."
+      "exampleTr": "Bu görev sabır gerektirir.",
+      "usage": "Bir işin veya durumun ihtiyaç duyduğu şeyi belirtir. Kurallar, başvurular, görevler ve teknik gereksinimlerde yaygındır."
     },
     {
       "word": "result",
@@ -621,7 +640,8 @@
         "sonuçlanmak"
       ],
       "exampleEn": "The result was surprising.",
-      "exampleTr": "Sonuç şaşırtıcıydı."
+      "exampleTr": "Sonuç şaşırtıcıydı.",
+      "usage": "Ortaya çıkan sonucu anlatan isim; 'result in' kalıbında bir şeye yol açmak, 'result from' kalıbında bir şeyden kaynaklanmak anlamındadır."
     },
     {
       "word": "similar",
@@ -653,7 +673,8 @@
         "desteklemek"
       ],
       "exampleEn": "Thank you for your support.",
-      "exampleTr": "Desteğin için teşekkür ederim."
+      "exampleTr": "Desteğin için teşekkür ederim.",
+      "usage": "Bir kişiye/kuruma yardım etmek veya bir fikri/iddia desteklemek için fiil; yardım/destek anlamında isimdir."
     },
     {
       "word": "though",
@@ -665,7 +686,8 @@
         "yine de"
       ],
       "exampleEn": "It was difficult. I enjoyed it, though.",
-      "exampleTr": "Zordu. Yine de hoşuma gitti."
+      "exampleTr": "Zordu. Yine de hoşuma gitti.",
+      "usage": "Although gibi zıtlık kurabilir; cümle sonunda 'yine de/gerçi' anlamıyla da kullanılır. Konuşma dilinde oldukça yaygındır."
     },
     {
       "word": "understand",
@@ -697,7 +719,8 @@
         "değer vermek"
       ],
       "exampleEn": "We value your feedback.",
-      "exampleTr": "Geri bildiriminize değer veriyoruz."
+      "exampleTr": "Geri bildiriminize değer veriyoruz.",
+      "usage": "Bir şeyin değeri anlamında isim; bir şeye önem vermek/değer vermek anlamında fiildir."
     },
     {
       "word": "whether",
@@ -708,7 +731,8 @@
         "-ip -mediğini"
       ],
       "exampleEn": "I do not know whether he is coming.",
-      "exampleTr": "Onun gelip gelmeyeceğini bilmiyorum."
+      "exampleTr": "Onun gelip gelmeyeceğini bilmiyorum.",
+      "usage": "İki olasılık arasında seçim veya belirsizlik belirtirken kullanılır. 'Whether ... or not' kalıbı yaygındır."
     },
     {
       "word": "within",
@@ -719,7 +743,8 @@
         "dahilinde"
       ],
       "exampleEn": "Please reply within two days.",
-      "exampleTr": "Lütfen iki gün içinde cevap ver."
+      "exampleTr": "Lütfen iki gün içinde cevap ver.",
+      "usage": "Bir sınırın, sürenin veya alanın içinde olmayı anlatır. 'Within two days' = iki gün içinde."
     },
     {
       "word": "about",
@@ -775,7 +800,8 @@
         "toplamak"
       ],
       "exampleEn": "Add some water to the mixture.",
-      "exampleTr": "Karışıma biraz su ekle."
+      "exampleTr": "Karışıma biraz su ekle.",
+      "usage": "Bir şeye başka bir şeyi katmak veya sayıları toplamak için kullanılır. 'Add ... to ...' kalıbı yaygındır."
     },
     {
       "word": "address",
@@ -786,7 +812,8 @@
         "hitap etmek"
       ],
       "exampleEn": "What is your email address?",
-      "exampleTr": "E-posta adresin nedir?"
+      "exampleTr": "E-posta adresin nedir?",
+      "usage": "Bir yerin konumunu belirtirken isim; bir konuya değinmek/ele almak veya birine hitap etmek anlamında fiildir."
     },
     {
       "word": "adult",
@@ -807,7 +834,8 @@
         "aynı fikirde olmak"
       ],
       "exampleEn": "I agree with your idea.",
-      "exampleTr": "Fikrine katılıyorum."
+      "exampleTr": "Fikrine katılıyorum.",
+      "usage": "Bir fikirle aynı düşüncede olmayı anlatır. 'Agree with someone/an idea' ve 'agree to a plan' kalıplarına dikkat edilir."
     },
     {
       "word": "ahead",
@@ -915,7 +943,8 @@
         "cevaplamak"
       ],
       "exampleEn": "Please answer the question.",
-      "exampleTr": "Lütfen soruyu cevapla."
+      "exampleTr": "Lütfen soruyu cevapla.",
+      "usage": "Soruyu yanıtlamak veya birine cevap vermek için fiil; verilen yanıt için isim olarak kullanılır."
     },
     {
       "word": "any",
@@ -926,7 +955,8 @@
         "herhangi bir"
       ],
       "exampleEn": "Do you have any questions?",
-      "exampleTr": "Herhangi bir sorun var mı?"
+      "exampleTr": "Herhangi bir sorun var mı?",
+      "usage": "Soru ve olumsuz cümlelerde 'herhangi bir/hiç'; olumlu cümlelerde bazen 'herhangi bir, fark etmez' anlamı verir."
     },
     {
       "word": "around",
@@ -938,7 +968,8 @@
         "yaklaşık"
       ],
       "exampleEn": "We walked around the park.",
-      "exampleTr": "Parkın etrafında yürüdük."
+      "exampleTr": "Parkın etrafında yürüdük.",
+      "usage": "Bir yerin çevresini, yaklaşık miktar veya zamanı anlatır. 'Around the corner', 'around 5 o'clock' gibi kullanımları vardır."
     },
     {
       "word": "arrive",
@@ -1044,7 +1075,8 @@
         "ödünç almak"
       ],
       "exampleEn": "Can I borrow your pen?",
-      "exampleTr": "Kalemini ödünç alabilir miyim?"
+      "exampleTr": "Kalemini ödünç alabilir miyim?",
+      "usage": "Bir şeyi geçici olarak ödünç almak anlamına gelir. 'Borrow something from someone' yapısı kullanılır; lend ile karıştırılmamalıdır."
     },
     {
       "word": "bring",
@@ -1054,7 +1086,8 @@
         "getirmek"
       ],
       "exampleEn": "Please bring your notebook.",
-      "exampleTr": "Lütfen defterini getir."
+      "exampleTr": "Lütfen defterini getir.",
+      "usage": "Bir şeyi konuşanın veya belirtilen yere doğru getirmek anlamındadır. Take ile yön farkına dikkat edilir."
     },
     {
       "word": "build",
@@ -1119,7 +1152,8 @@
         "yetişmek"
       ],
       "exampleEn": "I need to catch the bus.",
-      "exampleTr": "Otobüse yetişmem gerekiyor."
+      "exampleTr": "Otobüse yetişmem gerekiyor.",
+      "usage": "Bir şeyi yakalamak, otobüs/tren gibi araca yetişmek veya hastalığa yakalanmak anlamlarında kullanılır."
     },
     {
       "word": "certain",
@@ -1163,7 +1197,8 @@
         "kontrol"
       ],
       "exampleEn": "Please check your answer.",
-      "exampleTr": "Lütfen cevabını kontrol et."
+      "exampleTr": "Lütfen cevabını kontrol et.",
+      "usage": "Bilgiyi doğrulamak, incelemek veya kontrol etmek için kullanılır. Check the details, check your email gibi kalıpları vardır."
     },
     {
       "word": "child",
@@ -1205,7 +1240,8 @@
         "yakın"
       ],
       "exampleEn": "Please close the door.",
-      "exampleTr": "Lütfen kapıyı kapat."
+      "exampleTr": "Lütfen kapıyı kapat.",
+      "usage": "Fiil olarak kapatmak; sıfat olarak yakın anlamına gelir. Telaffuzları da farklılaşabilir."
     },
     {
       "word": "collect",
@@ -1216,7 +1252,8 @@
         "biriktirmek"
       ],
       "exampleEn": "I collect old books.",
-      "exampleTr": "Eski kitapları biriktiriyorum."
+      "exampleTr": "Eski kitapları biriktiriyorum.",
+      "usage": "Nesneleri bir araya getirmek, veri toplamak veya koleksiyon yapmak için kullanılır."
     },
     {
       "word": "comfortable",
@@ -1249,7 +1286,8 @@
         "düzeltmek"
       ],
       "exampleEn": "Your answer is correct.",
-      "exampleTr": "Cevabın doğru."
+      "exampleTr": "Cevabın doğru.",
+      "usage": "Doğru cevabı/ bilgiyi tanımlayan sıfat; hatayı düzeltmek anlamında fiildir."
     },
     {
       "word": "country",
@@ -1271,7 +1309,8 @@
         "her gün"
       ],
       "exampleEn": "Daily practice is important.",
-      "exampleTr": "Günlük pratik önemlidir."
+      "exampleTr": "Günlük pratik önemlidir.",
+      "usage": "Her gün yapılan veya günlük olan işler, rutinler ve kayıtlar için kullanılır."
     },
     {
       "word": "danger",
@@ -1344,7 +1383,8 @@
         "yeterince"
       ],
       "exampleEn": "We have enough time.",
-      "exampleTr": "Yeterince zamanımız var."
+      "exampleTr": "Yeterince zamanımız var.",
+      "usage": "Yeterli miktarı belirtir. İsimden önce; sıfattan veya zarftan sonra gelir: enough time, good enough."
     },
     {
       "word": "enter",
@@ -1386,7 +1426,8 @@
         "ummak"
       ],
       "exampleEn": "I expect a reply tomorrow.",
-      "exampleTr": "Yarın bir cevap bekliyorum."
+      "exampleTr": "Yarın bir cevap bekliyorum.",
+      "usage": "Bir şeyin olacağını düşünmek veya birini/bir şeyi beklemek anlamındadır. 'Expect to do' ve 'expect someone to do' kalıpları kullanılır."
     },
     {
       "word": "expensive",
@@ -1427,7 +1468,8 @@
         "birkaç"
       ],
       "exampleEn": "I have a few questions.",
-      "exampleTr": "Birkaç sorum var."
+      "exampleTr": "Birkaç sorum var.",
+      "usage": "Sayılabilen çoğul isimlerle kullanılır. 'A few' birkaç anlamında olumlu; 'few' ise çok az/yetersiz anlamı taşıyabilir."
     },
     {
       "word": "find",
@@ -1544,7 +1586,8 @@
         "devam etmek"
       ],
       "exampleEn": "Keep your documents safe.",
-      "exampleTr": "Belgelerini güvende tut."
+      "exampleTr": "Belgelerini güvende tut.",
+      "usage": "Bir şeyi tutmak/saklamak, aynı durumda sürdürmek veya bir eyleme devam etmek için kullanılır. 'Keep doing' = yapmaya devam etmek."
     },
     {
       "word": "learn",
@@ -1565,7 +1608,8 @@
         "bırakmak"
       ],
       "exampleEn": "We leave at eight.",
-      "exampleTr": "Sekizde ayrılıyoruz."
+      "exampleTr": "Sekizde ayrılıyoruz.",
+      "usage": "Bir yerden ayrılmak, bir şeyi geride bırakmak veya bir şeyi bir yerde bırakmak anlamlarında kullanılır."
     },
     {
       "word": "listen",
@@ -1586,7 +1630,8 @@
         "küçük"
       ],
       "exampleEn": "There is little time left.",
-      "exampleTr": "Az zaman kaldı."
+      "exampleTr": "Az zaman kaldı.",
+      "usage": "Sayılamayan isimlerle az miktarı anlatır. 'A little' bir miktar; 'little' ise çok az/yetersiz anlamı verebilir."
     },
     {
       "word": "live",
@@ -1597,7 +1642,8 @@
         "canlı"
       ],
       "exampleEn": "They live in Adana.",
-      "exampleTr": "Adana'da yaşıyorlar."
+      "exampleTr": "Adana'da yaşıyorlar.",
+      "usage": "Fiil olarak yaşamak/ikamet etmek; sıfat olarak canlı yayın veya canlı performans bağlamında kullanılır. Sıfat okunuşu farklıdır."
     },
     {
       "word": "look",
@@ -1609,7 +1655,8 @@
         "bakış"
       ],
       "exampleEn": "Look at the board.",
-      "exampleTr": "Tahtaya bak."
+      "exampleTr": "Tahtaya bak.",
+      "usage": "Bakmak anlamında 'look at'; görünmek anlamında 'look + adjective'; aramak anlamında 'look for' kullanılır."
     },
     {
       "word": "make",
@@ -1620,7 +1667,8 @@
         "oluşturmak"
       ],
       "exampleEn": "Let's make a plan.",
-      "exampleTr": "Bir plan yapalım."
+      "exampleTr": "Bir plan yapalım.",
+      "usage": "Bir şey üretmek/oluşturmak veya bir duruma sebep olmak için kullanılır. Make a decision, make a mistake gibi kalıplar önemlidir."
     },
     {
       "word": "many",
@@ -1717,7 +1765,8 @@
         "götürmek"
       ],
       "exampleEn": "Take your time.",
-      "exampleTr": "Acele etme."
+      "exampleTr": "Acele etme.",
+      "usage": "Almak, götürmek, zaman gerektirmek ve ulaşım kullanmak gibi pek çok anlamı vardır. Take a bus, take a photo, take time kalıpları yaygındır."
     },
     {
       "word": "usually",
@@ -1749,7 +1798,8 @@
         "eser"
       ],
       "exampleEn": "I work from home.",
-      "exampleTr": "Evden çalışıyorum."
+      "exampleTr": "Evden çalışıyorum.",
+      "usage": "İş/çalışma anlamında isim; çalışmak veya işe yaramak anlamında fiildir. 'Work on' ve 'work for' kalıpları sık kullanılır."
     }
   ]
 }
