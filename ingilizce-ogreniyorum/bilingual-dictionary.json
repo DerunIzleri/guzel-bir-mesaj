@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "curated-core",
-  "entryCount": 65,
+  "entryCount": 161,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -720,6 +720,1036 @@
       ],
       "exampleEn": "Please reply within two days.",
       "exampleTr": "Lütfen iki gün içinde cevap ver."
+    },
+    {
+      "word": "about",
+      "partOfSpeech": "preposition/adverb",
+      "level": "A1",
+      "meanings": [
+        "hakkında",
+        "yaklaşık"
+      ],
+      "exampleEn": "Tell me about your day.",
+      "exampleTr": "Bana günün hakkında anlat."
+    },
+    {
+      "word": "above",
+      "partOfSpeech": "preposition/adverb",
+      "level": "A1",
+      "meanings": [
+        "üstünde",
+        "yukarıda"
+      ],
+      "exampleEn": "The picture is above the desk.",
+      "exampleTr": "Resim masanın üstünde."
+    },
+    {
+      "word": "across",
+      "partOfSpeech": "preposition/adverb",
+      "level": "A2",
+      "meanings": [
+        "karşıya",
+        "bir uçtan diğer uca"
+      ],
+      "exampleEn": "Walk across the street carefully.",
+      "exampleTr": "Karşıdan karşıya dikkatlice geç."
+    },
+    {
+      "word": "act",
+      "partOfSpeech": "verb/noun",
+      "level": "A2",
+      "meanings": [
+        "davranmak",
+        "hareket etmek",
+        "eylem"
+      ],
+      "exampleEn": "We must act quickly.",
+      "exampleTr": "Hızlı hareket etmeliyiz."
+    },
+    {
+      "word": "add",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "eklemek",
+        "toplamak"
+      ],
+      "exampleEn": "Add some water to the mixture.",
+      "exampleTr": "Karışıma biraz su ekle."
+    },
+    {
+      "word": "address",
+      "partOfSpeech": "noun/verb",
+      "level": "A1",
+      "meanings": [
+        "adres",
+        "hitap etmek"
+      ],
+      "exampleEn": "What is your email address?",
+      "exampleTr": "E-posta adresin nedir?"
+    },
+    {
+      "word": "adult",
+      "partOfSpeech": "noun/adjective",
+      "level": "A1",
+      "meanings": [
+        "yetişkin"
+      ],
+      "exampleEn": "Every adult needs identification.",
+      "exampleTr": "Her yetişkinin kimliğe ihtiyacı vardır."
+    },
+    {
+      "word": "agree",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "katılmak",
+        "aynı fikirde olmak"
+      ],
+      "exampleEn": "I agree with your idea.",
+      "exampleTr": "Fikrine katılıyorum."
+    },
+    {
+      "word": "ahead",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "ileride",
+        "önde"
+      ],
+      "exampleEn": "There is a bridge ahead.",
+      "exampleTr": "İleride bir köprü var."
+    },
+    {
+      "word": "air",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "hava"
+      ],
+      "exampleEn": "Open the window for fresh air.",
+      "exampleTr": "Temiz hava için pencereyi aç."
+    },
+    {
+      "word": "almost",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "neredeyse",
+        "hemen hemen"
+      ],
+      "exampleEn": "The work is almost finished.",
+      "exampleTr": "İş neredeyse bitti."
+    },
+    {
+      "word": "alone",
+      "partOfSpeech": "adjective/adverb",
+      "level": "A1",
+      "meanings": [
+        "yalnız",
+        "tek başına"
+      ],
+      "exampleEn": "She lives alone.",
+      "exampleTr": "Tek başına yaşıyor."
+    },
+    {
+      "word": "already",
+      "partOfSpeech": "adverb",
+      "level": "A2",
+      "meanings": [
+        "çoktan",
+        "zaten"
+      ],
+      "exampleEn": "I have already eaten.",
+      "exampleTr": "Ben zaten yemek yedim."
+    },
+    {
+      "word": "always",
+      "partOfSpeech": "adverb",
+      "level": "A1",
+      "meanings": [
+        "her zaman",
+        "daima"
+      ],
+      "exampleEn": "He always arrives on time.",
+      "exampleTr": "Her zaman zamanında gelir."
+    },
+    {
+      "word": "angry",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "kızgın",
+        "öfkeli"
+      ],
+      "exampleEn": "She was angry about the delay.",
+      "exampleTr": "Gecikmeye kızmıştı."
+    },
+    {
+      "word": "animal",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "hayvan"
+      ],
+      "exampleEn": "The animal needs water.",
+      "exampleTr": "Hayvanın suya ihtiyacı var."
+    },
+    {
+      "word": "another",
+      "partOfSpeech": "determiner/pronoun",
+      "level": "A1",
+      "meanings": [
+        "başka bir",
+        "bir tane daha"
+      ],
+      "exampleEn": "Can I have another example?",
+      "exampleTr": "Bir örnek daha alabilir miyim?"
+    },
+    {
+      "word": "answer",
+      "partOfSpeech": "noun/verb",
+      "level": "A1",
+      "meanings": [
+        "cevap",
+        "cevaplamak"
+      ],
+      "exampleEn": "Please answer the question.",
+      "exampleTr": "Lütfen soruyu cevapla."
+    },
+    {
+      "word": "any",
+      "partOfSpeech": "determiner/pronoun",
+      "level": "A1",
+      "meanings": [
+        "hiç",
+        "herhangi bir"
+      ],
+      "exampleEn": "Do you have any questions?",
+      "exampleTr": "Herhangi bir sorun var mı?"
+    },
+    {
+      "word": "around",
+      "partOfSpeech": "preposition/adverb",
+      "level": "A1",
+      "meanings": [
+        "etrafında",
+        "civarında",
+        "yaklaşık"
+      ],
+      "exampleEn": "We walked around the park.",
+      "exampleTr": "Parkın etrafında yürüdük."
+    },
+    {
+      "word": "arrive",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "varmak",
+        "ulaşmak"
+      ],
+      "exampleEn": "The train will arrive soon.",
+      "exampleTr": "Tren yakında varacak."
+    },
+    {
+      "word": "ask",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "sormak",
+        "istemek"
+      ],
+      "exampleEn": "May I ask a question?",
+      "exampleTr": "Bir soru sorabilir miyim?"
+    },
+    {
+      "word": "away",
+      "partOfSpeech": "adverb",
+      "level": "A1",
+      "meanings": [
+        "uzakta",
+        "uzağa"
+      ],
+      "exampleEn": "The station is not far away.",
+      "exampleTr": "İstasyon çok uzakta değil."
+    },
+    {
+      "word": "beautiful",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "güzel"
+      ],
+      "exampleEn": "It is a beautiful place.",
+      "exampleTr": "Burası güzel bir yer."
+    },
+    {
+      "word": "because",
+      "partOfSpeech": "conjunction",
+      "level": "A1",
+      "meanings": [
+        "çünkü",
+        "-dığı için"
+      ],
+      "exampleEn": "I stayed home because it was raining.",
+      "exampleTr": "Yağmur yağdığı için evde kaldım."
+    },
+    {
+      "word": "before",
+      "partOfSpeech": "preposition/adverb/conjunction",
+      "level": "A1",
+      "meanings": [
+        "önce",
+        "-meden önce"
+      ],
+      "exampleEn": "Wash your hands before dinner.",
+      "exampleTr": "Akşam yemeğinden önce ellerini yıka."
+    },
+    {
+      "word": "begin",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "başlamak"
+      ],
+      "exampleEn": "The lesson begins at nine.",
+      "exampleTr": "Ders dokuzda başlıyor."
+    },
+    {
+      "word": "believe",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "inanmak",
+        "sanmak"
+      ],
+      "exampleEn": "I believe you can do it.",
+      "exampleTr": "Bunu yapabileceğine inanıyorum."
+    },
+    {
+      "word": "between",
+      "partOfSpeech": "preposition",
+      "level": "A1",
+      "meanings": [
+        "arasında"
+      ],
+      "exampleEn": "The shop is between two banks.",
+      "exampleTr": "Dükkân iki bankanın arasında."
+    },
+    {
+      "word": "borrow",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "ödünç almak"
+      ],
+      "exampleEn": "Can I borrow your pen?",
+      "exampleTr": "Kalemini ödünç alabilir miyim?"
+    },
+    {
+      "word": "bring",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "getirmek"
+      ],
+      "exampleEn": "Please bring your notebook.",
+      "exampleTr": "Lütfen defterini getir."
+    },
+    {
+      "word": "build",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "inşa etmek",
+        "kurmak"
+      ],
+      "exampleEn": "They want to build a new school.",
+      "exampleTr": "Yeni bir okul inşa etmek istiyorlar."
+    },
+    {
+      "word": "busy",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "meşgul",
+        "yoğun"
+      ],
+      "exampleEn": "I am busy this afternoon.",
+      "exampleTr": "Bu öğleden sonra meşgulüm."
+    },
+    {
+      "word": "buy",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "satın almak"
+      ],
+      "exampleEn": "I need to buy some food.",
+      "exampleTr": "Biraz yiyecek almam gerekiyor."
+    },
+    {
+      "word": "call",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "aramak",
+        "çağırmak",
+        "telefon"
+      ],
+      "exampleEn": "I will call you later.",
+      "exampleTr": "Seni sonra arayacağım."
+    },
+    {
+      "word": "carry",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "taşımak"
+      ],
+      "exampleEn": "Can you carry this bag?",
+      "exampleTr": "Bu çantayı taşıyabilir misin?"
+    },
+    {
+      "word": "catch",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "yakalamak",
+        "yetişmek"
+      ],
+      "exampleEn": "I need to catch the bus.",
+      "exampleTr": "Otobüse yetişmem gerekiyor."
+    },
+    {
+      "word": "certain",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "belirli",
+        "emin"
+      ],
+      "exampleEn": "Are you certain about this?",
+      "exampleTr": "Bundan emin misin?"
+    },
+    {
+      "word": "chance",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "şans",
+        "olasılık",
+        "fırsat"
+      ],
+      "exampleEn": "Everyone deserves a chance.",
+      "exampleTr": "Herkes bir şansı hak eder."
+    },
+    {
+      "word": "cheap",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "ucuz"
+      ],
+      "exampleEn": "This ticket is cheap.",
+      "exampleTr": "Bu bilet ucuz."
+    },
+    {
+      "word": "check",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "kontrol etmek",
+        "kontrol"
+      ],
+      "exampleEn": "Please check your answer.",
+      "exampleTr": "Lütfen cevabını kontrol et."
+    },
+    {
+      "word": "child",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "çocuk"
+      ],
+      "exampleEn": "The child is playing outside.",
+      "exampleTr": "Çocuk dışarıda oynuyor."
+    },
+    {
+      "word": "city",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "şehir"
+      ],
+      "exampleEn": "This city is very crowded.",
+      "exampleTr": "Bu şehir çok kalabalık."
+    },
+    {
+      "word": "clean",
+      "partOfSpeech": "adjective/verb",
+      "level": "A1",
+      "meanings": [
+        "temiz",
+        "temizlemek"
+      ],
+      "exampleEn": "I clean my room every week.",
+      "exampleTr": "Odamı her hafta temizlerim."
+    },
+    {
+      "word": "close",
+      "partOfSpeech": "verb/adjective",
+      "level": "A1",
+      "meanings": [
+        "kapatmak",
+        "yakın"
+      ],
+      "exampleEn": "Please close the door.",
+      "exampleTr": "Lütfen kapıyı kapat."
+    },
+    {
+      "word": "collect",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "toplamak",
+        "biriktirmek"
+      ],
+      "exampleEn": "I collect old books.",
+      "exampleTr": "Eski kitapları biriktiriyorum."
+    },
+    {
+      "word": "comfortable",
+      "partOfSpeech": "adjective",
+      "level": "A2",
+      "meanings": [
+        "rahat",
+        "konforlu"
+      ],
+      "exampleEn": "These shoes are comfortable.",
+      "exampleTr": "Bu ayakkabılar rahat."
+    },
+    {
+      "word": "community",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "topluluk",
+        "cemiyet"
+      ],
+      "exampleEn": "The community supports the project.",
+      "exampleTr": "Topluluk projeyi destekliyor."
+    },
+    {
+      "word": "correct",
+      "partOfSpeech": "adjective/verb",
+      "level": "A1",
+      "meanings": [
+        "doğru",
+        "düzeltmek"
+      ],
+      "exampleEn": "Your answer is correct.",
+      "exampleTr": "Cevabın doğru."
+    },
+    {
+      "word": "country",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "ülke",
+        "kırsal bölge"
+      ],
+      "exampleEn": "Which country are you from?",
+      "exampleTr": "Hangi ülkedensin?"
+    },
+    {
+      "word": "daily",
+      "partOfSpeech": "adjective/adverb",
+      "level": "A2",
+      "meanings": [
+        "günlük",
+        "her gün"
+      ],
+      "exampleEn": "Daily practice is important.",
+      "exampleTr": "Günlük pratik önemlidir."
+    },
+    {
+      "word": "danger",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "tehlike"
+      ],
+      "exampleEn": "The sign warns us about danger.",
+      "exampleTr": "İşaret bizi tehlikeye karşı uyarıyor."
+    },
+    {
+      "word": "dark",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "karanlık",
+        "koyu"
+      ],
+      "exampleEn": "It gets dark early in winter.",
+      "exampleTr": "Kışın hava erken kararır."
+    },
+    {
+      "word": "daughter",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "kız evlat",
+        "kız"
+      ],
+      "exampleEn": "Their daughter studies medicine.",
+      "exampleTr": "Kızları tıp okuyor."
+    },
+    {
+      "word": "early",
+      "partOfSpeech": "adjective/adverb",
+      "level": "A1",
+      "meanings": [
+        "erken"
+      ],
+      "exampleEn": "I woke up early today.",
+      "exampleTr": "Bugün erken uyandım."
+    },
+    {
+      "word": "easy",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "kolay"
+      ],
+      "exampleEn": "This question is easy.",
+      "exampleTr": "Bu soru kolay."
+    },
+    {
+      "word": "education",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "eğitim"
+      ],
+      "exampleEn": "Education creates opportunities.",
+      "exampleTr": "Eğitim fırsatlar oluşturur."
+    },
+    {
+      "word": "enough",
+      "partOfSpeech": "determiner/adverb/pronoun",
+      "level": "A2",
+      "meanings": [
+        "yeterli",
+        "yeterince"
+      ],
+      "exampleEn": "We have enough time.",
+      "exampleTr": "Yeterince zamanımız var."
+    },
+    {
+      "word": "enter",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "girmek"
+      ],
+      "exampleEn": "Please enter your name.",
+      "exampleTr": "Lütfen adını gir."
+    },
+    {
+      "word": "every",
+      "partOfSpeech": "determiner",
+      "level": "A1",
+      "meanings": [
+        "her",
+        "her bir"
+      ],
+      "exampleEn": "Every student has a book.",
+      "exampleTr": "Her öğrencinin bir kitabı var."
+    },
+    {
+      "word": "example",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "örnek"
+      ],
+      "exampleEn": "Can you give me an example?",
+      "exampleTr": "Bana bir örnek verebilir misin?"
+    },
+    {
+      "word": "expect",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "beklemek",
+        "ummak"
+      ],
+      "exampleEn": "I expect a reply tomorrow.",
+      "exampleTr": "Yarın bir cevap bekliyorum."
+    },
+    {
+      "word": "expensive",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "pahalı"
+      ],
+      "exampleEn": "That computer is expensive.",
+      "exampleTr": "O bilgisayar pahalı."
+    },
+    {
+      "word": "family",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "aile"
+      ],
+      "exampleEn": "My family lives nearby.",
+      "exampleTr": "Ailem yakında yaşıyor."
+    },
+    {
+      "word": "feel",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "hissetmek"
+      ],
+      "exampleEn": "I feel better today.",
+      "exampleTr": "Bugün kendimi daha iyi hissediyorum."
+    },
+    {
+      "word": "few",
+      "partOfSpeech": "determiner/pronoun",
+      "level": "A2",
+      "meanings": [
+        "az sayıda",
+        "birkaç"
+      ],
+      "exampleEn": "I have a few questions.",
+      "exampleTr": "Birkaç sorum var."
+    },
+    {
+      "word": "find",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "bulmak"
+      ],
+      "exampleEn": "I cannot find my keys.",
+      "exampleTr": "Anahtarlarımı bulamıyorum."
+    },
+    {
+      "word": "finish",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "bitirmek",
+        "sona ermek"
+      ],
+      "exampleEn": "Please finish your work.",
+      "exampleTr": "Lütfen işini bitir."
+    },
+    {
+      "word": "follow",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "takip etmek",
+        "izlemek"
+      ],
+      "exampleEn": "Follow the instructions carefully.",
+      "exampleTr": "Talimatları dikkatlice takip et."
+    },
+    {
+      "word": "forget",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "unutmak"
+      ],
+      "exampleEn": "Do not forget your password.",
+      "exampleTr": "Şifreni unutma."
+    },
+    {
+      "word": "friend",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "arkadaş"
+      ],
+      "exampleEn": "She is my best friend.",
+      "exampleTr": "O benim en iyi arkadaşım."
+    },
+    {
+      "word": "future",
+      "partOfSpeech": "noun/adjective",
+      "level": "A1",
+      "meanings": [
+        "gelecek",
+        "gelecekteki"
+      ],
+      "exampleEn": "We should plan for the future.",
+      "exampleTr": "Gelecek için plan yapmalıyız."
+    },
+    {
+      "word": "happen",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "olmak",
+        "meydana gelmek"
+      ],
+      "exampleEn": "What happened yesterday?",
+      "exampleTr": "Dün ne oldu?"
+    },
+    {
+      "word": "healthy",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "sağlıklı"
+      ],
+      "exampleEn": "Walking is a healthy habit.",
+      "exampleTr": "Yürümek sağlıklı bir alışkanlıktır."
+    },
+    {
+      "word": "help",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "yardım etmek",
+        "yardım"
+      ],
+      "exampleEn": "Can you help me?",
+      "exampleTr": "Bana yardım edebilir misin?"
+    },
+    {
+      "word": "important",
+      "partOfSpeech": "adjective",
+      "level": "A1",
+      "meanings": [
+        "önemli"
+      ],
+      "exampleEn": "Practice is important.",
+      "exampleTr": "Pratik yapmak önemlidir."
+    },
+    {
+      "word": "keep",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "tutmak",
+        "saklamak",
+        "devam etmek"
+      ],
+      "exampleEn": "Keep your documents safe.",
+      "exampleTr": "Belgelerini güvende tut."
+    },
+    {
+      "word": "learn",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "öğrenmek"
+      ],
+      "exampleEn": "I want to learn English.",
+      "exampleTr": "İngilizce öğrenmek istiyorum."
+    },
+    {
+      "word": "leave",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "ayrılmak",
+        "bırakmak"
+      ],
+      "exampleEn": "We leave at eight.",
+      "exampleTr": "Sekizde ayrılıyoruz."
+    },
+    {
+      "word": "listen",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "dinlemek"
+      ],
+      "exampleEn": "Listen to the teacher.",
+      "exampleTr": "Öğretmeni dinle."
+    },
+    {
+      "word": "little",
+      "partOfSpeech": "determiner/adjective/adverb",
+      "level": "A1",
+      "meanings": [
+        "az",
+        "küçük"
+      ],
+      "exampleEn": "There is little time left.",
+      "exampleTr": "Az zaman kaldı."
+    },
+    {
+      "word": "live",
+      "partOfSpeech": "verb/adjective",
+      "level": "A1",
+      "meanings": [
+        "yaşamak",
+        "canlı"
+      ],
+      "exampleEn": "They live in Adana.",
+      "exampleTr": "Adana'da yaşıyorlar."
+    },
+    {
+      "word": "look",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "bakmak",
+        "görünmek",
+        "bakış"
+      ],
+      "exampleEn": "Look at the board.",
+      "exampleTr": "Tahtaya bak."
+    },
+    {
+      "word": "make",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "yapmak",
+        "oluşturmak"
+      ],
+      "exampleEn": "Let's make a plan.",
+      "exampleTr": "Bir plan yapalım."
+    },
+    {
+      "word": "many",
+      "partOfSpeech": "determiner/pronoun",
+      "level": "A1",
+      "meanings": [
+        "çok",
+        "birçok"
+      ],
+      "exampleEn": "How many books do you have?",
+      "exampleTr": "Kaç kitabın var?"
+    },
+    {
+      "word": "meet",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "buluşmak",
+        "tanışmak"
+      ],
+      "exampleEn": "Nice to meet you.",
+      "exampleTr": "Tanıştığıma memnun oldum."
+    },
+    {
+      "word": "move",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "hareket etmek",
+        "taşınmak"
+      ],
+      "exampleEn": "We plan to move next year.",
+      "exampleTr": "Gelecek yıl taşınmayı planlıyoruz."
+    },
+    {
+      "word": "need",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "ihtiyaç duymak",
+        "ihtiyaç"
+      ],
+      "exampleEn": "I need more information.",
+      "exampleTr": "Daha fazla bilgiye ihtiyacım var."
+    },
+    {
+      "word": "often",
+      "partOfSpeech": "adverb",
+      "level": "A1",
+      "meanings": [
+        "sık sık",
+        "çoğu zaman"
+      ],
+      "exampleEn": "We often study together.",
+      "exampleTr": "Sık sık birlikte çalışırız."
+    },
+    {
+      "word": "remember",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "hatırlamak"
+      ],
+      "exampleEn": "Remember this rule.",
+      "exampleTr": "Bu kuralı hatırla."
+    },
+    {
+      "word": "same",
+      "partOfSpeech": "adjective/pronoun",
+      "level": "A1",
+      "meanings": [
+        "aynı"
+      ],
+      "exampleEn": "We have the same idea.",
+      "exampleTr": "Aynı fikre sahibiz."
+    },
+    {
+      "word": "start",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "başlamak",
+        "başlangıç"
+      ],
+      "exampleEn": "Let's start the lesson.",
+      "exampleTr": "Derse başlayalım."
+    },
+    {
+      "word": "take",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "almak",
+        "götürmek"
+      ],
+      "exampleEn": "Take your time.",
+      "exampleTr": "Acele etme."
+    },
+    {
+      "word": "usually",
+      "partOfSpeech": "adverb",
+      "level": "A1",
+      "meanings": [
+        "genellikle"
+      ],
+      "exampleEn": "I usually drink tea.",
+      "exampleTr": "Genellikle çay içerim."
+    },
+    {
+      "word": "wait",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "beklemek"
+      ],
+      "exampleEn": "Please wait here.",
+      "exampleTr": "Lütfen burada bekle."
+    },
+    {
+      "word": "work",
+      "partOfSpeech": "verb/noun",
+      "level": "A1",
+      "meanings": [
+        "çalışmak",
+        "iş",
+        "eser"
+      ],
+      "exampleEn": "I work from home.",
+      "exampleTr": "Evden çalışıyorum."
     }
   ]
 }
