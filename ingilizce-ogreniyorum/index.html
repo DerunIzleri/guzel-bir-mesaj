@@ -88,6 +88,11 @@ body.show-progress #progress{display:block}
 .home-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-progress-head h2{margin:4px 0 0;color:#30236c;font-size:19px}.home-progress-head .eyebrow{color:#9672d9;font-size:10px;letter-spacing:.14em;font-weight:850}
 .home-progress-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.home-progress-grid>div{padding:12px 10px;border-radius:13px;background:linear-gradient(135deg,#f5f1ff,#f1f8ff);text-align:center}.home-progress-grid b{display:block;color:#6753d1;font-size:21px}.home-progress-grid span{font-size:11px;color:#85809e}.home-word-goal{margin-top:17px;padding:14px;border:1px solid #e8eafa;border-radius:15px;background:linear-gradient(120deg,#faf8ff,#f1f8ff)}.home-word-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#42358d;font-size:13px}.home-word-head strong{white-space:nowrap;color:#6753d1}.home-word-goal .progress{margin-top:10px;height:10px}.home-word-goal p{margin:7px 0 0;color:#85809e;font-size:12px}#homeScreen{padding-top:18px}
 
+/* Alt sayfalar sabit uygulama başlığının altından başlasın. */
+body.show-page .wrap>section.section.active-page{
+  margin-top:44px!important;
+  scroll-margin-top:96px;
+}
 /* Ana ekran görünürlüğü için kesin düzeltme: mobil tarayıcılarda da içerik gizlenmesin. */
 #homeScreen{display:block!important;visibility:visible!important;opacity:1!important;min-height:60vh}
 #homeScreen>.hero,#homeScreen>.home-surprise,#homeScreen>.home-progress,#homeScreen>.home-bottom{display:block!important;visibility:visible!important;opacity:1!important}
