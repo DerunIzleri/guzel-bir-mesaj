@@ -181,11 +181,24 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-topic-button.selected{border-color:#8b75e8;background:linear-gradient(120deg,#eeeaff,#f5f1ff);box-shadow:0 0 0 2px #8b75e81a}
 .grammar-topic-card{margin-top:13px;border-color:#dcd3fa;background:linear-gradient(145deg,#fbf9ff,#f1f7ff)}
 @media(max-width:600px){.grammar-topic-list{grid-template-columns:1fr}.grammar-topic-button{min-height:49px}}
+
+/* Gramer konuları menüden seçilir ve ayrı ders sayfasında açılır. */
+.drawer-grammar-toggle{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border:0;border-radius:12px;background:transparent;color:#34405f;font:650 14px system-ui;text-align:left;cursor:pointer}
+.drawer-grammar-toggle>span{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#f0edff,#fceeff);color:#7452d5;font-size:17px}
+.drawer-grammar-toggle>b{margin-left:auto;color:#8065c8;font-size:18px}
+.drawer-grammar-toggle:hover{background:#eeeaff}
+.grammar-menu-topics{margin:2px 0 8px 42px;padding-left:10px;border-left:2px solid #e8e0fa;gap:5px}
+.grammar-menu-topics:not([hidden]){display:grid}
+.grammar-menu-topic{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;border:1px solid #eee9f8;border-radius:10px;background:#faf8ff;color:#42366e;text-align:left;font:600 13px system-ui;cursor:pointer}
+.grammar-menu-topic:active{background:#eee8ff}
+.grammar-menu-topic small{flex:none;color:#8968ca;font-size:10px;font-weight:800}
+.grammar-topic-page{min-height:60vh}
+.grammar-back{margin-bottom:14px}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 </head><body><div class="wrap">
 
-<div class="appbar"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">✍️ GRAMER ÖĞRENİYORUM</div><a href="#grammar"><span>✍</span> Gramer ve cümle kurma</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
+<div class="appbar"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">✍️ GRAMER</div><button type="button" class="drawer-grammar-toggle" id="grammarMenuToggle" aria-expanded="false"><span>✍</span> Gramer konuları <b>＋</b></button><div id="grammarMenuTopics" class="grammar-menu-topics" hidden></div><a href="#grammar"><span>⚙</span> Cümle kurma laboratuvarı</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
 <main id="homeScreen" class="home-screen">
 <header class="hero"><div class="eyebrow">BUGÜN YENİ BİR ŞEY KEŞFET</div><h1>İngilizce dünyana hoş geldin.</h1><p>Burada her gün küçük bir keşif seni bekliyor. Hazır olduğunda bir kapı seç; gerisini birlikte hallederiz.</p><div class="hero-actions"><button class="btn light" type="button" data-go="today">Bugünün dersini keşfet</button><button class="btn" type="button" data-go="teacher">Kişisel Öğretmenim</button></div></header>
 <section class="home-surprise"><div class="surprise-orbit">✦</div><div class="eyebrow">GÜNÜN KÜÇÜK SÜRPRİZİ</div><h2>Bir kelime, yeni bir kapı.</h2><p id="surpriseText">Bugün karşına çıkacak kelimeyi merak ediyor musun?</p><button class="btn surprise-button" id="revealSurprise" type="button">Sürprizi aç ✨</button></section>
@@ -220,6 +233,8 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 <section class="section" id="today"><h2>📖 Bugünkü dersin</h2><p class="muted">Öğretmenin önerdiği kısa çalışma sırası. Her adımı tamamladığında işaretle.</p><div class="card"><span class="tag">1 · Hatırla</span><h3>Üç kelime yaz ve kontrol et</h3><p>Aklına gelen 3 İngilizce kelimeyi buraya yaz. Virgül veya alt alta kullanabilirsin.</p><textarea class="field" id="recallWords" rows="2" placeholder="Örn. book, water, work"></textarea><button class="btn ghost" type="button" id="checkRecall">Kelimelerimi kontrol et</button><div id="recallFeedback" class="feedback" aria-live="polite"></div><label class="choice"><input type="checkbox" class="task" id="recallDone" disabled> Bu adımı tamamladım</label></div><div class="card"><span class="tag">2 · Öğren</span><h3>am / is / are seçimini yap</h3><p>Boşluğu doğru yardımcı fiille tamamla.</p><div class="english">She ___ my friend.</div><div class="choices"><label class="choice"><input type="radio" name="todayBe" value="am"> am</label><label class="choice"><input type="radio" name="todayBe" value="is"> is</label><label class="choice"><input type="radio" name="todayBe" value="are"> are</label></div><button class="btn ghost" type="button" id="checkBe">Cevabımı kontrol et</button><div id="beFeedback" class="feedback" aria-live="polite"></div><label class="choice"><input type="checkbox" class="task" id="beDone" disabled> Bu adımı tamamladım</label></div><div class="card"><span class="tag">3 · Kullan</span><h3>Kendin hakkında üç cümle kur</h3><p>Birer cümle yaz: I am… / I live… / I like…</p><textarea class="field" id="mySentences" rows="4" placeholder="I am ...&#10;I live ...&#10;I like ..."></textarea><button class="btn ghost" type="button" id="checkSentences">Cümlelerimi kontrol et</button><div id="sentenceFeedback" class="feedback" aria-live="polite"></div><label class="choice"><input type="checkbox" class="task" id="sentencesDone" disabled> Cümlelerimi tamamladım</label></div><div class="card"><span class="tag">4 · Pekiştir</span><h3>Cümlelerini sesli tekrar et</h3><p>Yukarıdaki cümlelerini iki kez sesli oku. İstersen aşağıdaki düğmeyle cihazının seslendirmesini dinle.</p><button class="btn ghost" type="button" id="speakSentences">Cümlelerimi seslendir 🔊</button><label class="choice"><input type="checkbox" class="task" id="speakDone"> Sesli tekrar yaptım</label></div><button class="btn" id="finishLesson">Bugünkü çalışmayı tamamla</button><div id="lessonFeedback" aria-live="polite"></div></section>
 <section class="section" id="practice"><h2>✍️ Öğretmen kontrolünde mini alıştırma</h2><p>Doğru cevabı seç. Öğretmenin hemen açıklama yapacak.</p><div class="card"><b id="quizQuestion">She ___ a book every evening.</b><div class="choices" id="quizChoices"><label class="choice"><input type="radio" name="mini" value="a"> read</label><label class="choice"><input type="radio" name="mini" value="b"> reads</label><label class="choice"><input type="radio" name="mini" value="c"> reading</label></div><button class="btn" id="checkMini">Cevabımı kontrol et</button><div id="miniFeedback" aria-live="polite"></div></div></section>
 <section class="section" id="vocab"><h2>🧠 Kelime kartları</h2><p class="muted">Önce İngilizce kelimeyi düşün, sonra kartı çevir. Hatırladığın kelimeyi işaretle.</p><div class="card" style="text-align:center"><span class="tag" id="wordLevel">A1</span><div class="english" id="wordFront" style="font-size:30px;margin:16px">improve</div><div id="wordBack" class="hidden"><h3>geliştirmek</h3><p class="muted">Practice helps you improve.</p><p>Alıştırma gelişmene yardımcı olur.</p></div><div class="lesson-actions" style="justify-content:center"><button class="btn ghost" id="flipWord">Anlamı göster</button><button class="btn" id="knowWord">Biliyordum ✓</button><button class="btn ghost" id="nextWord">Sonraki kelime</button></div></div></section>
+
+<section class="section grammar-topic-page" id="grammarTopicPage"><div id="grammarTopicContent"></div></section>
 
 <section class="section" id="grammar">
 <h2>✍️ Gramer ve cümle kurma atölyesi</h2>
@@ -527,7 +542,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
 <script>
 (function(){
  const body=document.body;
- const pageIds=['placement','today','practice','vocab','vocabulary-bank','roadmap','grammar','speaking','subtitle','stories'];
+ const pageIds=['placement','today','practice','vocab','vocabulary-bank','roadmap','grammar','grammar-topic-page','speaking','subtitle','stories'];
  function go(id){
    body.classList.remove('show-home','show-layout','show-page','show-teacher','show-methods','show-progress');
    document.querySelectorAll('.wrap>section.section').forEach(s=>s.classList.remove('active-page'));
@@ -705,39 +720,41 @@ function openLesson(x){
  return panel;
 }
 let selectedGrammarTopic=null;
+const grammarMenuTopics=document.getElementById('grammarMenuTopics');
+const grammarMenuToggle=document.getElementById('grammarMenuToggle');
 function renderLessons(){
  const level=document.getElementById('grammarLevel').value;
  const q=document.getElementById('grammarTopic').value.toLocaleLowerCase('tr');
- lessonsBox.innerHTML='';
  const filtered=lessons.filter(x=>(level==='all'||x[0]===level)&&(!q||(x[1]+' '+x[2]+' '+x[3]).toLocaleLowerCase('tr').includes(q)));
- if(!filtered.length){lessonsBox.textContent='Bu seviyede eşleşen konu bulunamadı.';return;}
- if(!filtered.some(x=>x[1]===selectedGrammarTopic))selectedGrammarTopic=null;
- const topics=document.createElement('div');topics.className='grammar-topic-list';
- const heading=document.createElement('p');heading.className='small muted';heading.textContent='Öğrenmek istediğin konu başlığını seç. Açıklama kartı yalnızca seçtiğin konu için görünecek.';lessonsBox.append(heading);
+ grammarMenuTopics.replaceChildren();
+ if(!filtered.length){const empty=document.createElement('p');empty.className='small muted';empty.textContent='Eşleşen konu bulunamadı.';grammarMenuTopics.append(empty);return;}
  filtered.forEach(x=>{
-  const b=document.createElement('button');b.type='button';b.className='grammar-topic-button'+(selectedGrammarTopic===x[1]?' selected':'');
-  b.setAttribute('aria-pressed',String(selectedGrammarTopic===x[1]));
+  const b=document.createElement('button');b.type='button';b.className='grammar-menu-topic';
   const name=document.createElement('span');name.textContent=x[1];
-  const levelTag=document.createElement('small');levelTag.textContent=x[0];
-  b.append(name,levelTag);b.addEventListener('click',()=>{
-  const wasOpen=selectedGrammarTopic===x[1];
-  selectedGrammarTopic=wasOpen?null:x[1];
-  topics.querySelectorAll('.grammar-topic-button').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false');});
-  const oldDetail=document.getElementById('grammarLessonDetail');if(oldDetail)oldDetail.remove();
-  if(wasOpen){b.classList.remove('selected');b.setAttribute('aria-pressed','false');return;}
-  b.classList.add('selected');b.setAttribute('aria-pressed','true');
-  const detail=openLesson(x);
-  if(detail){
-   b.insertAdjacentElement('afterend',detail);
-   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
+  const tag=document.createElement('small');tag.textContent=x[0];
+  b.append(name,tag);
+  b.addEventListener('click',()=>{
+   const page=document.getElementById('grammarTopicPage');
+   const content=document.getElementById('grammarTopicContent');
+   content.replaceChildren();
+   const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer menüsüne dön';
+   back.addEventListener('click',()=>{go('home');document.getElementById('openMenu').click();grammarMenuTopics.hidden=false;grammarMenuToggle.setAttribute('aria-expanded','true');});
+   content.append(back,openLesson(x));
+   go('grammar-topic-page');
+   document.getElementById('closeMenu').click();
+  });
+  grammarMenuTopics.append(b);
  });
-  topics.append(b);
- });
- lessonsBox.append(topics);
-
 }
-document.getElementById('grammarLevel').addEventListener('change',renderLessons);document.getElementById('grammarTopic').addEventListener('input',renderLessons);renderLessons();
+grammarMenuToggle.addEventListener('click',()=>{
+ const opening=grammarMenuTopics.hidden;
+ grammarMenuTopics.hidden=!opening;
+ grammarMenuToggle.setAttribute('aria-expanded',String(opening));
+ grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';
+});
+document.getElementById('grammarLevel').addEventListener('change',renderLessons);
+document.getElementById('grammarTopic').addEventListener('input',renderLessons);
+renderLessons();
 const forms={
 present:s=>s==='He'||s==='She'?s+' learns English '+document.getElementById('sentenceExtra').value+'.':s+' '+document.getElementById('sentenceVerb').value+' '+document.getElementById('sentenceExtra').value+'.',
 continuous:s=>s+' '+(['He','She'].includes(s)?'is':s==='I'?'am':'are')+' '+document.getElementById('sentenceVerb').value.replace(/e\b/,'')+'ing '+document.getElementById('sentenceExtra').value+'.',
