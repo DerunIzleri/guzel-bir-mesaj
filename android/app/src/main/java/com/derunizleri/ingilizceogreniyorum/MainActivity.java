@@ -10,6 +10,9 @@ import android.webkit.WebResourceRequest;
 import android.content.Intent;
 import android.net.Uri;
 import android.view.KeyEvent;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.graphics.Color;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -18,8 +21,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        webView = new WebView(this);
-        setContentView(webView);
+        // Keep the WebView content below the Android status bar on edge-to-edge devices.\n        Window window = getWindow();\n        window.setStatusBarColor(Color.rgb(250, 249, 255));\n        window.getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);\n        webView = new WebView(this);\n        webView.setOnApplyWindowInsetsListener((view, insets) -> {\n            int topInset = insets.getInsets(WindowInsets.Type.statusBars()).top;\n            view.setPadding(0, topInset, 0, 0);\n            return insets;\n        });\n        setContentView(webView);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
