@@ -14,6 +14,50 @@ body{background:radial-gradient(circle at 8% 0%,#e8edff 0,transparent 32%),#f5f6
 .hero{border-radius:28px;padding:clamp(24px,5vw,46px);background:radial-gradient(circle at 90% 10%,#7f8cff88,transparent 28%),linear-gradient(130deg,#151f49 0%,#3449a8 58%,#6a70ed 100%);box-shadow:0 18px 45px #283c8b25}.hero h1{letter-spacing:-.045em;font-weight:850}.hero p{font-size:16px;max-width:590px}.hero-actions .btn{border-radius:13px;padding:12px 17px;box-shadow:0 7px 16px #0b164022}.panel,.section{border:1px solid #e9ebf3;border-radius:21px;box-shadow:0 8px 28px #202d5010;padding:20px}.section{margin-top:16px}.section h2,.panel h2{letter-spacing:-.025em;font-size:22px}.stat{border-radius:15px;background:linear-gradient(145deg,#f8f9ff,#f2f4ff);border-color:#e8eafa}.stat b{color:#4e5fd5}.card{border-radius:16px;border-color:#e8eaf2;background:#fafbff}.field{border-radius:12px;border-color:#dfe3ef}.choice{border-radius:12px}.btn{border-radius:12px;background:linear-gradient(120deg,#5266e8,#6b70ef);box-shadow:0 5px 13px #5365df26}.btn.ghost{background:#eef0ff;color:#4e5fd5;box-shadow:none}.teacher{border-radius:16px}.footer{padding:28px 8px}
 @media(max-width:600px){.wrap{padding:11px}.hero{border-radius:22px}.panel,.section{padding:16px}.section h2,.panel h2{font-size:20px}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .btn{text-align:center}.drawer{padding:22px 17px}}
 @media(prefers-reduced-motion:reduce){.drawer,.drawer-backdrop{transition:none}}
+
+/* Premium renkli arayüz — tasarım katmanı */
+:root{--navy:#17153f;--blue:#635bff;--sky:#f0edff;--ink:#201d42;--muted:#777493;--line:#e9e5f5;--bg:#f7f5ff}
+body{background:linear-gradient(145deg,#f4f1ff 0%,#f8faff 46%,#eff8ff 100%);color:var(--ink)}
+.appbar{background:rgba(250,249,255,.9);border-bottom:1px solid #e9e4fb;box-shadow:0 5px 24px #352a7610}
+.brand-mark{background:linear-gradient(135deg,#755cff 0%,#a34de8 55%,#ed6bc2 100%);box-shadow:0 8px 20px #8058e844}
+.menu-trigger{border:1px solid #e6e0fa;background:linear-gradient(145deg,#fff,#f5f1ff);box-shadow:0 7px 20px #4c388b12}
+.menu-trigger span{background:#5143a7}
+.hero{isolation:isolate;min-height:270px;padding:clamp(27px,5vw,50px);background:radial-gradient(ellipse at 88% 14%,#f58be888 0,transparent 25%),radial-gradient(ellipse at 74% 100%,#4cd7e577 0,transparent 34%),linear-gradient(120deg,#21194f 0%,#5141b8 48%,#7655e8 100%);box-shadow:0 22px 55px #4d3a9c38}
+.hero:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:5%;top:15%;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08}
+.hero:after{content:"A B C";right:5%;bottom:-25px;font-size:clamp(72px,12vw,126px);letter-spacing:-.12em;color:#fff;opacity:.11}
+.eyebrow{color:#d9d1ff;letter-spacing:.14em}
+.hero h1{max-width:650px;text-shadow:0 3px 20px #16103a35}
+.hero p{color:#eeeaff}
+.hero-actions .btn.light{color:#4534a4;background:linear-gradient(135deg,#fff,#f4eaff);box-shadow:0 8px 20px #180e4b35}
+.hero-actions .btn:not(.light){background:#ffffff1c;border:1px solid #ffffff52;color:#fff;backdrop-filter:blur(8px)}
+.panel,.section{background:linear-gradient(145deg,#fff 0%,#fdfcff 100%);border:1px solid #e9e4f5;box-shadow:0 12px 34px #392b7210}
+.panel h2,.section h2,.section h3{color:#33266f}
+.stat{background:linear-gradient(135deg,#f6f2ff,#f0f7ff);border:1px solid #e8e2fa}
+.stat b{background:linear-gradient(110deg,#635bff,#b34edb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.progress{height:11px;background:#eeeafb}.progress i{background:linear-gradient(90deg,#695bff,#b44de2 55%,#48c8d4)}
+.btn{background:linear-gradient(115deg,#6257f4,#9754df);box-shadow:0 7px 17px #7454d52e}
+.btn.ghost{background:#f0edff;color:#5d4bd0;border:1px solid #e5defc}
+.tag,.pill{background:linear-gradient(110deg,#eeeaff,#fcecff);color:#7542bd}
+.card{background:linear-gradient(145deg,#fbfaff,#f5f8ff);border:1px solid #e9e5f6;box-shadow:0 5px 16px #4e3c8c08}
+.teacher{background:linear-gradient(120deg,#f1edff,#effaff);border:1px solid #e1dcfa}
+.teacher strong{color:#6745c7}
+.english{color:#5d4bc8}
+.choice{background:#fff;border-color:#e9e5f3;transition:border-color .18s,background .18s,transform .18s}
+.choice:has(input:checked){background:linear-gradient(100deg,#f0edff,#f5f1ff);border-color:#a89af3}
+.choice:active{transform:scale(.995)}
+.field{border-color:#ded9ef;background:#fff}
+.field:focus{border-color:#8b75e8;box-shadow:0 0 0 3px #8b75e81c;outline:0}
+.drawer{background:linear-gradient(165deg,#fff 0%,#fbf9ff 62%,#f4f6ff 100%)}
+.drawer-head h2{color:#32256e}
+.drawer-profile{background:linear-gradient(120deg,#eeeaff,#fceeff);border-color:#e9defb}
+.profile-icon{background:linear-gradient(135deg,#6557ef,#b14ddd);box-shadow:0 7px 17px #7651d533}
+.drawer-links a span{background:linear-gradient(135deg,#f0edff,#fceeff);color:#7452d5}
+.drawer-links a:hover,.drawer-links a:focus{background:#eeeaff;color:#6247c7}
+.drawer-close{background:#f0edff;color:#614ac2}
+.notice{border-left-color:#8a5ce5;background:linear-gradient(100deg,#f2efff,#f5faff)}
+.footer{color:#8a84a5}
+@media(max-width:600px){.hero{min-height:250px}.hero:before{right:-70px;top:20%}.hero:after{right:9px;font-size:78px}}
+
 </style></head><body><div class="wrap">
 <header class="hero"><div class="eyebrow">A1'den C2'ye · Adım adım öğrenme</div><h1>İngilizce Öğreniyorum</h1><p>Ezberleyip geçmek yerine anlayarak öğren. Kişisel öğretmenin seviyeni belirlesin, sana çalışma yolu çizsin ve gelişimini takip etsin.</p><div class="hero-actions"><a class="btn light" href="#placement" style="text-decoration:none">Seviyemi belirle</a><a class="btn" href="#today" style="text-decoration:none;background:#173b73">Bugünkü dersime git</a></div></header>
 <div class="appbar"><a class="brand" href="#top"><span class="brand-mark">A</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#teacher"><span>✦</span> Öğretmenim</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">A1 — C2 · Kendi hızında ilerle</div></aside>
