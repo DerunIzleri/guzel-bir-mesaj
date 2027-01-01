@@ -715,7 +715,8 @@ answer.addEventListener('click',e=>{
  if(window.EnglishLearning)window.EnglishLearning.record({correct:!!accepted,skill:'Çift yönlü çeviri',topic:norm(q.value).slice(0,80),level:teacherLevel.value});
 });
 q.addEventListener('input',updateChat);mode.addEventListener('change',updateChat);
-
+updateChat();
+})();
 </script>
 <script>
 /* Ortak öğrenme altyapısı: seviye, beceri ustalığı ve aralıklı tekrar */
