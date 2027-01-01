@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": 5,
+  "version": 6,
   "status": "curated-core",
-  "entryCount": 1007,
+  "entryCount": 1025,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -12258,6 +12258,228 @@
       "exampleEn": "The accident was caused by carelessness.",
       "exampleTr": "Kaza dikkatsizlikten kaynaklandı.",
       "usage": "Dikkat ve özen eksikliği."
+    },
+    {
+      "word": "bother",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "rahatsız etmek",
+        "zahmet vermek"
+      ],
+      "exampleEn": "Sorry to bother you, but I have a question.",
+      "exampleTr": "Rahatsız ettiğim için üzgünüm ama bir sorum var.",
+      "usage": "Birini rahatsız etmek veya bir şey için çaba harcamak; bother someone / bother to do."
+    },
+    {
+      "word": "cancel",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "iptal etmek"
+      ],
+      "exampleEn": "They had to cancel the trip.",
+      "exampleTr": "Geziyi iptal etmek zorunda kaldılar.",
+      "usage": "Plan, randevu, sipariş veya etkinliği geçersiz kılmak."
+    },
+    {
+      "word": "connect",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "bağlamak",
+        "bağlantı kurmak"
+      ],
+      "exampleEn": "Connect the printer to the computer.",
+      "exampleTr": "Yazıcıyı bilgisayara bağla.",
+      "usage": "Cihazları bağlamak veya fikirler/kişiler arasında ilişki kurmak."
+    },
+    {
+      "word": "detail",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "ayrıntı",
+        "detay"
+      ],
+      "exampleEn": "Please check every detail.",
+      "exampleTr": "Lütfen her ayrıntıyı kontrol et.",
+      "usage": "Bir bütünün küçük ama önemli parçası; in detail = ayrıntılı biçimde."
+    },
+    {
+      "word": "doubt",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "şüphe",
+        "şüphe etmek"
+      ],
+      "exampleEn": "I doubt that this is true.",
+      "exampleTr": "Bunun doğru olduğundan şüpheliyim.",
+      "usage": "Bir şeyin doğruluğundan emin olmama; no doubt = şüphesiz."
+    },
+    {
+      "word": "earn",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "kazanmak",
+        "hak etmek"
+      ],
+      "exampleEn": "She earns enough to support her family.",
+      "exampleTr": "Ailesini geçindirecek kadar para kazanıyor.",
+      "usage": "Çalışarak para kazanmak; saygı veya güven gibi şeyleri hak ederek elde etmek."
+    },
+    {
+      "word": "fix",
+      "partOfSpeech": "verb/noun",
+      "level": "A2",
+      "meanings": [
+        "tamir etmek",
+        "düzeltmek",
+        "çözüm"
+      ],
+      "exampleEn": "Can you fix the printer?",
+      "exampleTr": "Yazıcıyı tamir edebilir misin?",
+      "usage": "Bozuk bir şeyi onarmak, hatayı düzeltmek veya soruna çözüm bulmak."
+    },
+    {
+      "word": "forgive",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "affetmek",
+        "bağışlamak"
+      ],
+      "exampleEn": "I hope you can forgive me.",
+      "exampleTr": "Umarım beni affedebilirsin.",
+      "usage": "Birinin hatası nedeniyle ona duyulan öfkeyi bırakmak."
+    },
+    {
+      "word": "gather",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "toplamak",
+        "bir araya gelmek",
+        "toplanmak"
+      ],
+      "exampleEn": "We gathered information before making a decision.",
+      "exampleTr": "Karar vermeden önce bilgi topladık.",
+      "usage": "Nesneleri/bilgileri bir araya getirmek veya insanların toplanması."
+    },
+    {
+      "word": "harm",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "zarar",
+        "zarar vermek"
+      ],
+      "exampleEn": "Too much noise can harm your hearing.",
+      "exampleTr": "Aşırı gürültü işitmenize zarar verebilir.",
+      "usage": "Fiziksel veya manevi zarar; do harm to someone/something."
+    },
+    {
+      "word": "perform",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "gerçekleştirmek",
+        "sergilemek",
+        "performans göstermek"
+      ],
+      "exampleEn": "The system performs well under pressure.",
+      "exampleTr": "Sistem baskı altında iyi çalışıyor.",
+      "usage": "Görev yapmak, işlem yürütmek veya sahnede gösteri sunmak."
+    },
+    {
+      "word": "recognize",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "tanımak",
+        "ayırt etmek",
+        "farkına varmak"
+      ],
+      "exampleEn": "I recognized her voice immediately.",
+      "exampleTr": "Sesini hemen tanıdım.",
+      "usage": "Daha önce bilinen kişiyi/şeyi tanımak veya bir gerçeği kabul etmek."
+    },
+    {
+      "word": "refuse",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "reddetmek",
+        "kabul etmemek"
+      ],
+      "exampleEn": "He refused to answer the question.",
+      "exampleTr": "Soruyu yanıtlamayı reddetti.",
+      "usage": "Bir teklifi veya isteği kabul etmemek; refuse to do something."
+    },
+    {
+      "word": "treat",
+      "partOfSpeech": "verb/noun",
+      "level": "B1",
+      "meanings": [
+        "davranmak",
+        "tedavi etmek",
+        "ikram"
+      ],
+      "exampleEn": "Treat others with respect.",
+      "exampleTr": "Başkalarına saygıyla davran.",
+      "usage": "Bir kişiye belirli şekilde davranmak, hastalığı tedavi etmek; isim olarak özel ikram."
+    },
+    {
+      "word": "trust",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "güven",
+        "güvenmek"
+      ],
+      "exampleEn": "You can trust this information.",
+      "exampleTr": "Bu bilgiye güvenebilirsin.",
+      "usage": "Bir kişinin dürüstlüğüne veya bilginin doğruluğuna inanmak."
+    },
+    {
+      "word": "update",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "güncelleme",
+        "güncellemek",
+        "son bilgileri vermek"
+      ],
+      "exampleEn": "Please update the software.",
+      "exampleTr": "Lütfen yazılımı güncelle.",
+      "usage": "Yazılımı veya bilgiyi yenilemek; isim olarak yeni sürüm/bilgi."
+    },
+    {
+      "word": "warn",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "uyarmak",
+        "ikaz etmek"
+      ],
+      "exampleEn": "The sign warns drivers about the danger.",
+      "exampleTr": "Tabela sürücüleri tehlike konusunda uyarıyor.",
+      "usage": "Bir tehlike veya sorun hakkında önceden bilgi vermek; warn someone about/of."
+    },
+    {
+      "word": "waste",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "israf",
+        "boşa harcamak",
+        "atık"
+      ],
+      "exampleEn": "Do not waste your time.",
+      "exampleTr": "Zamanını boşa harcama.",
+      "usage": "Zaman/para/kaynakları gereksiz kullanmak; isim olarak atık veya israf."
     }
   ]
 }
