@@ -1024,11 +1024,25 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
        const sentenceInput=el('textarea','field');sentenceInput.rows=3;sentenceInput.placeholder='Write your own sentence…';sentenceInput.setAttribute('aria-label','Hedef kelimeyle kendi İngilizce cümlen');
        const sentenceCheck=el('button','btn ghost','Cümlemi kontrol et');sentenceCheck.type='button';sentenceCheck.style.marginTop='8px';
        const sentenceFeedback=el('div','');sentenceFeedback.setAttribute('aria-live','polite');let sentenceRecorded=false;
+       const miniPractice=el('div','card');miniPractice.style.marginTop='10px';miniPractice.hidden=true;
+       function showMiniPractice(value){
+        let item=null;
+        if(/\\bi\\s+is\\b/i.test(value))item={q:'“I” ile doğru yardımcı fiil hangisi?',choices:['am','is','are'],answer:'am',why:'“I am” kullanılır: I am ready.'};
+        else if(/\\b(he|she|it)\\s+are\\b/i.test(value))item={q:'“She” ile doğru yardımcı fiil hangisi?',choices:['am','is','are'],answer:'is',why:'Tekil üçüncü şahısta “she is” kullanılır.'};
+        else if(/\\b(we|they|you)\\s+is\\b/i.test(value))item={q:'“They” ile doğru yardımcı fiil hangisi?',choices:['is','are','am'],answer:'are',why:'“They” çoğul özne olduğu için “they are” denir.'};
+        else if(/\\b(did)\\s+(went|saw|ate|bought|made|took|came|got|had|was|were|wrote|spoke|ran|gave|found)\\b/i.test(value))item={q:'“Did you … yesterday?” cümlesinde doğru fiil hangisi?',choices:['went','go','going'],answer:'go',why:'Did zaten geçmiş zamanı gösterir; ardından fiilin yalın hâli gelir.'};
+        else if(/\\b(can|could|should|would|must|may|might)\\s+to\\s+\\w+/i.test(value))item={q:'“I can …” ifadesini nasıl tamamlarsın?',choices:['to swim','swim','swims'],answer:'swim',why:'Kip fiilinden sonra “to” olmadan fiilin yalın hâli gelir.'};
+        else if(/\\b(doesn't|does not|didn't|did not)\\s+(likes|wants|needs|goes|does|has|plays|works|studies|watches|makes|takes|gets|knows|says|tries|uses|helps|eats|drinks|lives|comes|sees|buys|writes|speaks|runs|gives|finds)\\b/i.test(value))item={q:'“He doesn’t …” ifadesinde doğru fiil hangisi?',choices:['likes','like','liking'],answer:'like',why:'Doesn’t sonrasında ana fiil yalın hâlde olur.'};
+        if(!item){miniPractice.hidden=true;return;}
+        miniPractice.replaceChildren();miniPractice.hidden=false;miniPractice.append(el('b','','Bir dakikalık öğretmen alıştırması'),el('p','',item.q));
+        const choices=el('div','choices'),result=el('p','feedback');item.choices.forEach(choice=>{const b=el('button','btn ghost',choice);b.type='button';b.addEventListener('click',()=>{result.className='feedback'+(choice===item.answer?'':' bad');result.textContent=choice===item.answer?'Doğru! '+item.why:'Henüz değil. Bir kez daha düşün: '+item.why;});choices.append(b);});
+        miniPractice.append(choices,result);
+       }
        sentenceCheck.addEventListener('click',()=>{
         const value=sentenceInput.value.trim(),tokens=value.split(/\s+/).filter(Boolean),lower=value.toLocaleLowerCase('en-US'),word=entry.v.word.toLocaleLowerCase('en-US');
         let issue='';
         if(!value)issue='Önce kendi İngilizce cümleni yaz.';
-        else if(!new RegExp('(^|[^a-z])'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\else if(!lower.includes(word))issue='Hedef kelime cümlende görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';')+'([^a-z]|$)','i').test(value))issue='Hedef kelime cümlende ayrı bir kelime olarak görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';
+        else if(!new RegExp('(^|[^a-z])'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)','i').test(value))issue='Hedef kelime cümlende ayrı bir kelime olarak görünmüyor. “'+entry.v.word+'” kelimesini anlamına uygun biçimde cümleye ekle.';
         else if(tokens.length<4)issue='Cümlen biraz kısa. En az dört kelime kullanarak düşünceni tamamla.';
         else if(!/^[A-Z]/.test(value))issue='Cümlenin ilk harfi büyük olmalı. Örneğin: “The…”, “I…” veya “My…”.';
         else if(!/[.!?]$/.test(value))issue='Tamamlanmış İngilizce cümlelerin sonuna nokta, soru işareti veya ünlem koy.';
@@ -1047,11 +1061,11 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
         else if(/\b(more better|most easiest|more easier|most best)\b/i.test(value))issue='Bu karşılaştırma biçimlerinde iki dereceyi birlikte kullanma. “Better” veya “easier” yeterlidir.';
         else if(/\b(people is|children is|men is|women is)\b/i.test(value))issue='“People, children, men, women” çoğuldur; bunlarla “are” kullanılır.';
         else if(/\b(in|on|at)\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i.test(value)&&/\bin\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i.test(value))issue='Günlerden önce “on” kullanılır: “on Monday”.';
-        if(issue){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Öğretmeninin notu: '+issue+' Düzelttikten sonra yeniden kontrol et.';return;}
+        if(issue){sentenceFeedback.className='feedback bad';sentenceFeedback.textContent='Öğretmeninin notu: '+issue+' Önce aşağıdaki kısa alıştırmayı çöz, sonra kendi cümleni düzeltip yeniden kontrol et.';showMiniPractice(value);return;}miniPractice.hidden=true;
         sentenceFeedback.className='feedback';sentenceFeedback.textContent='Temel dilbilgisi ve yazım kontrollerinden geçtin. Şimdi anlam kontrolü: Bu cümlede “'+entry.v.word+'” kelimesi “'+entry.v.meaning+'” anlamında mı? Cümleyi Türkçeye çevir ve bağlamın kelimeyle uyumlu olduğundan emin ol. Bu ücretsiz çevrimdışı öğretmen yaygın kalıpları denetler; her cümlenin anlamını ve tüm dilbilgisini kesin olarak doğrulayamaz.';
         if(!sentenceRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Kendi cümlesini kurma',topic:'Hikâye cümle üretimi: '+entry.story.title+' · '+entry.v.word,level:entry.story.level});sentenceRecorded=true;}
        });
-       exercise.append(sentenceInput,sentenceCheck,sentenceFeedback);retry.append(exercise);
+       exercise.append(sentenceInput,sentenceCheck,sentenceFeedback,miniPractice);retry.append(exercise);
       }
       detail.box.append(retry);
      }
