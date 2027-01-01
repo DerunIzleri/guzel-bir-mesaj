@@ -135,7 +135,7 @@ body.show-home .footer{display:none!important}
 <div class="two" style="margin-top:12px"><div><label for="grammarLevel">Seviye</label><select id="grammarLevel" class="field"><option value="all">Tüm seviyeler</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div><div><label for="grammarTopic">Konu ara</label><input id="grammarTopic" class="field" placeholder="Örn. present perfect"></div></div>
 <div id="grammarLessons" class="grid" style="margin-top:12px"></div>
 <div class="card"><h3>🧩 Cümle kurma laboratuvarı</h3><p class="muted small">Özne, fiil ve tamamlayıcıyı seç. Sistem farklı cümleler oluşturur.</p>
-<div class="two"><div><label for="sentenceSubject">Özne</label><select id="sentenceSubject" class="field"><option>I</option><option>You</option><option>We</option><option>They</option><option>He</option><option>She</option><option>My friend</option><option>Our teacher</option></select></div><div><label for="sentenceTense">Yapı</label><select id="sentenceTense" class="field"><option value="present">Geniş zaman</option><option value="continuous">Şimdiki zaman</option><option value="past">Geçmiş zaman</option><option value="future">Gelecek zaman</option><option value="perfect">Present perfect</option><option value="modal">Can / should</option></select></div><div><label for="sentenceVerb">Fiil</label><select id="sentenceVerb" class="field"><option value="learn">learn English</option><option value="read">read books</option><option value="work">work every day</option><option value="study">study grammar</option><option value="watch">watch films</option><option value="practise">practise speaking</option><option value="visit">visit new places</option><option value="cook">cook dinner</option></select></div><div><label for="sentenceExtra">Tamamlayıcı</label><select id="sentenceExtra" class="field"><option value="often">often</option><option value="at home">at home</option><option value="with my friends">with my friends</option><option value="in the evening">in the evening</option><option value="because I enjoy it">because I enjoy it</option><option value="to improve my skills">to improve my skills</option></select></div></div>
+<div class="two"><div><label for="sentenceSubject">Özne</label><select id="sentenceSubject" class="field"><option>I</option><option>You</option><option>We</option><option>They</option><option>He</option><option>She</option><option>My friend</option><option>Our teacher</option></select></div><div><label for="sentenceTense">Yapı</label><select id="sentenceTense" class="field"><option value="present">Geniş zaman</option><option value="continuous">Şimdiki zaman</option><option value="past">Geçmiş zaman</option><option value="future">Gelecek zaman</option><option value="perfect">Present perfect</option><option value="modal">Can / should</option></select></div><div><label for="sentenceForm">Cümle türü</label><select id="sentenceForm" class="field"><option value="positive">Olumlu</option><option value="negative">Olumsuz</option><option value="question">Soru</option></select></div><div><label for="sentenceVerb">Fiil</label><select id="sentenceVerb" class="field"><option value="learn">learn English</option><option value="read">read books</option><option value="work">work every day</option><option value="study">study grammar</option><option value="watch">watch films</option><option value="practise">practise speaking</option><option value="visit">visit new places</option><option value="cook">cook dinner</option></select></div><div><label for="sentenceExtra">Tamamlayıcı</label><select id="sentenceExtra" class="field"><option value="often">often</option><option value="at home">at home</option><option value="with my friends">with my friends</option><option value="in the evening">in the evening</option><option value="because I enjoy it">because I enjoy it</option><option value="to improve my skills">to improve my skills</option></select></div></div>
 <button class="btn" id="makeSentence" type="button" style="margin-top:12px">Cümle oluştur</button><div id="sentenceOutput" class="feedback hidden" aria-live="polite"></div></div>
 <div class="card"><h3>🎯 Gramer kontrolü</h3><p id="grammarQuestion" class="english">She ___ to work every day.</p><div id="grammarChoices" class="choices"></div><div id="grammarFeedback" aria-live="polite"></div><button class="btn ghost" id="nextGrammarQuestion" type="button" style="margin-top:10px">Yeni soru</button></div>
 </section>
@@ -307,7 +307,51 @@ future:s=>s+' will '+document.getElementById('sentenceVerb').value+' '+document.
 perfect:s=>s+' '+(['He','She'].includes(s)?'has':'have')+' '+document.getElementById('sentenceVerb').value.replace('learn','learned').replace('read','read').replace('work','worked').replace('study','studied').replace('watch','watched').replace('practise','practised').replace('visit','visited').replace('cook','cooked')+' '+document.getElementById('sentenceExtra').value+'.',
 modal:s=>s+' should '+document.getElementById('sentenceVerb').value+' '+document.getElementById('sentenceExtra').value+'.'
 };
-document.getElementById('makeSentence').addEventListener('click',()=>{const s=document.getElementById('sentenceSubject').value,t=document.getElementById('sentenceTense').value,v=document.getElementById('sentenceVerb').value,e=document.getElementById('sentenceExtra').value;let sentence;if(t==='present'){sentence=s+' '+((s==='He'||s==='She')?({'learn':'learns English','read':'reads books','work':'works every day','study':'studies grammar','watch':'watches films','practise':'practises speaking','visit':'visits new places','cook':'cooks dinner'}[v]):v)+' '+e+'.'}else if(t==='continuous'){const ing=({'learn':'learning English','read':'reading books','work':'working','study':'studying grammar','watch':'watching films','practise':'practising speaking','visit':'visiting new places','cook':'cooking dinner'}[v]);sentence=s+' '+(['He','She'].includes(s)?'is':s==='I'?'am':'are')+' '+ing+' '+e+'.'}else if(t==='past'){sentence=s+' '+({'learn':'learned English','read':'read books','work':'worked','study':'studied grammar','watch':'watched films','practise':'practised speaking','visit':'visited new places','cook':'cooked dinner'}[v])+' '+e+'.'}else if(t==='future')sentence=s+' will '+v+' '+e+'.';else if(t==='perfect')sentence=s+' '+(['He','She'].includes(s)?'has':'have')+' '+({'learn':'learned English','read':'read books','work':'worked','study':'studied grammar','watch':'watched films','practise':'practised speaking','visit':'visited new places','cook':'cooked dinner'}[v])+' '+e+'.';else sentence=s+' should '+v+' '+e+'.';const out=document.getElementById('sentenceOutput');out.classList.remove('hidden');out.innerHTML='<b>'+sentence+'</b><p class="small">Cümleyi sesli oku, sonra özneyi veya zamanı değiştirerek yeniden kur.</p>';});
+document.getElementById('makeSentence').addEventListener('click',()=>{
+const subject=document.getElementById('sentenceSubject').value;
+const tense=document.getElementById('sentenceTense').value;
+const form=document.getElementById('sentenceForm').value;
+const verb=document.getElementById('sentenceVerb').value;
+const extra=document.getElementById('sentenceExtra').value;
+const third=['He','She','My friend','Our teacher'].includes(subject);
+const base={learn:'learn',read:'read',work:'work',study:'study',watch:'watch',practise:'practise',visit:'visit',cook:'cook'}[verb];
+const objects={learn:'English',read:'books',work:'every day',study:'grammar',watch:'films',practise:'speaking',visit:'new places',cook:'dinner'};
+const obj=objects[verb];
+const past={learn:'learned',read:'read',work:'worked',study:'studied',watch:'watched',practise:'practised',visit:'visited',cook:'cooked'}[verb];
+const thirdVerb={learn:'learns',read:'reads',work:'works',study:'studies',watch:'watches',practise:'practises',visit:'visits',cook:'cooks'}[verb];
+const ing={learn:'learning',read:'reading',work:'working',study:'studying',watch:'watching',practise:'practising',visit:'visiting',cook:'cooking'}[verb];
+let sentence='',aux='',main='';
+if(tense==='present'){
+ if(form==='positive') sentence=subject+' '+(third?thirdVerb:base)+' '+obj+' '+extra+'.';
+ else if(form==='negative') sentence=subject+' '+(third?'does not':'do not')+' '+base+' '+obj+' '+extra+'.';
+ else sentence=(third?'Does':'Do')+' '+subject.toLowerCase()+' '+base+' '+obj+' '+extra+'?';
+}else if(tense==='continuous'){
+ aux=third?'is':subject==='I'?'am':'are';
+ if(form==='positive')sentence=subject+' '+aux+' '+ing+' '+obj+' '+extra+'.';
+ else if(form==='negative')sentence=subject+' '+aux+' not '+ing+' '+obj+' '+extra+'.';
+ else sentence=aux+' '+subject.toLowerCase()+' '+ing+' '+obj+' '+extra+'?';
+}else if(tense==='past'){
+ if(form==='positive')sentence=subject+' '+past+' '+obj+' '+extra+'.';
+ else if(form==='negative')sentence=subject+' did not '+base+' '+obj+' '+extra+'.';
+ else sentence='Did '+subject.toLowerCase()+' '+base+' '+obj+' '+extra+'?';
+}else if(tense==='future'){
+ if(form==='positive')sentence=subject+' will '+base+' '+obj+' '+extra+'.';
+ else if(form==='negative')sentence=subject+' will not '+base+' '+obj+' '+extra+'.';
+ else sentence='Will '+subject.toLowerCase()+' '+base+' '+obj+' '+extra+'?';
+}else if(tense==='perfect'){
+ const have=third?'has':'have';
+ if(form==='positive')sentence=subject+' '+have+' '+past+' '+obj+' '+extra+'.';
+ else if(form==='negative')sentence=subject+' '+have+' not '+past+' '+obj+' '+extra+'.';
+ else sentence=have.charAt(0).toUpperCase()+have.slice(1)+' '+subject.toLowerCase()+' '+past+' '+obj+' '+extra+'?';
+}else{
+ if(form==='positive')sentence=subject+' should '+base+' '+obj+' '+extra+'.';
+ else if(form==='negative')sentence=subject+' should not '+base+' '+obj+' '+extra+'.';
+ else sentence='Should '+subject.toLowerCase()+' '+base+' '+obj+' '+extra+'?';
+}
+const labels={positive:'Olumlu cümle',negative:'Olumsuz cümle',question:'Soru cümlesi'};
+const out=document.getElementById('sentenceOutput');out.classList.remove('hidden');
+out.innerHTML='<b>'+sentence+'</b><p class="small">Tür: '+labels[form]+'. Şimdi özneyi, zamanı veya cümle türünü değiştirerek aynı fikri yeniden kur.</p>';
+});
 const quiz=[['She ___ to work every day.',['go','goes','going'],1,'He / She / It ile geniş zamanda fiile -s gelir.'],['They ___ watching a film now.',['is','am','are'],2,'They ile are kullanılır; şimdiki zaman -ing alır.'],['I ___ him yesterday.',['see','saw','seen'],1,'Yesterday bitmiş geçmiş zaman belirtir; see → saw.'],['We have ___ our homework.',['finish','finished','finishing'],1,'Present perfect: have/has + V3.'],['If it rains, we ___ at home.',['stay','stayed','will stay'],2,'First conditional: If + present, will + fiil.'],['The window ___ broken last night.',['was','is','has'],0,'Past passive: was/were + V3.'],['If I were you, I ___ apologise.',['will','would','can'],1,'Second conditional: If + past, would + fiil.'],['She said she ___ busy.',['is','was','be'],1,'Reported speech içinde geçmiş anlatımda was kullanılır.'],['I enjoy ___ English.',['study','to study','studying'],2,'Enjoy fiilinden sonra -ing gelir.'],['By the time we arrived, they ___ left.',['have','had','were'],1,'Daha önce tamamlanan geçmiş eylem için past perfect.']];
 let qi=0;function showQ(){const q=quiz[qi%quiz.length];document.getElementById('grammarQuestion').textContent=q[0];const box=document.getElementById('grammarChoices');box.innerHTML='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=String.fromCharCode(65+i)+') '+v;b.addEventListener('click',()=>{document.getElementById('grammarFeedback').className='feedback'+(i===q[2]?'':' bad');document.getElementById('grammarFeedback').textContent=(i===q[2]?'Doğru! ':'Henüz değil. Doğru cevap: '+q[1][q[2]]+'. ')+q[3];[...box.children].forEach(x=>x.disabled=true)});box.appendChild(b)});document.getElementById('grammarFeedback').textContent='';}
 document.getElementById('nextGrammarQuestion').addEventListener('click',()=>{qi++;showQ()});showQ();
