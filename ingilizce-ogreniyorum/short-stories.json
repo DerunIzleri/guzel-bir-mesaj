@@ -1,0 +1,338 @@
+{
+  "title": "İngilizce Kısa Hikâyeler",
+  "version": "1",
+  "stories": [
+    {
+      "id": "the-lost-key",
+      "title": "The Lost Key",
+      "level": "A1",
+      "minutes": 2,
+      "summary": "Kaybolan anahtarını arayan bir çocuk.",
+      "paragraphs": [
+        {
+          "en": "Mia is getting ready for school. She cannot find her house key.",
+          "tr": "Mia okula hazırlanıyor. Ev anahtarını bulamıyor."
+        },
+        {
+          "en": "She looks in her bag, under the table, and next to the door. The key is not there.",
+          "tr": "Çantasına, masanın altına ve kapının yanına bakıyor. Anahtar orada değil."
+        },
+        {
+          "en": "Her little brother smiles and points to the kitchen. The key is on a chair.",
+          "tr": "Küçük erkek kardeşi gülümsüyor ve mutfağı işaret ediyor. Anahtar bir sandalyenin üzerinde."
+        },
+        {
+          "en": "Mia takes the key and thanks him. Now she can go to school.",
+          "tr": "Mia anahtarı alıyor ve ona teşekkür ediyor. Artık okula gidebilir."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "get ready",
+          "meaning": "hazırlanmak"
+        },
+        {
+          "word": "find",
+          "meaning": "bulmak"
+        },
+        {
+          "word": "under",
+          "meaning": "altında"
+        },
+        {
+          "word": "point to",
+          "meaning": "işaret etmek"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where is Mia going?",
+          "options": [
+            "To the park",
+            "To school",
+            "To the shop"
+          ],
+          "answer": 1,
+          "why": "İlk cümlede Mia'nın okula hazırlandığı söyleniyor."
+        },
+        {
+          "q": "Where is the key?",
+          "options": [
+            "On a chair",
+            "In her bag",
+            "Under the table"
+          ],
+          "answer": 0,
+          "why": "Kardeşi anahtarın sandalyenin üzerinde olduğunu söylüyor."
+        },
+        {
+          "q": "Who helps Mia?",
+          "options": [
+            "Her teacher",
+            "Her friend",
+            "Her little brother"
+          ],
+          "answer": 2,
+          "why": "Anahtarın yerini küçük erkek kardeşi gösteriyor."
+        }
+      ]
+    },
+    {
+      "id": "a-kind-neighbor",
+      "title": "A Kind Neighbor",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Yaşlı komşusuna yardım eden Alex.",
+      "paragraphs": [
+        {
+          "en": "Alex lives in a quiet street. Every morning, he sees his elderly neighbor carrying heavy shopping bags.",
+          "tr": "Alex sakin bir sokakta yaşıyor. Her sabah yaşlı komşusunun ağır alışveriş poşetleri taşıdığını görüyor."
+        },
+        {
+          "en": "One rainy morning, he offers to help her. She is surprised but accepts his offer with a warm smile.",
+          "tr": "Yağmurlu bir sabah ona yardım etmeyi teklif ediyor. Komşusu şaşırıyor ama sıcak bir gülümsemeyle teklifini kabul ediyor."
+        },
+        {
+          "en": "Alex carries the bags to her door and puts them in the kitchen. She thanks him and invites him in for tea.",
+          "tr": "Alex poşetleri kapısına kadar taşıyor ve mutfağa bırakıyor. Komşusu ona teşekkür ediyor ve çay içmeye davet ediyor."
+        },
+        {
+          "en": "They talk for a while. Alex learns that she used to be a teacher and loves telling stories.",
+          "tr": "Bir süre sohbet ediyorlar. Alex, komşusunun eskiden öğretmen olduğunu ve hikâye anlatmayı sevdiğini öğreniyor."
+        },
+        {
+          "en": "After that day, they become good friends. Alex discovers that a small act of kindness can create a strong connection.",
+          "tr": "O günden sonra iyi arkadaş oluyorlar. Alex küçük bir iyiliğin güçlü bir bağ kurabileceğini keşfediyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "elderly",
+          "meaning": "yaşlı"
+        },
+        {
+          "word": "offer",
+          "meaning": "teklif etmek"
+        },
+        {
+          "word": "accept",
+          "meaning": "kabul etmek"
+        },
+        {
+          "word": "used to",
+          "meaning": "eskiden ... yapardı / ... idi"
+        },
+        {
+          "word": "kindness",
+          "meaning": "iyilik, nezaket"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does Alex approach his neighbor?",
+          "options": [
+            "She drops her keys",
+            "She is carrying heavy bags",
+            "She asks for directions"
+          ],
+          "answer": 1,
+          "why": "Alex komşusunun ağır poşetler taşıdığını görüyor ve yardım teklif ediyor."
+        },
+        {
+          "q": "What does Alex learn about her?",
+          "options": [
+            "She was a teacher",
+            "She is moving house",
+            "She works at a shop"
+          ],
+          "answer": 0,
+          "why": "Sohbet sırasında komşusunun eskiden öğretmen olduğunu öğreniyor."
+        },
+        {
+          "q": "What is the main message?",
+          "options": [
+            "Shopping is difficult",
+            "Rainy days are dangerous",
+            "Small acts of kindness can build relationships"
+          ],
+          "answer": 2,
+          "why": "Hikâye, küçük bir iyiliğin insanlar arasında güçlü bir bağ oluşturabileceğini vurguluyor."
+        }
+      ]
+    },
+    {
+      "id": "the-unexpected-opportunity",
+      "title": "The Unexpected Opportunity",
+      "level": "B1",
+      "minutes": 4,
+      "summary": "Bir hata sayesinde yeni bir fırsat bulan öğrenci.",
+      "paragraphs": [
+        {
+          "en": "Daniel had been preparing for a job interview for weeks. He researched the company, practised his answers, and chose his clothes carefully.",
+          "tr": "Daniel haftalardır bir iş görüşmesine hazırlanıyordu. Şirketi araştırdı, cevaplarını prova etti ve kıyafetlerini dikkatle seçti."
+        },
+        {
+          "en": "On the morning of the interview, he took the wrong bus. By the time he noticed his mistake, he was already far from the office.",
+          "tr": "Görüşme sabahı yanlış otobüse bindi. Hatasını fark ettiğinde ofisten oldukça uzaktaydı."
+        },
+        {
+          "en": "Instead of panicking, Daniel called the company, explained the situation honestly, and asked whether the interview could be delayed.",
+          "tr": "Paniklemek yerine şirketi aradı, durumu dürüstçe açıkladı ve görüşmenin ertelenip ertelenemeyeceğini sordu."
+        },
+        {
+          "en": "The manager appreciated his honesty and suggested an online interview that afternoon. Daniel agreed and used the extra time to review his notes.",
+          "tr": "Yönetici dürüstlüğünü takdir etti ve o öğleden sonra çevrim içi görüşme önerdi. Daniel kabul etti ve fazladan zamanı notlarını gözden geçirmek için kullandı."
+        },
+        {
+          "en": "The interview went well. Later, the manager told him that his calm response to an unexpected problem had made a positive impression.",
+          "tr": "Görüşme iyi geçti. Daha sonra yönetici, beklenmedik bir soruna sakin tepki vermesinin olumlu bir izlenim bıraktığını söyledi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "prepare",
+          "meaning": "hazırlanmak"
+        },
+        {
+          "word": "notice",
+          "meaning": "fark etmek"
+        },
+        {
+          "word": "instead of",
+          "meaning": "... yerine"
+        },
+        {
+          "word": "appreciate",
+          "meaning": "takdir etmek"
+        },
+        {
+          "word": "impression",
+          "meaning": "izlenim"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What problem did Daniel face?",
+          "options": [
+            "He forgot his documents",
+            "He took the wrong bus",
+            "He missed an email"
+          ],
+          "answer": 1,
+          "why": "Görüşme sabahı yanlış otobüse bindiği için ofisten uzaklaştı."
+        },
+        {
+          "q": "How did the manager respond?",
+          "options": [
+            "He cancelled the application",
+            "He ignored Daniel",
+            "He offered an online interview"
+          ],
+          "answer": 2,
+          "why": "Yönetici durumu anlayışla karşılayıp çevrim içi görüşme önerdi."
+        },
+        {
+          "q": "Why did Daniel make a positive impression?",
+          "options": [
+            "He stayed calm and honest",
+            "He knew the manager",
+            "He arrived very early"
+          ],
+          "answer": 0,
+          "why": "Beklenmedik soruna dürüst ve sakin biçimde karşılık verdi."
+        }
+      ]
+    },
+    {
+      "id": "a-city-that-listens",
+      "title": "A City That Listens",
+      "level": "B2",
+      "minutes": 5,
+      "summary": "Mahallesini değiştirmek isteyen genç bir araştırmacı.",
+      "paragraphs": [
+        {
+          "en": "When Lina returned to her hometown, she was struck by how much the neighborhood had changed. New buildings had appeared, but the public spaces that once brought people together had gradually disappeared.",
+          "tr": "Lina memleketine döndüğünde mahallesinin ne kadar değiştiğinden etkilendi. Yeni binalar yapılmıştı ancak insanları bir araya getiren kamusal alanlar zamanla ortadan kaybolmuştu."
+        },
+        {
+          "en": "Rather than complain, she decided to investigate what residents actually needed. She interviewed shop owners, parents, older people, and students, making sure that quieter voices were not overlooked.",
+          "tr": "Şikâyet etmek yerine sakinlerin gerçekte neye ihtiyaç duyduğunu araştırmaya karar verdi. Esnafla, ebeveynlerle, yaşlılarla ve öğrencilerle görüştü; daha az duyulan seslerin göz ardı edilmemesine dikkat etti."
+        },
+        {
+          "en": "The findings were not entirely surprising, yet they revealed a clear pattern: people wanted safer walking routes, more trees, and a shared place where different generations could meet.",
+          "tr": "Bulgular bütünüyle şaşırtıcı değildi ancak açık bir örüntüyü ortaya koydu: İnsanlar daha güvenli yürüyüş yolları, daha fazla ağaç ve farklı kuşakların buluşabileceği ortak bir alan istiyordu."
+        },
+        {
+          "en": "Lina presented the evidence at a local meeting. Some officials questioned the cost, while others argued that the proposal was too ambitious. She acknowledged the concerns and suggested starting with a small pilot project.",
+          "tr": "Lina kanıtları yerel bir toplantıda sundu. Bazı yetkililer maliyeti sorgularken diğerleri önerinin fazla iddialı olduğunu savundu. Lina endişeleri kabul etti ve küçük bir pilot projeyle başlamayı önerdi."
+        },
+        {
+          "en": "Six months later, an unused corner had become a community garden. The project did not solve every problem, but it demonstrated that meaningful change can begin when people are genuinely heard.",
+          "tr": "Altı ay sonra kullanılmayan bir köşe mahalle bahçesine dönüşmüştü. Proje her sorunu çözmedi ancak insanlar gerçekten dinlendiğinde anlamlı değişimin başlayabileceğini gösterdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "be struck by",
+          "meaning": "...den etkilenmek"
+        },
+        {
+          "word": "investigate",
+          "meaning": "araştırmak, incelemek"
+        },
+        {
+          "word": "overlook",
+          "meaning": "gözden kaçırmak, önemsememek"
+        },
+        {
+          "word": "pattern",
+          "meaning": "örüntü, düzen"
+        },
+        {
+          "word": "acknowledge",
+          "meaning": "kabul etmek, teslim etmek"
+        },
+        {
+          "word": "ambitious",
+          "meaning": "iddialı"
+        },
+        {
+          "word": "pilot project",
+          "meaning": "pilot / deneme projesi"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What was Lina's first step?",
+          "options": [
+            "She interviewed local residents",
+            "She asked for money",
+            "She designed a building"
+          ],
+          "answer": 0,
+          "why": "Öneri geliştirmeden önce farklı gruplardan sakinlerle görüşerek ihtiyaçları araştırdı."
+        },
+        {
+          "q": "Why did she suggest a pilot project?",
+          "options": [
+            "She wanted to avoid residents",
+            "She wanted to address concerns and begin on a smaller scale",
+            "She had no evidence"
+          ],
+          "answer": 1,
+          "why": "Maliyet ve kapsamla ilgili kaygılara karşı küçük ölçekte başlamayı önerdi."
+        },
+        {
+          "q": "What does the final paragraph imply?",
+          "options": [
+            "Only large projects matter",
+            "Every problem was solved",
+            "Listening to people can lead to practical change"
+          ],
+          "answer": 2,
+          "why": "Mahalle bahçesi, insanları dinlemenin somut ve anlamlı değişim başlatabileceğini gösteriyor."
+        }
+      ]
+    }
+  ]
+}
