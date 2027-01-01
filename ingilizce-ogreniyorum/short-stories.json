@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "2",
+  "version": "3",
   "stories": [
     {
       "id": "the-lost-key",
@@ -517,6 +517,251 @@
           ],
           "answer": 1,
           "why": "Metin, ölçülebilen sonuçları önemli olan her şeyle eş tutma hatasını eleştiriyor."
+        }
+      ]
+    },
+    {
+      "id": "the-helpful-map",
+      "title": "The Helpful Map",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Yeni taşındığı şehirde yolunu bulmaya çalışan Nora.",
+      "paragraphs": [
+        {
+          "en": "Nora moved to a new town last month. She wanted to visit the public library, but she did not know the way.",
+          "tr": "Nora geçen ay yeni bir kasabaya taşındı. Halk kütüphanesini ziyaret etmek istiyordu ancak yolu bilmiyordu."
+        },
+        {
+          "en": "She looked at a map on her phone, but the street names were difficult to read. An older man noticed that she seemed confused.",
+          "tr": "Telefonundaki haritaya baktı ancak sokak adlarını okumak zordu. Yaşlı bir adam onun kafasının karıştığını fark etti."
+        },
+        {
+          "en": "He showed her a simple route and explained where to turn. He also told her about a small café near the library.",
+          "tr": "Ona basit bir güzergâh gösterdi ve nereden dönmesi gerektiğini anlattı. Ayrıca kütüphanenin yakınındaki küçük bir kafeden söz etti."
+        },
+        {
+          "en": "Nora thanked him and followed his directions. She found the library easily and decided to visit the café on her way home.",
+          "tr": "Nora ona teşekkür etti ve tarif ettiği yolu izledi. Kütüphaneyi kolayca buldu ve eve dönerken kafeye uğramaya karar verdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "move to",
+          "meaning": "...e taşınmak"
+        },
+        {
+          "word": "public library",
+          "meaning": "halk kütüphanesi"
+        },
+        {
+          "word": "seem",
+          "meaning": "görünmek, gibi görünmek"
+        },
+        {
+          "word": "route",
+          "meaning": "güzergâh, rota"
+        },
+        {
+          "word": "directions",
+          "meaning": "yol tarifi"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Nora want to visit?",
+          "options": [
+            "A museum",
+            "A public library",
+            "A train station"
+          ],
+          "answer": 1,
+          "why": "Nora yeni kasabasındaki halk kütüphanesini ziyaret etmek istiyor."
+        },
+        {
+          "q": "Why does the man help her?",
+          "options": [
+            "He notices that she is confused",
+            "He wants her phone",
+            "He works at the café"
+          ],
+          "answer": 0,
+          "why": "Adam Nora'nın kafasının karıştığını fark ettiği için yardım ediyor."
+        },
+        {
+          "q": "What does Nora decide to do on her way home?",
+          "options": [
+            "Buy a map",
+            "Call her family",
+            "Visit the café"
+          ],
+          "answer": 2,
+          "why": "Adamın sözünü ettiği kafeye eve dönerken uğramaya karar veriyor."
+        }
+      ]
+    },
+    {
+      "id": "a-second-chance-at-the-workshop",
+      "title": "A Second Chance at the Workshop",
+      "level": "B1",
+      "minutes": 4,
+      "summary": "Başarısız bir denemeden sonra yeniden çalışmaya başlayan genç bir tamirci.",
+      "paragraphs": [
+        {
+          "en": "When Mateo joined a bicycle repair workshop, he was excited to learn a practical skill. However, his first attempt to fix a broken gear ended in failure.",
+          "tr": "Mateo bir bisiklet tamir atölyesine katıldığında uygulamalı bir beceri öğrenmek için heyecanlıydı. Ancak bozuk bir vitesi tamir etmeye yönelik ilk denemesi başarısızlıkla sonuçlandı."
+        },
+        {
+          "en": "He felt embarrassed when the chain slipped off again. For a moment, he considered giving up, especially because the other trainees seemed much more confident.",
+          "tr": "Zincir yeniden çıktığında utandı. Bir an vazgeçmeyi düşündü; özellikle de diğer kursiyerler çok daha özgüvenli görünüyordu."
+        },
+        {
+          "en": "His instructor examined the bicycle and asked Mateo to describe each step he had taken. Together, they discovered that a small part had been placed in the wrong position.",
+          "tr": "Eğitmeni bisikleti inceledi ve Mateo'dan attığı her adımı anlatmasını istedi. Birlikte küçük bir parçanın yanlış konuma yerleştirildiğini keşfettiler."
+        },
+        {
+          "en": "Mateo corrected the problem and tested the gears again. They worked smoothly. He realised that mistakes could provide useful information if he was willing to examine them.",
+          "tr": "Mateo sorunu düzeltti ve vitesleri yeniden denedi. Sorunsuz çalışıyorlardı. Hataları incelemeye istekli olursa onların yararlı bilgiler sağlayabileceğini fark etti."
+        },
+        {
+          "en": "By the end of the month, he was helping new trainees with their first repairs. He still made mistakes, but he no longer saw them as proof that he lacked ability.",
+          "tr": "Ayın sonunda yeni kursiyerlere ilk tamirlerinde yardım ediyordu. Hâlâ hata yapıyordu ancak artık bunları yeteneksiz olduğunun kanıtı olarak görmüyordu."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "practical skill",
+          "meaning": "uygulamalı beceri"
+        },
+        {
+          "word": "end in failure",
+          "meaning": "başarısızlıkla sonuçlanmak"
+        },
+        {
+          "word": "give up",
+          "meaning": "vazgeçmek"
+        },
+        {
+          "word": "examine",
+          "meaning": "incelemek"
+        },
+        {
+          "word": "lack ability",
+          "meaning": "beceriden yoksun olmak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What went wrong during Mateo's first repair?",
+          "options": [
+            "The bicycle was stolen",
+            "A small part was in the wrong position",
+            "He lost his tools"
+          ],
+          "answer": 1,
+          "why": "Eğitmeniyle yaptığı incelemede küçük bir parçanın yanlış yerleştirildiğini buldu."
+        },
+        {
+          "q": "How did the instructor help Mateo?",
+          "options": [
+            "By asking him to explain his steps",
+            "By repairing everything alone",
+            "By telling him to stop practising"
+          ],
+          "answer": 0,
+          "why": "Eğitmen, Mateo'dan yaptığı işlemleri anlatmasını istedi ve hatayı birlikte buldular."
+        },
+        {
+          "q": "What did Mateo learn from the experience?",
+          "options": [
+            "Only talented people can repair bicycles",
+            "Mistakes should always be hidden",
+            "Mistakes can help us learn when we examine them"
+          ],
+          "answer": 2,
+          "why": "Hataları dikkatle incelemenin öğrenmeye yardımcı olabileceğini fark etti."
+        }
+      ]
+    },
+    {
+      "id": "the-rivers-return",
+      "title": "The River's Return",
+      "level": "B2",
+      "minutes": 5,
+      "summary": "Bir kasaba, kirlenen nehrini yeniden yaşama döndürmek için ortak bir plan hazırlıyor.",
+      "paragraphs": [
+        {
+          "en": "For decades, the river had been treated as little more than a convenient channel for waste. Fish became scarce, the banks were neglected, and residents gradually stopped spending time beside the water.",
+          "tr": "Nehir onlarca yıl boyunca atıkların kolayca uzaklaştırıldığı bir kanaldan biraz daha fazlası gibi görüldü. Balıklar azaldı, kıyılar bakımsız kaldı ve bölge sakinleri zamanla su kenarında vakit geçirmeyi bıraktı."
+        },
+        {
+          "en": "A group of local students began collecting samples and documenting changes in water quality. Their findings attracted attention, although some business owners questioned whether the pollution could really be traced to nearby activities.",
+          "tr": "Yerel öğrencilerden oluşan bir grup numuneler toplamaya ve su kalitesindeki değişimleri belgelemeye başladı. Bulguları ilgi çekti; ancak bazı işletme sahipleri kirliliğin gerçekten yakındaki faaliyetlere bağlanıp bağlanamayacağını sorguladı."
+        },
+        {
+          "en": "Rather than turning the disagreement into a public dispute, the students invited residents, scientists, and businesses to review the evidence together. The discussions revealed several sources of pollution and exposed gaps in the town's monitoring system.",
+          "tr": "Öğrenciler anlaşmazlığı kamuoyu önünde bir tartışmaya dönüştürmek yerine sakinleri, bilim insanlarını ve işletmeleri kanıtları birlikte değerlendirmeye davet etti. Görüşmeler, kirliliğin birkaç kaynağını ortaya çıkardı ve kasabanın izleme sistemindeki eksiklikleri gösterdi."
+        },
+        {
+          "en": "The council eventually approved a restoration plan. It included regular water tests, improved waste collection, and the gradual rebuilding of natural habitats along the banks. Businesses were asked to report relevant changes and take part in the process.",
+          "tr": "Belediye sonunda bir iyileştirme planını onayladı. Plan düzenli su testlerini, atık toplamanın iyileştirilmesini ve kıyılardaki doğal yaşam alanlarının aşamalı olarak yeniden oluşturulmasını içeriyordu. İşletmelerden ilgili değişimleri bildirmeleri ve sürece katılmaları istendi."
+        },
+        {
+          "en": "Progress was slower than the students had hoped, but the first signs were encouraging. Birds returned to sections of the river, and families began using the walking paths again. The project showed that environmental recovery depended on sustained cooperation rather than a single dramatic gesture.",
+          "tr": "İlerleme öğrencilerin umduğundan daha yavaştı ancak ilk işaretler umut vericiydi. Nehrin bazı bölümlerine kuşlar geri döndü ve aileler yürüyüş yollarını yeniden kullanmaya başladı. Proje, çevresel iyileşmenin tek ve gösterişli bir hamleden çok sürekli iş birliğine bağlı olduğunu gösterdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "scarce",
+          "meaning": "az bulunan, kıt"
+        },
+        {
+          "word": "document",
+          "meaning": "belgelemek, kayıt altına almak"
+        },
+        {
+          "word": "trace to",
+          "meaning": "...e dayandırmak, kaynağını ...de bulmak"
+        },
+        {
+          "word": "restoration",
+          "meaning": "iyileştirme, eski hâline döndürme"
+        },
+        {
+          "word": "sustained cooperation",
+          "meaning": "sürekli iş birliği"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did the students collect water samples?",
+          "options": [
+            "To document changes in water quality",
+            "To sell the river water",
+            "To prepare for a fishing competition"
+          ],
+          "answer": 0,
+          "why": "Öğrenciler nehrin durumunu ve su kalitesindeki değişimleri kanıtlarla ortaya koymak istedi."
+        },
+        {
+          "q": "What did the joint discussions reveal?",
+          "options": [
+            "The river was already completely clean",
+            "Several pollution sources and weaknesses in monitoring",
+            "There was no need for a restoration plan"
+          ],
+          "answer": 1,
+          "why": "Görüşmeler hem kirliliğin çeşitli kaynaklarını hem de izleme sistemindeki eksiklikleri ortaya çıkardı."
+        },
+        {
+          "q": "What is the main lesson of the story?",
+          "options": [
+            "Environmental recovery requires ongoing cooperation",
+            "Environmental problems can be solved overnight",
+            "Only students should make environmental decisions"
+          ],
+          "answer": 0,
+          "why": "Son paragraf, kalıcı çevresel iyileşmenin sürekli iş birliği gerektirdiğini vurguluyor."
         }
       ]
     }
