@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": 9,
+  "version": "62",
   "status": "curated-core",
-  "entryCount": 1064,
+  "entryCount": 1116,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -12971,6 +12971,664 @@
       "exampleEn": "The new method may yield better results.",
       "exampleTr": "Yeni yöntem daha iyi sonuçlar verebilir.",
       "usage": "Bir sonuç/ürün üretmek; ayrıca baskı altında geri adım atmak veya yatırım getirisi."
+    },
+    {
+      "word": "allocate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "tahsis etmek",
+        "ayırmak"
+      ],
+      "exampleEn": "The manager allocated more time to the project.",
+      "exampleTr": "Yönetici projeye daha fazla zaman ayırdı.",
+      "usage": "Kaynak, zaman veya bütçeyi belirli bir amaç için ayırmak."
+    },
+    {
+      "word": "bewilder",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "şaşırtmak",
+        "kafasını karıştırmak"
+      ],
+      "exampleEn": "The complicated instructions bewildered the new users.",
+      "exampleTr": "Karmaşık talimatlar yeni kullanıcıların kafasını karıştırdı.",
+      "usage": "Birini ne düşüneceğini bilemez hâle getirmek."
+    },
+    {
+      "word": "coexist",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "bir arada var olmak",
+        "birlikte yaşamak"
+      ],
+      "exampleEn": "Different cultures can coexist peacefully.",
+      "exampleTr": "Farklı kültürler barış içinde bir arada yaşayabilir.",
+      "usage": "Aynı yerde veya zamanda çatışmadan varlığını sürdürmek."
+    },
+    {
+      "word": "compelling",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "ikna edici",
+        "çok etkileyici",
+        "güçlü"
+      ],
+      "exampleEn": "She presented a compelling argument.",
+      "exampleTr": "İkna edici bir argüman sundu.",
+      "usage": "Dikkat çekici veya bir şeyi kabul etmeye güçlü biçimde yönelten."
+    },
+    {
+      "word": "conceive",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "tasarlamak",
+        "kavramak",
+        "düşünmek"
+      ],
+      "exampleEn": "It is difficult to conceive a world without the internet.",
+      "exampleTr": "İnternetsiz bir dünyayı hayal etmek zor.",
+      "usage": "Bir fikri zihinde oluşturmak veya bir şeyi anlamak; conceive of."
+    },
+    {
+      "word": "contradict",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "çelişmek",
+        "aksini söylemek"
+      ],
+      "exampleEn": "His actions contradict his words.",
+      "exampleTr": "Davranışları sözleriyle çelişiyor.",
+      "usage": "Bir ifade veya davranışın başka bir ifadeyle uyuşmaması."
+    },
+    {
+      "word": "diminish",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "azalmak",
+        "azaltmak",
+        "önemini yitirmek"
+      ],
+      "exampleEn": "The noise gradually diminished.",
+      "exampleTr": "Gürültü yavaş yavaş azaldı.",
+      "usage": "Miktar, güç veya önem bakımından küçülmek/küçültmek."
+    },
+    {
+      "word": "eliminate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "ortadan kaldırmak",
+        "elemek"
+      ],
+      "exampleEn": "We must eliminate unnecessary steps.",
+      "exampleTr": "Gereksiz adımları ortadan kaldırmalıyız.",
+      "usage": "Bir şeyi tamamen kaldırmak veya seçenekler arasından çıkarmak."
+    },
+    {
+      "word": "fluctuate",
+      "partOfSpeech": "verb",
+      "level": "C1",
+      "meanings": [
+        "dalgalanmak",
+        "iniş çıkış göstermek"
+      ],
+      "exampleEn": "Prices fluctuate throughout the year.",
+      "exampleTr": "Fiyatlar yıl boyunca dalgalanır.",
+      "usage": "Düzensiz biçimde artıp azalmak."
+    },
+    {
+      "word": "hypothesis",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "hipotez",
+        "varsayım"
+      ],
+      "exampleEn": "The experiment was designed to test the hypothesis.",
+      "exampleTr": "Deney, hipotezi sınamak için tasarlandı.",
+      "usage": "Araştırmayla sınanabilecek geçici açıklama veya önerme."
+    },
+    {
+      "word": "intense",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "yoğun",
+        "şiddetli",
+        "güçlü"
+      ],
+      "exampleEn": "Learning a language requires intense concentration.",
+      "exampleTr": "Dil öğrenmek yoğun dikkat gerektirir.",
+      "usage": "Derecesi veya gücü yüksek olan."
+    },
+    {
+      "word": "manipulate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "yönlendirmek",
+        "manipüle etmek",
+        "ustalıkla kullanmak"
+      ],
+      "exampleEn": "The data can be manipulated to produce misleading results.",
+      "exampleTr": "Veriler yanıltıcı sonuçlar üretmek için manipüle edilebilir.",
+      "usage": "Bilgi veya insanları kendi amacına göre etkilemek; ayrıca bir aracı ustalıkla kullanmak."
+    },
+    {
+      "word": "obscure",
+      "partOfSpeech": "adjective/verb",
+      "level": "C1",
+      "meanings": [
+        "belirsiz",
+        "anlaşılması zor",
+        "gizlemek"
+      ],
+      "exampleEn": "The report uses obscure technical terms.",
+      "exampleTr": "Rapor, anlaşılması zor teknik terimler kullanıyor.",
+      "usage": "Açık olmayan veya bir şeyi görünmez/anlaşılmaz hâle getirmek."
+    },
+    {
+      "word": "precede",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "önce gelmek",
+        "önünden gelmek"
+      ],
+      "exampleEn": "A short introduction will precede the lesson.",
+      "exampleTr": "Dersten önce kısa bir giriş yapılacak.",
+      "usage": "Zaman veya sıra bakımından başka bir şeyden önce gelmek."
+    },
+    {
+      "word": "prominent",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "öne çıkan",
+        "tanınmış",
+        "belirgin"
+      ],
+      "exampleEn": "The company is a prominent provider of network services.",
+      "exampleTr": "Şirket, ağ hizmetlerinin önde gelen sağlayıcılarından biridir.",
+      "usage": "Kolay fark edilen, önemli veya tanınmış."
+    },
+    {
+      "word": "restore",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "eski hâline getirmek",
+        "geri yüklemek",
+        "onarmak"
+      ],
+      "exampleEn": "We restored the files from a backup.",
+      "exampleTr": "Dosyaları yedekten geri yükledik.",
+      "usage": "Kaybolan, bozulan veya zarar gören şeyi önceki durumuna döndürmek."
+    },
+    {
+      "word": "retrieve",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "geri almak",
+        "getirmek",
+        "bilgiyi bulup çıkarmak"
+      ],
+      "exampleEn": "The system can retrieve archived records.",
+      "exampleTr": "Sistem arşivlenmiş kayıtları bulup getirebilir.",
+      "usage": "Saklanan bir bilgiyi veya nesneyi yeniden elde etmek."
+    },
+    {
+      "word": "scarce",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "kıt",
+        "az bulunan",
+        "nadir"
+      ],
+      "exampleEn": "Clean water is scarce in some regions.",
+      "exampleTr": "Bazı bölgelerde temiz su kıttır.",
+      "usage": "İhtiyaca göre az miktarda bulunan."
+    },
+    {
+      "word": "straightforward",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "basit",
+        "açık",
+        "anlaşılır"
+      ],
+      "exampleEn": "The installation process is straightforward.",
+      "exampleTr": "Kurulum süreci basit ve anlaşılır.",
+      "usage": "Karmaşık olmayan, kolay anlaşılabilen veya uygulanabilen."
+    },
+    {
+      "word": "tackle",
+      "partOfSpeech": "verb/noun",
+      "level": "B2",
+      "meanings": [
+        "ele almak",
+        "üstesinden gelmeye çalışmak",
+        "müdahale etmek"
+      ],
+      "exampleEn": "We need to tackle this problem step by step.",
+      "exampleTr": "Bu sorunu adım adım ele almalıyız.",
+      "usage": "Zor bir sorunla uğraşmaya başlamak."
+    },
+    {
+      "word": "tendency",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "eğilim",
+        "meyil"
+      ],
+      "exampleEn": "He has a tendency to work late.",
+      "exampleTr": "Geç saatlere kadar çalışma eğilimi var.",
+      "usage": "Bir davranışı yapmaya veya belirli biçimde gelişmeye yatkınlık."
+    },
+    {
+      "word": "underestimate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "küçümsemek",
+        "olduğundan az tahmin etmek"
+      ],
+      "exampleEn": "Do not underestimate the time required for testing.",
+      "exampleTr": "Test için gereken süreyi küçümseme.",
+      "usage": "Bir şeyin değerini, gücünü veya miktarını gerçekte olduğundan düşük görmek."
+    },
+    {
+      "word": "undertake",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "üstlenmek",
+        "girişmek",
+        "taahhüt etmek"
+      ],
+      "exampleEn": "The team will undertake a full security review.",
+      "exampleTr": "Ekip kapsamlı bir güvenlik incelemesini üstlenecek.",
+      "usage": "Bir işi veya sorumluluğu kabul edip yapmaya başlamak."
+    },
+    {
+      "word": "urgent",
+      "partOfSpeech": "adjective",
+      "level": "B1",
+      "meanings": [
+        "acil",
+        "ivedi"
+      ],
+      "exampleEn": "This issue requires urgent attention.",
+      "exampleTr": "Bu sorun acil müdahale gerektiriyor.",
+      "usage": "Gecikmeden ele alınması gereken."
+    },
+    {
+      "word": "witness",
+      "partOfSpeech": "noun/verb",
+      "level": "B2",
+      "meanings": [
+        "tanık",
+        "şahit olmak",
+        "görmek"
+      ],
+      "exampleEn": "Several users witnessed the system failure.",
+      "exampleTr": "Birkaç kullanıcı sistem arızasına tanık oldu.",
+      "usage": "Bir olayı görmek veya olay hakkında bilgi verebilecek kişi."
+    },
+    {
+      "word": "adjacent",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "bitişik",
+        "yanındaki",
+        "komşu"
+      ],
+      "exampleEn": "The server room is adjacent to the office.",
+      "exampleTr": "Sunucu odası ofisin bitişiğinde.",
+      "usage": "Bir şeyin hemen yanında veya ona bitişik olan."
+    },
+    {
+      "word": "advocate",
+      "partOfSpeech": "noun/verb",
+      "level": "B2",
+      "meanings": [
+        "savunucu",
+        "savunmak",
+        "desteklemek"
+      ],
+      "exampleEn": "Many experts advocate regular security updates.",
+      "exampleTr": "Birçok uzman düzenli güvenlik güncellemelerini savunuyor.",
+      "usage": "Bir fikri veya uygulamayı açıkça desteklemek; isim olarak savunucu."
+    },
+    {
+      "word": "ambiguous",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "belirsiz",
+        "iki anlamlı",
+        "muğlak"
+      ],
+      "exampleEn": "The instruction was too ambiguous to follow.",
+      "exampleTr": "Talimat uygulanamayacak kadar belirsizdi.",
+      "usage": "Birden fazla yoruma açık olan."
+    },
+    {
+      "word": "consecutive",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "ardışık",
+        "art arda gelen"
+      ],
+      "exampleEn": "The service was unavailable for three consecutive days.",
+      "exampleTr": "Hizmet art arda üç gün kullanılamadı.",
+      "usage": "Arada boşluk olmadan peş peşe gelen."
+    },
+    {
+      "word": "controversy",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "tartışma",
+        "ihtilaf"
+      ],
+      "exampleEn": "The decision caused public controversy.",
+      "exampleTr": "Karar kamuoyunda tartışmaya yol açtı.",
+      "usage": "Güçlü ve karşıt görüşlerin bulunduğu anlaşmazlık."
+    },
+    {
+      "word": "devote",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "adamak",
+        "ayırmak"
+      ],
+      "exampleEn": "She devotes an hour a day to English practice.",
+      "exampleTr": "Her gün bir saatini İngilizce pratiğine ayırıyor.",
+      "usage": "Zaman, emek veya ilgiyi belirli bir işe vermek; devote to."
+    },
+    {
+      "word": "disrupt",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "aksatmak",
+        "bozmak",
+        "kesintiye uğratmak"
+      ],
+      "exampleEn": "The power failure disrupted the network.",
+      "exampleTr": "Elektrik kesintisi ağı aksattı.",
+      "usage": "Bir sürecin normal ilerleyişini bozmak veya kesmek."
+    },
+    {
+      "word": "ethical",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "etik",
+        "ahlaki"
+      ],
+      "exampleEn": "We must make ethical decisions when handling personal data.",
+      "exampleTr": "Kişisel verileri işlerken etik kararlar vermeliyiz.",
+      "usage": "Doğru ve yanlış davranış ilkeleriyle ilgili."
+    },
+    {
+      "word": "eventual",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "sonunda gerçekleşen",
+        "nihai"
+      ],
+      "exampleEn": "The eventual solution was simpler than expected.",
+      "exampleTr": "Sonunda bulunan çözüm beklenenden daha basitti.",
+      "usage": "Bir süreçten sonra en sonunda ortaya çıkan."
+    },
+    {
+      "word": "explicit",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "açık",
+        "net",
+        "belirgin"
+      ],
+      "exampleEn": "The policy gives explicit instructions about passwords.",
+      "exampleTr": "Politika parolalarla ilgili açık talimatlar veriyor.",
+      "usage": "Anlamı doğrudan ve hiçbir belirsizlik bırakmadan ifade edilen."
+    },
+    {
+      "word": "implicit",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "örtük",
+        "ima edilen",
+        "dolaylı"
+      ],
+      "exampleEn": "There was an implicit agreement between the teams.",
+      "exampleTr": "Ekipler arasında örtük bir anlaşma vardı.",
+      "usage": "Doğrudan söylenmeyen ancak anlaşılan veya varsayılan."
+    },
+    {
+      "word": "inquiry",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "soruşturma",
+        "araştırma",
+        "bilgi talebi"
+      ],
+      "exampleEn": "We received an inquiry about the new service.",
+      "exampleTr": "Yeni hizmet hakkında bir bilgi talebi aldık.",
+      "usage": "Bilgi edinmek amacıyla yapılan soru veya inceleme."
+    },
+    {
+      "word": "integrity",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "dürüstlük",
+        "bütünlük",
+        "veri bütünlüğü"
+      ],
+      "exampleEn": "Data integrity is essential for reliable systems.",
+      "exampleTr": "Veri bütünlüğü güvenilir sistemler için gereklidir.",
+      "usage": "Ahlaki tutarlılık veya verilerin bozulmadan korunması."
+    },
+    {
+      "word": "interfere",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "müdahale etmek",
+        "karışmak",
+        "engellemek"
+      ],
+      "exampleEn": "Other applications may interfere with the connection.",
+      "exampleTr": "Diğer uygulamalar bağlantıyı etkileyebilir.",
+      "usage": "Bir sürece istenmeyen biçimde karışmak; interfere with."
+    },
+    {
+      "word": "isolate",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "yalıtmak",
+        "ayırmak",
+        "izole etmek"
+      ],
+      "exampleEn": "We isolated the faulty device from the network.",
+      "exampleTr": "Arızalı cihazı ağdan ayırdık.",
+      "usage": "Bir şeyi diğerlerinden ayrı tutmak veya tek başına bırakmak."
+    },
+    {
+      "word": "modify",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "değiştirmek",
+        "uyarlamak",
+        "düzenlemek"
+      ],
+      "exampleEn": "You can modify the settings later.",
+      "exampleTr": "Ayarları daha sonra değiştirebilirsin.",
+      "usage": "Bir şeyi tamamen değiştirmeden üzerinde düzenleme yapmak."
+    },
+    {
+      "word": "neglect",
+      "partOfSpeech": "verb/noun",
+      "level": "B2",
+      "meanings": [
+        "ihmal etmek",
+        "göz ardı etmek",
+        "ihmal"
+      ],
+      "exampleEn": "Do not neglect regular software updates.",
+      "exampleTr": "Düzenli yazılım güncellemelerini ihmal etme.",
+      "usage": "Gerekli ilgiyi veya bakımı göstermemek."
+    },
+    {
+      "word": "overwhelm",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "bunaltmak",
+        "altında bırakmak",
+        "baş edemeyecek hâle getirmek"
+      ],
+      "exampleEn": "Too much information can overwhelm beginners.",
+      "exampleTr": "Çok fazla bilgi yeni başlayanları bunaltabilir.",
+      "usage": "Birine başa çıkmakta zorlanacağı kadar çok şey yüklemek."
+    },
+    {
+      "word": "persistent",
+      "partOfSpeech": "adjective",
+      "level": "B2",
+      "meanings": [
+        "ısrarcı",
+        "sürekli",
+        "kalıcı"
+      ],
+      "exampleEn": "The team is investigating a persistent error.",
+      "exampleTr": "Ekip sürekli tekrarlayan bir hatayı inceliyor.",
+      "usage": "Uzun süre devam eden veya kolay vazgeçmeyen."
+    },
+    {
+      "word": "pursuit",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "uğraş",
+        "arayış",
+        "peşinden gitme"
+      ],
+      "exampleEn": "Learning is a lifelong pursuit.",
+      "exampleTr": "Öğrenme, yaşam boyu süren bir uğraştır.",
+      "usage": "Bir hedefe ulaşmak için sürdürülen çaba."
+    },
+    {
+      "word": "reinforce",
+      "partOfSpeech": "verb",
+      "level": "B2",
+      "meanings": [
+        "pekiştirmek",
+        "güçlendirmek",
+        "takviye etmek"
+      ],
+      "exampleEn": "Daily practice reinforces new vocabulary.",
+      "exampleTr": "Günlük pratik yeni kelimeleri pekiştirir.",
+      "usage": "Bir şeyi daha güçlü veya etkili hâle getirmek."
+    },
+    {
+      "word": "reluctance",
+      "partOfSpeech": "noun",
+      "level": "B2",
+      "meanings": [
+        "isteksizlik",
+        "gönülsüzlük"
+      ],
+      "exampleEn": "His reluctance to ask questions slowed his progress.",
+      "exampleTr": "Soru sormaktaki isteksizliği ilerlemesini yavaşlattı.",
+      "usage": "Bir şeyi yapmaya istek duymama durumu."
+    },
+    {
+      "word": "shift",
+      "partOfSpeech": "noun/verb",
+      "level": "B1",
+      "meanings": [
+        "değişim",
+        "kayma",
+        "değiştirmek"
+      ],
+      "exampleEn": "There has been a shift in customer expectations.",
+      "exampleTr": "Müşteri beklentilerinde bir değişim oldu.",
+      "usage": "Bir konumdan, durumdan veya düşünceden diğerine geçiş."
+    },
+    {
+      "word": "submit",
+      "partOfSpeech": "verb",
+      "level": "B1",
+      "meanings": [
+        "sunmak",
+        "teslim etmek",
+        "göndermek"
+      ],
+      "exampleEn": "Please submit your assignment by Friday.",
+      "exampleTr": "Lütfen ödevini cumaya kadar teslim et.",
+      "usage": "Bir belgeyi/resmî başvuruyu yetkili yere göndermek."
+    },
+    {
+      "word": "trigger",
+      "partOfSpeech": "verb/noun",
+      "level": "B2",
+      "meanings": [
+        "tetiklemek",
+        "başlatmak",
+        "tetikleyici"
+      ],
+      "exampleEn": "A small error can trigger a system warning.",
+      "exampleTr": "Küçük bir hata sistem uyarısını tetikleyebilir.",
+      "usage": "Bir olayın veya tepkinin başlamasına neden olmak."
+    },
+    {
+      "word": "unprecedented",
+      "partOfSpeech": "adjective",
+      "level": "C1",
+      "meanings": [
+        "eşi görülmemiş",
+        "benzeri görülmemiş"
+      ],
+      "exampleEn": "The update caused an unprecedented increase in traffic.",
+      "exampleTr": "Güncelleme trafikte eşi görülmemiş bir artışa neden oldu.",
+      "usage": "Daha önce benzeri yaşanmamış olan."
+    },
+    {
+      "word": "whereby",
+      "partOfSpeech": "adverb",
+      "level": "C1",
+      "meanings": [
+        "bununla",
+        "... yoluyla",
+        "... sayesinde"
+      ],
+      "exampleEn": "They introduced a system whereby users can reset passwords online.",
+      "exampleTr": "Kullanıcıların parolalarını çevrim içi sıfırlayabildiği bir sistem kurdular.",
+      "usage": "Bir yöntemi veya mekanizmayı açıklayan resmî bağlaç."
     }
   ]
 }
