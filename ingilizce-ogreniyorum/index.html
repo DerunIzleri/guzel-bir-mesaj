@@ -244,7 +244,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-visual-caption{margin:5px 0 12px;color:#716b82;font-size:12px}
 .grammar-visual-track{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
 .grammar-visual-chip{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 100px;padding:10px 11px;border:1px solid #e3dcf6;border-radius:12px;background:#fff;box-shadow:0 4px 12px #33245f0b}
-.grammar-visual-index{font-size:9px;font-weight:850;color:#987fd5}
+.grammar-visual-index{font-size:9px;font-weight:850;color:#987fd5}.grammar-visual-english{font-size:11px;line-height:1.3;color:#8173b0;font-weight:700;letter-spacing:.01em}
 .grammar-visual-chip strong{font-size:13px;line-height:1.35;color:#3e3279;overflow-wrap:anywhere}
 .grammar-visual-arrow{display:grid;place-items:center;align-self:center;color:#9077cf;font-size:23px;font-weight:800}
 @media(max-width:600px){.grammar-visual-track{gap:6px}.grammar-visual-chip{flex-basis:calc(50% - 8px)}.grammar-visual-arrow{font-size:18px}}
@@ -788,8 +788,9 @@ function openLesson(x){
  const mapSection=make('div','grammar-visual-map');
  mapSection.append(make('div','grammar-visual-heading','KONU HARİTASI'),make('p','grammar-visual-caption','Bu yapının parçalarını bir arada gör.'));
  const mapParts=(g.form||x[2]).split(/\s*(?:\+|·|\|)\s*/).map(v=>v.trim()).filter(Boolean);
+ const grammarEnglish={'özne':'Subject','fiil':'Verb','nesne':'Object','yüklem':'Predicate / Verb phrase','yardımcı fiil':'Auxiliary verb','ana fiil':'Main verb','belirteç':'Determiner','tanımlık':'Article','sıfat':'Adjective','zarf':'Adverb','zamir':'Pronoun','isim':'Noun','edat':'Preposition','bağlaç':'Conjunction','olumsuzluk':'Negation','soru':'Question','zaman':'Tense','tekil':'Singular','çoğul':'Plural','geçmiş zaman':'Past tense','geniş zaman':'Present simple','şimdiki zaman':'Present continuous'};
  const mapTrack=make('div','grammar-visual-track');
- mapParts.forEach((part,i)=>{const chip=make('div','grammar-visual-chip');chip.append(make('span','grammar-visual-index',String(i+1).padStart(2,'0')),make('strong','',part));mapTrack.append(chip);if(i<mapParts.length-1)mapTrack.append(make('span','grammar-visual-arrow','›'));});
+ mapParts.forEach((part,i)=>{const chip=make('div','grammar-visual-chip');const term=part.replace(/^Kalıp:\\s*/i,'').trim();const english=grammarEnglish[term.toLocaleLowerCase('tr')];chip.append(make('span','grammar-visual-index',String(i+1).padStart(2,'0')),make('strong','',part));if(english)chip.append(make('small','grammar-visual-english',english));mapTrack.append(chip);if(i<mapParts.length-1){const arrow=make('span','grammar-visual-arrow','›');arrow.setAttribute('aria-hidden','true');arrow.title='Cümledeki sıralamayı gösterir';mapTrack.append(arrow);}});
  mapSection.append(mapTrack);
  const exSection=make('div','grammar-lesson-section');exSection.append(make('h4','','Örneklerle öğren'));
  const examples=make('div','grammar-example-list');
