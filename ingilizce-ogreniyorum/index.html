@@ -579,6 +579,14 @@ window.EnglishVocabularyReady=fetch('./vocabulary-9000.json').then(r=>r.ok?r.jso
 }).then(({data,dict})=>{
  window.BilingualDictionary=Array.isArray(dict.entries)?dict.entries:[];
  window.BilingualDictionaryFamilies=Array.isArray(dict.wordFamilies)?dict.wordFamilies:[];
+ // Kart destesi yalnızca anlamı ve örneği doğrulanmış kayıtlardan oluşsun.
+ // 9.000 kelimelik ana havuz arama/keşif için korunur; eksik çeviriler kartta doğruymuş gibi puanlanmaz.
+ const verifiedFromDictionary=window.BilingualDictionary.map(e=>[e.word,(e.meanings||[]).join('; '),e.exampleEn||'',e.exampleTr||'',e.level||'']);
+ const curatedWords=words.filter(w=>Array.isArray(w)&&w[1]&&w[1]!=='__UNVERIFIED__'&&w[1]!=='__TRANSLATE__');
+ const verifiedByWord=new Map();
+ [...curatedWords,...verifiedFromDictionary].forEach(w=>{const key=String(w[0]||'').toLocaleLowerCase('en-US').trim();if(key&&!verifiedByWord.has(key))verifiedByWord.set(key,w);});
+ words=Array.from(verifiedByWord.values());
+ if(words.length){data.wordIndex=((Number(data.wordIndex)||0)%words.length+words.length)%words.length;save();showWord();}
  const panel=document.createElement('section');panel.className='section';panel.id='vocabulary-bank';
  panel.innerHTML='<h2>📚 İngilizce–Türkçe Sözlük</h2><p class="muted">Kelimenin anlamını, seviyesini ve cümle içinde nasıl kullanıldığını keşfet.</p><label for="bankDirection">Arama yönü</label><select id="bankDirection" class="field" style="margin:7px 0"><option value="both">İki yönde ara</option><option value="en-tr">İngilizce → Türkçe</option><option value="tr-en">Türkçe → İngilizce</option></select><label for="bankSearch">Kelime veya anlam ara</label><input id="bankSearch" class="field" type="search" placeholder="Örn. reliable veya güvenilir" style="margin:7px 0"><p id="bankCount" class="muted" aria-live="polite"></p><div id="bankResults" class="links"></div><div id="bankDetail" class="card" aria-live="polite">Bir kelime seçtiğinde anlamı, kelime türü, seviyesi ve örnek cümlesi burada görünür.</div><p class="small muted">Sözlük, arama yaptığında eşleşen kelimeleri gösterir.</p>';
  document.querySelector('.wrap').appendChild(panel);
