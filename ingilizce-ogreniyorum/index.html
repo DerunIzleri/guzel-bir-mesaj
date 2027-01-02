@@ -267,7 +267,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-legend-item{display:inline-flex;align-items:center;gap:5px;color:#6f6689}
 .grammar-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .grammar-dot-subject{background:#9c83e5}.grammar-dot-verb{background:#57ad83}.grammar-dot-object,.grammar-dot-complement{background:#6b9bd9}
-</style>
+.grammar-part-auxiliary{background:#fff0df;border-color:#f4d4ad;color:#89541f}.grammar-part-article{background:#fceafa;border-color:#f0c9e8;color:#8b477c}.grammar-part-noun{background:#e8f1ff;border-color:#c9dcfa;color:#315b91}.grammar-part-singular{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-part-plural{background:#e4f5ee;border-color:#bfe5d3;color:#236b4b}.grammar-part-existential{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-dot-auxiliary{background:#d89b54}.grammar-dot-article{background:#d58ac7}.grammar-dot-noun{background:#6b9bd9}.grammar-dot-singular{background:#9c83e5}.grammar-dot-plural{background:#57ad83}.grammar-dot-existential{background:#9c83e5}</style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
 
@@ -810,21 +810,46 @@ function openLesson(x){
  mapSection.append(mapTrack);
  const exSection=make('div','grammar-lesson-section');exSection.append(make('h4','','Örneklerle öğren'));
  const examples=make('div','grammar-example-list');
- const highlightKind=['Cümle sırası','Present simple'].includes(x[1])?'svo':x[1]==='To be: am / is / are'?'be':'';
+ const structuredTopics=['Cümle sırası','Present simple','To be: am / is / are','Olumsuz cümle','Yes/No soruları','Articles: a / an / the','Çoğul isimler','There is / There are'];
+ const roleLabels={subject:'Özne · Subject',verb:'Fiil · Verb',object:'Nesne · Object',complement:'Tamamlayıcı · Complement',auxiliary:'Yardımcı fiil · Auxiliary',article:'Tanımlık · Article',noun:'İsim · Noun',singular:'Tekil · Singular',plural:'Çoğul · Plural',existential:'Varlık yapısı · Existential'};
+ const parseExample=(sentence,topic)=>{
+  const clean=sentence.trim();
+  if(topic==='Articles: a / an / the'){
+   const m=clean.match(/^(a|an|the)\s+(.+)$/i);
+   return m?[['article',m[1]],['noun',m[2]]]:[['noun',clean]];
+  }
+  if(topic==='Çoğul isimler'){
+   const halves=clean.split('→').map(v=>v.trim());
+   if(halves.length===2)return [['singular',halves[0]],['plural',halves[1]]];
+   return [['noun',clean]];
+  }
+  const words=clean.replace(/[?.!,;:]$/,'').split(' ').filter(Boolean);
+  if(topic==='There is / There are'){
+   const verbIndex=words[1]==='is'||words[1]==='are'?1:-1;
+   return verbIndex>0?[['existential',words[0]],['verb',words[verbIndex]],['complement',words.slice(2).join(' ')]]:[['complement',clean]];
+  }
+  if(topic==='Yes/No soruları'){
+   if(['Do','Does','Did','Is','Are','Am','Can','Could','Will','Have','Has'].includes(words[0]))return [['auxiliary',words[0]],['subject',words[1]||''],['verb',words.slice(2).join(' ')]];
+  }
+  if(topic==='Olumsuz cümle'){
+   if(words.length>=3&&['am','is','are','was','were'].includes(words[1]?.toLowerCase()))return [['subject',words[0]],['verb',words[1]+' '+(words[2]?.toLowerCase()==='not'?words[2]:'' ).trim()],['complement',words.slice(words[2]?.toLowerCase()==='not'?3:2).join(' ')]].filter(v=>v[1]);
+   if(words.length>=4&&['do','does','did'].includes(words[1]?.toLowerCase()))return [['subject',words[0]],['auxiliary',words[1]+' '+words[2]],['verb',words[3]],['complement',words.slice(4).join(' ')]].filter(v=>v[1]);
+  }
+  if(topic==='To be: am / is / are'&&words.length>=3)return [['subject',words[0]],['verb',words[1]],['complement',words.slice(2).join(' ')]];
+  if(['Cümle sırası','Present simple'].includes(topic)&&words.length>=2)return [['subject',words[0]],['verb',words[1]],...(words.length>2?[['object',words.slice(2).join(' ')]]:[])];
+  return [['complement',clean]];
+ };
  (g.examples||[]).forEach((pair,i)=>{
   const row=make('div','grammar-example'),num=make('span','grammar-example-number',String(i+1).padStart(2,'0')),copy=make('div',''),en=make('strong','grammar-example-annotated'),tr=make('p','',pair[1]);
-  if(highlightKind){
-   const words=pair[0].trim().split(/\\s+/),subject=words[0]||'',verb=words[1]||'',rest=words.slice(2).join(' ');
-   const addPart=(value,role,label)=>{if(!value)return;const part=make('span','grammar-part grammar-part-'+role);part.append(make('span','grammar-part-word',value),make('small','grammar-part-label',label));en.append(part);};
-   addPart(subject,'subject','Özne · Subject');
-   addPart(verb,'verb','Fiil · Verb');
-   if(rest)addPart(rest,highlightKind==='be'?'complement':'object',highlightKind==='be'?'Tamamlayıcı · Complement':'Nesne · Object');
+  if(structuredTopics.includes(x[1])){
+   parseExample(pair[0],x[1]).forEach(([role,value])=>{if(!value)return;const part=make('span','grammar-part grammar-part-'+role);part.append(make('span','grammar-part-word',value),make('small','grammar-part-label',roleLabels[role]||role));en.append(part);});
   }else en.textContent=pair[0];
   copy.append(en,tr);row.append(num,copy);examples.append(row);
  });
- if(['Cümle sırası','Present simple','To be: am / is / are'].includes(x[1])){
+ if(structuredTopics.includes(x[1])){
   const legend=make('div','grammar-parts-legend');
-  [['subject','Özne · Subject'],['verb','Fiil · Verb'],[x[1]==='To be: am / is / are'?'complement':'object',x[1]==='To be: am / is / are'?'Tamamlayıcı · Complement':'Nesne · Object']].forEach(([role,label])=>{const item=make('span','grammar-legend-item');item.append(make('i','grammar-legend-dot grammar-dot-'+role),make('span','',label));legend.append(item);});
+  const roles=x[1]==='Articles: a / an / the'?['article','noun']:x[1]==='Çoğul isimler'?['singular','plural']:x[1]==='There is / There are'?['existential','verb','complement']:x[1]==='Yes/No soruları'?['auxiliary','subject','verb']:x[1]==='Olumsuz cümle'?['subject','auxiliary','verb','complement']:x[1]==='To be: am / is / are'?['subject','verb','complement']:['subject','verb','object'];
+  roles.forEach(role=>{const item=make('span','grammar-legend-item');item.append(make('i','grammar-legend-dot grammar-dot-'+role),make('span','',roleLabels[role]));legend.append(item);});
   exSection.append(legend);
  }
  exSection.append(examples);
