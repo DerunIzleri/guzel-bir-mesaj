@@ -268,26 +268,20 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .grammar-dot-subject{background:#9c83e5}.grammar-dot-verb{background:#57ad83}.grammar-dot-object,.grammar-dot-complement{background:#6b9bd9}
 .grammar-part-auxiliary{background:#fff0df;border-color:#f4d4ad;color:#89541f}.grammar-part-article{background:#fceafa;border-color:#f0c9e8;color:#8b477c}.grammar-part-noun{background:#e8f1ff;border-color:#c9dcfa;color:#315b91}.grammar-part-singular{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-part-plural{background:#e4f5ee;border-color:#bfe5d3;color:#236b4b}.grammar-part-existential{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-dot-auxiliary{background:#d89b54}.grammar-dot-article{background:#d58ac7}.grammar-dot-noun{background:#6b9bd9}.grammar-dot-singular{background:#9c83e5}.grammar-dot-plural{background:#57ad83}.grammar-dot-existential{background:#9c83e5}.grammar-part{appearance:none;cursor:pointer;text-align:left;font:inherit;transition:transform .15s ease,box-shadow .15s ease}.grammar-part:focus-visible{outline:3px solid #8d75d6;outline-offset:3px}.grammar-part[aria-pressed="true"]{box-shadow:0 0 0 2px #8d75d6;transform:translateY(-1px)}.grammar-part-explanation{display:none;margin-top:9px;padding:10px 12px;border:1px solid #ddd5f3;border-radius:10px;background:#f8f6ff;color:#4d426f}.grammar-part-explanation.is-open{display:block}.grammar-part-explanation p{margin:5px 0;font-size:12px;line-height:1.5}.grammar-part-explanation small{color:#776a9a;font-size:11px;line-height:1.45}\n.grammar-unit-exam{margin:10px 0;padding:14px;border:1px solid #e7e0f7;border-radius:14px;background:linear-gradient(120deg,#f7f3ff,#f1f8ff)}.grammar-unit-exam p{margin:8px 0;color:#5e587b;font-size:13px}.grammar-unit-exam .grammar-choices{display:grid;gap:7px}.grammar-unit-exam .grammar-choice{width:100%;text-align:left}\n
-/* Mobil ana menü soldan açılır; panel ekran içinde kalır. */
+/* Menü sağdan açılır; mobil dokunma alanları ve katman sırası */
 .drawer{
-  left:0!important;
-  right:auto!important;
-  width:min(360px,88vw)!important;
-  max-width:100vw;
-  transform:translate3d(-105%,0,0)!important;
-  box-shadow:24px 0 70px #10183226!important;
-  z-index:1001!important;
-  overscroll-behavior:contain;
+ left:auto!important;right:0!important;
+ width:min(360px,88vw)!important;max-width:100vw;
+ transform:translate3d(105%,0,0)!important;
+ box-shadow:-24px 0 70px #10183226!important;
+ z-index:1001!important;overscroll-behavior:contain;
 }
 .drawer-open .drawer{transform:translate3d(0,0,0)!important}
 .drawer-backdrop{z-index:1000!important}
 .drawer-open{overflow:hidden}
-#openMenu{position:relative;z-index:35;touch-action:manipulation}
+#openMenu{position:relative;z-index:1002!important;touch-action:manipulation}
 #closeMenu,.drawer-links a,.drawer-grammar-toggle{touch-action:manipulation}
-@media(max-width:600px){
-  .drawer{height:100vh!important;height:100dvh!important;padding:22px 17px!important}
-}
-
+@media(max-width:600px){.drawer{height:100vh!important;height:100dvh!important;padding:22px 17px!important}}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
@@ -2268,5 +2262,30 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
  render();
 }).catch(err=>{host.textContent='Hikâyeler şu anda yüklenemedi. Sayfayı yenileyerek tekrar dene.';console.error(err);});
 })();</script>
+
+
+<script>
+/* Güvenli menü olayları: mobil dokunma ve gezinme */
+(function(){
+ const body=document.body,drawer=document.getElementById('appDrawer');
+ const open=document.getElementById('openMenu'),close=document.getElementById('closeMenu');
+ const backdrop=document.getElementById('drawerBackdrop');
+ if(!drawer||!open||!close||!backdrop)return;
+ function showMenu(){body.classList.add('drawer-open');open.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false');}
+ function hideMenu(){body.classList.remove('drawer-open');open.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true');}
+ open.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();showMenu();},true);
+ close.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();hideMenu();},true);
+ backdrop.addEventListener('click',function(e){e.preventDefault();hideMenu();},true);
+ drawer.addEventListener('click',function(e){
+  const link=e.target.closest('a[href^="#"]');
+  if(!link)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const id=link.getAttribute('href').slice(1);
+  if(typeof window.openAppPage==='function')window.openAppPage(id);
+  hideMenu();
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('drawer-open'))hideMenu();});
+})();
+</script>
 
 </body></html>
