@@ -1892,7 +1892,7 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
  const writingCheck=make('button','btn','Cümlemi gözden geçir');writingCheck.type='button';
  const writingFeedback=make('div','grammar-feedback');writingFeedback.setAttribute('aria-live','polite');
  writingCheck.addEventListener('click',()=>{
-  const value=writingInput.value.trim(),words=value.split(/\\s+/).filter(Boolean);
+  const value=writingInput.value.trim(),words=value.split(/\s+/).filter(Boolean);
   if(!value){writingFeedback.className='grammar-feedback incorrect';writingFeedback.textContent='Önce kendi İngilizce cümleni yaz. İstersen örneği açıp kalıbı incele.';return;}
   const startsUpper=/^[A-Z]/.test(value),endsPunctuation=/[.!?]$/.test(value),enoughWords=words.length>=3;
   writingFeedback.className='grammar-feedback '+(startsUpper&&endsPunctuation&&enoughWords?'correct':'incorrect');
