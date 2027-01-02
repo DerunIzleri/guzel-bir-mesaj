@@ -888,6 +888,7 @@ const lessonEnglish={
 };
 const formulaEnglish={'özne':'subject','fiil':'verb','nesne':'object','yüklem':'predicate / verb phrase','yardımcı fiil':'auxiliary verb','ana fiil':'main verb','belirteç':'determiner','tanımlık':'article','sıfat':'adjective','zarf':'adverb','zamir':'pronoun','isim':'noun','edat':'preposition','bağlaç':'conjunction','olumsuzluk':'negation','soru':'question','zaman':'tense','tekil':'singular','çoğul':'plural','geçmiş zaman':'past tense','geniş zaman':'simple present','şimdiki zaman':'present continuous'};
 function openLesson(x){
+ let renderQuestion;
  const guides=beginnerGuides[x[1]]||{what:x[3]+' Bu yapıyı örneklerdeki özne, fiil ve anlam ilişkisini inceleyerek öğren.',form:'Kalıp: '+x[2],examples:[[x[2],'Bu kalıbı kendi cümlende kullan.']],tip:'Önce özneyi belirle, sonra fiilin doğru biçimini seç. Cümleyi Türkçeye çevirerek anlamını kontrol et.'};
  const g=guides;
  const questionBank={
@@ -1570,7 +1571,7 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
  let mastery={};try{mastery=JSON.parse(localStorage.getItem(masteryKey)||'{}')||{}}catch(e){mastery={}}
  const previous=mastery[x[1]]||{attempts:0,correct:0,mastered:false};
  let questionIndex=0,correctCount=0,answered=false,round=[];
- let renderQuestion;
+
  if(assessment){
   // Soru havuzlarını güvenli, aynı dilbilgisi kalıbını koruyan bağlam değişimleriyle genişlet.
   const contextSwaps=[
