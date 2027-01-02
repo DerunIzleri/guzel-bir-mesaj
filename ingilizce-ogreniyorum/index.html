@@ -1411,10 +1411,8 @@ function openLesson(x){
    const found=[];const lower=sentence.toLocaleLowerCase('en');
    Object.keys(glossary).sort((a,b)=>b.length-a.length).forEach(word=>{
     if(found.length>=8)return;
-    const re=new RegExp('(^|[^a-z])'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\ if(assessment){
-  round=assessment.map((v,i)=>({v,i})).sort(()=>Math.random()-.5);
-  const renderQuestion=()=>{')+'([^a-z]|$)','i');
-    if(re.test(lower)&&!found.some(item=>item[0]===word))found.push([word,glossary[word]]);
+    const tokens=lower.match(/[a-z']+/g)||[];
+    if(tokens.includes(word)&&!found.some(item=>item[0]===word))found.push([word,glossary[word]]);
    });
    return found;
   };
@@ -1422,6 +1420,7 @@ function openLesson(x){
    answered=false;const current=round[questionIndex],v=current.v;
    progress.textContent='SORU '+(questionIndex+1)+' / '+round.length+' · DOĞRU '+correctCount;
    q.textContent=v[0];choices.replaceChildren();feedback.className='grammar-feedback';feedback.textContent='';
+   q.parentNode.querySelectorAll('.grammar-question-glossary').forEach(el=>el.remove());
    const terms=getGlossary(v[0]+' '+v[1].join(' '));
    const vocab=make('div','grammar-question-glossary');
    vocab.append(make('strong','','Kelime desteği · Vocabulary'));
