@@ -226,7 +226,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-sublevel{margin:5px 0}
 .grammar-sublevel-button{background:#fff;border-color:#eee9f7;padding:9px 11px;font-size:12px}
 .grammar-sublevel-button>small{margin-left:auto;color:#8c82a8;font-size:10px}
-.grammar-topic-list{display:grid;gap:5px;padding:6px 0 4px 10px;margin:4px 0 5px 8px;border-left:2px solid #eee8fa}
+.grammar-topic-list:not([hidden]){display:grid;gap:5px;padding:6px 0 4px 10px;margin:4px 0 5px 8px;border-left:2px solid #eee8fa}.grammar-menu-topics [hidden]{display:none!important}
 .grammar-topic-list .grammar-menu-topic{min-height:42px;padding:9px 11px;font-size:12px}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
