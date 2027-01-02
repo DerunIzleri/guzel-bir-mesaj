@@ -381,7 +381,7 @@ body{background:#eaeaf4;color:#28243a}
 .guided-lesson{margin-top:12px}.guided-lesson-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#3d2e79}.guided-lesson-status{font-size:12px;font-weight:800;color:#7059c9;background:#eeeaff;border-radius:20px;padding:5px 10px}.guided-lesson-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:13px 0 17px}.guided-lesson-dot{height:7px;border-radius:20px;background:#e8e4ef;font-size:0;position:relative}.guided-lesson-dot.is-active,.guided-lesson-dot.is-complete{background:#8064d8}.guided-lesson-dot.is-complete:after{content:'✓';position:absolute;right:4px;top:-8px;color:#fff;font-size:9px}.guided-lesson-stage[hidden]{display:none!important}.guided-stage-label{font-size:11px;letter-spacing:.06em;font-weight:850;color:#7867b4;margin:0 0 12px;text-transform:uppercase}.guided-lesson-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid #eeeaf6}.guided-lesson-actions button{min-width:125px}@media(max-width:420px){.guided-lesson-actions button{min-width:0;flex:1;padding:11px 8px;font-size:13px}}
 </style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
 
-<div class="appbar" id="top"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">✍️ GRAMER</div><button type="button" class="drawer-grammar-toggle" id="grammarMenuToggle" aria-expanded="false" onclick="var p=document.getElementById('grammarMenuTopics');var b=this.querySelector('b');var opening=p.hidden||getComputedStyle(p).display==='none';p.hidden=!opening;p.style.setProperty('display',opening?'grid':'none','important');this.setAttribute('aria-expanded',String(opening));if(b)b.textContent=opening?'－':'＋';"><span>✍</span> Gramer konuları <b>＋</b></button><div id="grammarMenuTopics" class="grammar-menu-topics" hidden style="display:none"><section style="margin:8px 0 12px"><div style="padding:10px 12px;background:#f0eaff;color:#51419a;border-radius:10px;font-weight:700">A1 · 8 konu</div><div style="display:grid;gap:6px;padding:7px 0"><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Cümle sırası</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">To be: am / is / are</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Olumsuz cümle</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Yes/No soruları</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Present simple</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Articles: a / an / the</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Çoğul isimler</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">There is / There are</div></div></section><section style="margin:8px 0 12px"><div style="padding:10px 12px;background:#f0eaff;color:#51419a;border-radius:10px;font-weight:700">A2 · 7 konu</div><div style="display:grid;gap:6px;padding:7px 0"><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Present continuous</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Past simple</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Future: will / going to</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Countable / uncountable</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Some / any</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Comparatives</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Superlatives</div></div></section><section style="margin:8px 0 12px"><div style="padding:10px 12px;background:#f0eaff;color:#51419a;border-radius:10px;font-weight:700">B1 · 7 konu</div><div style="display:grid;gap:6px;padding:7px 0"><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Present perfect</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Past continuous</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Present perfect vs past simple</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Modal verbs</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">First conditional</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Gerund / infinitive</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Relative clauses</div></div></section><section style="margin:8px 0 12px"><div style="padding:10px 12px;background:#f0eaff;color:#51419a;border-radius:10px;font-weight:700">B2 · 6 konu</div><div style="display:grid;gap:6px;padding:7px 0"><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Passive voice</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Second conditional</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Third conditional</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Reported speech</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Past perfect</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Wish / if only</div></div></section><section style="margin:8px 0 12px"><div style="padding:10px 12px;background:#f0eaff;color:#51419a;border-radius:10px;font-weight:700">C1 · 4 konu</div><div style="display:grid;gap:6px;padding:7px 0"><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Inversion</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Mixed conditionals</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Cleft sentences</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Participle clauses</div></div></section><section style="margin:8px 0 12px"><div style="padding:10px 12px;background:#f0eaff;color:#51419a;border-radius:10px;font-weight:700">C2 · 2 konu</div><div style="display:grid;gap:6px;padding:7px 0"><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Advanced modality</div><div style="padding:10px 12px;background:#fff;border:1px solid #e8e1fa;border-radius:9px;color:#29263a">Ellipsis and substitution</div></div></section></div><a href="#grammar"><span>⚙</span> Cümle kurma laboratuvarı</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
+<div class="appbar" id="top"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">✍️ GRAMER</div><button type="button" class="drawer-grammar-toggle" id="grammarMenuToggle" aria-expanded="false"><span>✍</span> Gramer konuları <b>＋</b></button><div id="grammarMenuTopics" class="grammar-menu-topics" hidden></div><a href="#grammar"><span>⚙</span> Cümle kurma laboratuvarı</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
 <main id="home" class="home-screen">
 <header class="hero"><div class="eyebrow">BUGÜN YENİ BİR ŞEY KEŞFET</div><h1>İngilizce dünyana hoş geldin.</h1><p>Burada her gün küçük bir keşif seni bekliyor. Hazır olduğunda bir kapı seç; gerisini birlikte hallederiz.</p><div class="hero-actions"><button class="btn light" type="button" data-go="today">Bugünün dersini keşfet</button><button class="btn" type="button" data-go="teacher">Kişisel Öğretmenim</button></div></header>
 <section class="first-journey" id="firstJourney" aria-live="polite">
@@ -2732,102 +2732,5 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
 })();
 </script>
 
-<script>
-(function(){
- const grammarMenuData=[
-['A1','Cümle sırası','Özne + fiil + nesne: I read books.','İngilizcede temel cümle sırası genellikle özne, fiil ve nesnedir.'],
-['A1','To be: am / is / are','I am ready. She is happy. They are here.','Kimlik, durum ve özellik belirtirken kullanılır.'],
-['A1','Olumsuz cümle','I am not tired. He does not work here.','Be fiilinden sonra not; diğer fiillerde do/does not kullanılır.'],
-['A1','Yes/No soruları','Do you speak English? Is she at home?','Yardımcı fiil cümlenin başına gelir.'],
-['A1','Present simple','She works every day.','Alışkanlıklar ve genel doğrular için kullanılır; he/she/it ile fiile -s gelir.'],
-['A1','Articles: a / an / the','a book, an apple, the sun','Belirsiz tekil isimlerde a/an, bilinen veya belirli isimlerde the kullanılır.'],
-['A1','Çoğul isimler','one city, two cities; books','Çoğul çoğunlukla -s/-es ile yapılır; bazı düzensiz biçimler vardır.'],
-['A1','There is / There are','There is a desk. There are two chairs.','Bir yerde bir şeyin varlığını anlatır.'],
-['A2','Present continuous','I am studying now.','Şu anda devam eden eylemler: am/is/are + fiil-ing.'],
-['A2','Past simple','We visited Ankara yesterday.','Geçmişte bitmiş eylemler; düzenli fiiller -ed, düzensiz fiillerin ikinci hâli.'],
-['A2','Future: will / going to','I will call you. I am going to study.','Will anlık karar/tahmin; going to plan ve güçlü belirti için sık kullanılır.'],
-['A2','Countable / uncountable','many books, much water','Sayılabilen isimlerde many, sayılamayanlarda much kullanılır.'],
-['A2','Some / any','I have some time. Do you have any questions?','Some olumlu cümlelerde; any soru ve olumsuzlarda yaygındır.'],
-['A2','Comparatives','This book is easier than that one.','İki şeyi karşılaştırırken -er veya more kullanılır.'],
-['A2','Superlatives','She is the tallest student.','Bir grubun en uç özelliğini anlatır: the -est / the most.'],
-['B1','Present perfect','I have finished my work.','Geçmişteki eylemi şimdiki sonuç veya deneyimle ilişkilendirir.'],
-['B1','Past continuous','I was reading when you called.','Geçmişte belirli bir anda sürmekte olan eylemi anlatır.'],
-['B1','Present perfect vs past simple','I have seen it. I saw it yesterday.','Belirli bitmiş zaman varsa past simple; zaman belirtilmiyorsa deneyim için present perfect.'],
-['B1','Modal verbs','You should rest. She can swim.','Yetenek, tavsiye, zorunluluk, olasılık ve izin ifade eder.'],
-['B1','First conditional','If it rains, we will stay home.','Gerçekçi gelecek koşulu: if + present, will + fiil.'],
-['B1','Gerund / infinitive','I enjoy reading. I want to learn.','Bazı fiiller -ing, bazıları to + fiil alır; fiile göre öğrenilir.'],
-['B1','Relative clauses','The woman who called is my aunt.','Who, which, that gibi yapılar isimleri açıklar.'],
-['B2','Passive voice','The email was sent yesterday.','Eylemi yapan değil, eylemden etkilenen önemliyse be + V3 kullanılır.'],
-['B2','Second conditional','If I had more time, I would travel.','Şimdiki/gelecekte gerçek dışı veya düşük olasılıklı durumlar.'],
-['B2','Third conditional','If I had studied, I would have passed.','Geçmişte gerçekleşmemiş koşul ve hayalî sonuç.'],
-['B2','Reported speech','She said that she was tired.','Başkasının sözünü aktarırken zamir ve zaman uyumu değişebilir.'],
-['B2','Past perfect','They had left before I arrived.','Geçmişteki başka bir olaydan daha önce gerçekleşen eylem.'],
-['B2','Wish / if only','I wish I knew the answer.','Gerçek olmayan durumlara yönelik dilek ve pişmanlık.'],
-['C1','Inversion','Rarely have I seen such a view.','Olumsuz/sınırlayıcı ifadeler başa gelince yardımcı fiil özneden önce gelir.'],
-['C1','Mixed conditionals','If I had slept, I would feel better now.','Geçmiş koşulun şimdiki sonucunu veya farklı zaman ilişkilerini anlatır.'],
-['C1','Cleft sentences','What I need is more practice.','Vurgulanmak istenen bilgiyi öne çıkarır.'],
-['C1','Participle clauses','Having finished the report, she went home.','Yan cümleleri kısaltıp akıcı ve yoğun anlatım sağlar.'],
-['C2','Advanced modality','He must have forgotten.','Must have, might have, cannot have gibi yapılar geçmişe ilişkin çıkarım bildirir.'],
-['C2','Ellipsis and substitution','I can play the guitar, and she can too.','Tekrarı azaltarak doğal ve ileri düzey anlatım sağlar.']
-];
- const levels=['A1','A2','B1','B2','C1','C2'];
- function renderGrammarMenu(){
-  const host=document.getElementById('grammarMenuTopics');
-  if(!host)return;
-  host.replaceChildren();
-  levels.forEach(level=>{
-   const items=grammarMenuData.filter(x=>x[0]===level);
-   if(!items.length)return;
-   const section=document.createElement('section');
-   section.style.cssText='display:block;width:100%;margin:8px 0 14px;';
-   const heading=document.createElement('button');
-   heading.type='button';heading.textContent=level+' · '+items.length+' konu';
-   heading.setAttribute('aria-expanded','true');
-   heading.style.cssText='width:100%;padding:12px 14px;border:0;border-radius:12px;background:#f0eaff;color:#51419a;text-align:left;font-weight:700;font-size:15px;';
-   const list=document.createElement('div');
-   list.style.cssText='display:grid;grid-template-columns:1fr;gap:7px;padding:8px 0;';
-   items.forEach(item=>{
-    const b=document.createElement('button');b.type='button';
-    b.textContent=item[1];
-    b.style.cssText='width:100%;padding:12px 14px;border:1px solid #e8e1fa;border-radius:10px;background:#fff;color:#29263a;text-align:left;font-size:15px;';
-    b.addEventListener('click',()=>{
-     let detail=host.querySelector('[data-grammar-detail]');
-     if(!detail){detail=document.createElement('article');detail.dataset.grammarDetail='1';detail.style.cssText='padding:14px;margin:8px 0;border-left:3px solid #8a70d6;background:#faf8ff;border-radius:8px;';host.append(detail);}
-     detail.replaceChildren();
-     const h=document.createElement('h3');h.textContent=item[1];h.style.margin='0 0 8px';
-     const levelText=document.createElement('p');levelText.textContent='Seviye: '+item[0];
-     const example=document.createElement('p');example.textContent='Örnek: '+item[2];
-     const explanation=document.createElement('p');explanation.textContent=item[3];
-     detail.append(h,levelText,example,explanation);
-     detail.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-    list.append(b);
-   });
-   heading.addEventListener('click',()=>{const open=list.hidden;list.hidden=!open;heading.setAttribute('aria-expanded',String(open));});
-   section.append(heading,list);host.append(section);
-  });
- }
- window.openGrammarMenu=renderGrammarMenu;
- const toggle=document.getElementById('grammarMenuToggle');
- const host=document.getElementById('grammarMenuTopics');
- if(toggle&&host){
-  toggle.addEventListener('click',function(event){
-   event.preventDefault();
-   const opening=host.hidden || getComputedStyle(host).display==='none';
-   if(opening){
-    renderGrammarMenu();
-    host.hidden=false;
-    host.removeAttribute('hidden');
-    host.style.setProperty('display','grid','important');
-   }else{
-    host.hidden=true;
-    host.style.setProperty('display','none','important');
-   }
-   toggle.setAttribute('aria-expanded',String(opening));
-   const mark=toggle.querySelector('b');
-   if(mark)mark.textContent=opening?'－':'＋';
-  });
- }
-})();
-</script>
+
 </body></html>
