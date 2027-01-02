@@ -87,6 +87,29 @@ function nounPhraseTR(raw){
 }
 export function translateTurkish(question){
  let q=trNorm(question);
+ if(/^(kalbimi kiran insanlarla gorusmek istemiyorum|kalbimi kiranlarla gorusmek istemiyorum|kalbimi kiran kisilerle gorusmek istemiyorum|beni inciten insanlarla gorusmek istemiyorum)$/.test(q)){
+  return `DOĞAL ÇEVİRİ:
+I don't want to see people who have hurt me.
+
+ANLAM GRUPLARI:
+• Kalbimi kıran insanlar → people who have hurt me (beni incitmiş insanlar; who ile başlayan bölüm people kelimesini açıklar)
+• görüşmek → to see (burada insanlarla görüşmek / buluşmak)
+• istemiyorum → I don't want to (bir şeyi yapmak istememek)
+
+İNGİLİZCE DİZİLİŞ:
+I (özne) + don't want (istemiyorum) + to see (görüşmek) + people (insanlar) + who have hurt me (beni incitmiş olan).
+
+KALIP AÇIKLAMASI:
+• want + to + fiilin yalın hâli: Bir şeyi yapmak istemek. Olumsuzu: don't want to.
+• who have hurt me: people kelimesini açıklayan ilgi cümleciği (relative clause).
+• have hurt: Present Perfect; geçmişte yaşanan incitmenin etkisinin şimdi de önemli olduğunu vurgular. “hurt” fiilinin üç hâli de hurt'tür.
+
+ANLAM KONTROLÜ:
+Cümlede “sürekli eleştirmek” veya “nasıl başa çıkacağını bilememek” anlamı yoktur. Çeviriye bunları eklemiyoruz.
+
+MİNİ ALIŞTIRMA:
+“Bana yalan söyleyen insanlarla konuşmak istemiyorum.” cümlesini İngilizceye çevir.`;
+ }
  if(/^(kalbimi kiranlarla gorusmuyorum|kalbimi kiran insanlarla gorusmuyorum|kalbimi kiran kisilerle gorusmuyorum)$/.test(q)){
   return `Türkçe cümle: Kalbimi kıranlarla görüşmüyorum.
 İngilizcesi: I don't keep in touch with people who hurt me.
@@ -172,6 +195,7 @@ export function analyzeTeacherQuestion(input){
  else if(/\b(nasıl kullanılır|nasil kullanilir|kullanımı|kullanimi|how to use|usage|used)\b/i.test(tr+" "+en))intent="usage";
  else if(/\b(ne demek|anlamı|anlami|meaning|what does .* mean)\b/i.test(tr+" "+en))intent="meaning";
  else if(/\b(gramer|dil bilgisi|grammar|tense|zaman)\b/i.test(tr+" "+en))intent="grammar";
+ if(intent==="general" && trMarks && /(?:miyorum|muyor|miyorum|istemiyorum|istemem|sevmiyorum|gorusmuyorum|konusmuyorum|yapmiyorum|ediyorum|iyorum|iyoruz|uyoruz|iyorlar|diyorum|diyor|degilim)$/i.test(tr)) intent="translation";
  return {language,intent,normalized:language==="en"?en:language==="tr"?tr:tr+" | "+en,original:raw};
 }
 
