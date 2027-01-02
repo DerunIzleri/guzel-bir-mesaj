@@ -255,7 +255,19 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-layout-scroll{display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important}
 .grammar-layout-scroll>*{flex:0 0 84%!important;width:auto!important;scroll-snap-align:start!important}
 @media(max-width:600px){.grammar-layout-grid{grid-template-columns:1fr!important}.grammar-layout-grid .grammar-practice{grid-column:auto!important}.grammar-layout-scroll>*{flex-basis:88%!important}}
-.grammar-topic-english{display:block;margin-top:3px;font-size:10px;line-height:1.3;font-weight:600;color:#897bb5}.grammar-english-note{margin:7px 0 0!important;color:#8175a8!important;font-size:12px!important;line-height:1.5!important;font-weight:550}.grammar-formula>.grammar-english-note{display:block;margin-top:8px!important}</style>
+.grammar-topic-english{display:block;margin-top:3px;font-size:10px;line-height:1.3;font-weight:600;color:#897bb5}.grammar-english-note{margin:7px 0 0!important;color:#8175a8!important;font-size:12px!important;line-height:1.5!important;font-weight:550}.grammar-formula>.grammar-english-note{display:block;margin-top:8px!important}
+.grammar-example-annotated{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:7px;font-weight:600!important}
+.grammar-part{display:inline-flex;flex-direction:column;gap:3px;padding:7px 9px;border:1px solid;border-radius:10px;line-height:1.25}
+.grammar-part-word{font-size:15px;font-weight:750}
+.grammar-part-label,.grammar-legend-item{font-size:10px;font-weight:650}
+.grammar-part-subject{background:#eee9ff;border-color:#d8cdfa;color:#51408d}
+.grammar-part-verb{background:#e4f5ee;border-color:#bfe5d3;color:#236b4b}
+.grammar-part-object,.grammar-part-complement{background:#e8f1ff;border-color:#c9dcfa;color:#315b91}
+.grammar-parts-legend{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 0}
+.grammar-legend-item{display:inline-flex;align-items:center;gap:5px;color:#6f6689}
+.grammar-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.grammar-dot-subject{background:#9c83e5}.grammar-dot-verb{background:#57ad83}.grammar-dot-object,.grammar-dot-complement{background:#6b9bd9}
+</style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
 
@@ -798,7 +810,23 @@ function openLesson(x){
  mapSection.append(mapTrack);
  const exSection=make('div','grammar-lesson-section');exSection.append(make('h4','','Örneklerle öğren'));
  const examples=make('div','grammar-example-list');
- (g.examples||[]).forEach((pair,i)=>{const row=make('div','grammar-example'),num=make('span','grammar-example-number',String(i+1).padStart(2,'0')),copy=make('div',''),en=make('strong','',pair[0]),tr=make('p','',pair[1]);copy.append(en,tr);row.append(num,copy);examples.append(row);});
+ const highlightKind=['Cümle sırası','Present simple'].includes(x[1])?'svo':x[1]==='To be: am / is / are'?'be':'';
+ (g.examples||[]).forEach((pair,i)=>{
+  const row=make('div','grammar-example'),num=make('span','grammar-example-number',String(i+1).padStart(2,'0')),copy=make('div',''),en=make('strong','grammar-example-annotated'),tr=make('p','',pair[1]);
+  if(highlightKind){
+   const words=pair[0].trim().split(/\\s+/),subject=words[0]||'',verb=words[1]||'',rest=words.slice(2).join(' ');
+   const addPart=(value,role,label)=>{if(!value)return;const part=make('span','grammar-part grammar-part-'+role);part.append(make('span','grammar-part-word',value),make('small','grammar-part-label',label));en.append(part);};
+   addPart(subject,'subject','Özne · Subject');
+   addPart(verb,'verb','Fiil · Verb');
+   if(rest)addPart(rest,highlightKind==='be'?'complement':'object',highlightKind==='be'?'Tamamlayıcı · Complement':'Nesne · Object');
+  }else en.textContent=pair[0];
+  copy.append(en,tr);row.append(num,copy);examples.append(row);
+ });
+ if(['Cümle sırası','Present simple','To be: am / is / are'].includes(x[1])){
+  const legend=make('div','grammar-parts-legend');
+  [['subject','Özne · Subject'],['verb','Fiil · Verb'],[x[1]==='To be: am / is / are'?'complement':'object',x[1]==='To be: am / is / are'?'Tamamlayıcı · Complement':'Nesne · Object']].forEach(([role,label])=>{const item=make('span','grammar-legend-item');item.append(make('i','grammar-legend-dot grammar-dot-'+role),make('span','',label));legend.append(item);});
+  exSection.append(legend);
+ }
  exSection.append(examples);
  const tip=make('div','grammar-teacher-tip');tip.append(make('strong','','Öğretmeninden ipucu · Teacher tip'),make('p','',g.tip),make('p','grammar-english-note',lessonEnglish[x[1]]||'Check the subject, verb form and sentence meaning before choosing your answer.'));
  const practice=make('div','grammar-practice');practice.append(make('h4','','Şimdi sıra sende'));
