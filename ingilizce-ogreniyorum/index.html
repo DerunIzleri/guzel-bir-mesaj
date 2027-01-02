@@ -1106,6 +1106,35 @@ function renderLessons(){
  const q=document.getElementById('grammarTopic').value.toLocaleLowerCase('tr');
  const groups=[{name:'A Seviyesi',levels:['A1','A2']},{name:'B Seviyesi',levels:['B1','B2']},{name:'C Seviyesi',levels:['C1','C2']}];
  grammarMenuTopics.replaceChildren();
+ // Ünite yol haritası: CEFR seviyeleri öğrenme üniteleri olarak sıralanır.
+ const unitMasteryKey='derun-grammar-mastery-v1';
+ let unitMastery={};try{unitMastery=JSON.parse(localStorage.getItem(unitMasteryKey)||'{}')||{}}catch(e){unitMastery={}}
+ const unitRoadmap=document.createElement('section');unitRoadmap.className='grammar-level-group grammar-unit-roadmap';
+ const roadmapTitle=document.createElement('div');roadmapTitle.className='grammar-level-button';roadmapTitle.innerHTML='<span>ÖĞRENME YOL HARİTASI</span><small>Üniteleri önerilen sırayla tamamla</small>';
+ unitRoadmap.append(roadmapTitle);
+ const unitNames={A1:'Ünite 1 · Temel başlangıç',A2:'Ünite 2 · Günlük iletişim',B1:'Ünite 3 · Bağımsız kullanım',B2:'Ünite 4 · Akıcı iletişim',C1:'Ünite 5 · İleri İngilizce',C2:'Ünite 6 · Ustalık'};
+ ['A1','A2','B1','B2','C1','C2'].forEach((level,unitIndex)=>{
+  const unitItems=lessons.filter(x=>x[0]===level);
+  const done=unitItems.filter(x=>unitMastery[x[1]]&&unitMastery[x[1]].mastered).length;
+  const unitBox=document.createElement('div');unitBox.className='grammar-sublevel';
+  const unitButton=document.createElement('button');unitButton.type='button';unitButton.className='grammar-sublevel-button';unitButton.setAttribute('aria-expanded','false');
+  const unitLabel=document.createElement('span');unitLabel.textContent=unitNames[level]||level;
+  const unitCount=document.createElement('small');unitCount.textContent=done+' / '+unitItems.length+' konu tamamlandı';
+  const unitMark=document.createElement('b');unitMark.textContent='＋';unitButton.append(unitLabel,unitCount,unitMark);
+  const unitTopics=document.createElement('div');unitTopics.className='grammar-topic-list';unitTopics.hidden=true;unitTopics.style.setProperty('display','none','important');
+  unitButton.addEventListener('click',()=>{const opening=unitTopics.hidden;unitTopics.hidden=!opening;unitTopics.style.setProperty('display',opening?'grid':'none','important');unitButton.setAttribute('aria-expanded',String(opening));unitMark.textContent=opening?'－':'＋';});
+  unitItems.forEach((lesson,lessonIndex)=>{
+   const mastered=!!(unitMastery[lesson[1]]&&unitMastery[lesson[1]].mastered);
+   const topicButton=document.createElement('button');topicButton.type='button';topicButton.className='grammar-menu-topic'+(mastered?' is-mastered':'');
+   const sequence=document.createElement('small');sequence.textContent=String(lessonIndex+1).padStart(2,'0')+' · '+(mastered?'✓ Tamamlandı':'Çalışılacak');
+   const topicName=document.createElement('span');topicName.textContent=lesson[1];
+   topicButton.append(sequence,topicName);
+   topicButton.addEventListener('click',()=>openLesson(lesson));
+   unitTopics.append(topicButton);
+  });
+  unitBox.append(unitButton,unitTopics);unitRoadmap.append(unitBox);
+ });
+ grammarMenuTopics.append(unitRoadmap);
  groups.forEach(group=>{
   const groupBox=document.createElement('div');groupBox.className='grammar-level-group';
   const groupButton=document.createElement('button');groupButton.type='button';groupButton.className='grammar-level-button';groupButton.setAttribute('aria-expanded','false');
