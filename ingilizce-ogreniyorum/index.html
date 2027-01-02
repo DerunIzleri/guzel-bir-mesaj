@@ -2386,6 +2386,17 @@ answer.addEventListener('click',e=>{
  if(!val){feedback.className='feedback bad';feedback.textContent='Önce cevabını yaz.';return;}
  const direction=mode.value==='auto'?detectDirection(q.value):mode.value,expected=translate(norm(q.value),direction);
  const normalized=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"").replace(/[.!?,;:]/g,'').replace(/\s+/g,' ').trim();
+ if(feedback.dataset.retryTarget){
+  if(normalized(val)===normalized(feedback.dataset.retryTarget)){
+   feedback.innerHTML='<b>DOĞRU!</b> Cümleni düzelttin. Kuralı doğru uyguladın.';
+   delete feedback.dataset.retryTarget;
+   field.disabled=true;
+   $('checkTeacherPractice').disabled=true;
+  }else{
+   feedback.innerHTML='<b>YANLIŞ, TEKRAR DENE.</b><p>İpucunu tekrar oku ve düzeltilmiş cümleyi yaz.</p>';
+  }
+  return;
+ }
  const alternatives=expected.result?expected.result.split(/\\s*\\/\\s*|\\s*;\\s*/).map(x=>normalized(x)).filter(Boolean):[];
  const accepted=!!expected.result&&alternatives.includes(normalized(val));
  feedback.className='feedback'+(accepted?'':' bad');
@@ -2397,6 +2408,7 @@ answer.addEventListener('click',e=>{
   feedback.innerHTML='<b>YANLIŞ, TEKRAR DENE.</b> <br><span class="small">İpucu: Yukarıdaki açıklamadaki temel karşılığı ve kelime sırasını kontrol et. Büyük/küçük harf ve noktalama önemli değil.</span>';
  }else if(direction==='tr-en'&&assessEnglishSentence(val)){
   const review=assessEnglishSentence(val);
+  feedback.dataset.retryTarget=review.correction;
   feedback.innerHTML='<b>YANLIŞ, TEKRAR DENE.</b><p><b>Daha doğru hâli:</b> '+escapeTeacher(review.correction)+'</p><p><b>Neden?</b> '+escapeTeacher(review.explanation)+'</p><p>Şimdi düzeltilmiş cümleyi yeniden yaz.</p>';
  }else{
   feedback.textContent='Bu serbest cümlede belirgin bir hata kuralı yakalayamadım. Bu, cümlenin tamamen doğru olduğu anlamına gelmez; emin olmadığım için yanlış işaretlemiyorum. Cümleni ve hedef yapıyı birlikte inceleyebiliriz.';
