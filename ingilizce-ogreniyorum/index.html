@@ -1883,11 +1883,11 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
  stages[0].append(intro);stages[1].append(formula,mapSection);stages[2].append(exSection);stages[3].append(tip);stages[4].append(practice);
  const stageContent=make('div','guided-lesson-content');
  stages.forEach((stage,i)=>{stage.prepend(make('div','guided-stage-label',String(i+1).padStart(2,'0')+' · '+stageNames[i]));stage.hidden=i!==0;stageContent.append(stage);const dot=make('span','guided-lesson-dot',String(i+1));dot.title=stageNames[i];dot.setAttribute('aria-label',stageNames[i]);guideTrack.append(dot);});
- const guideActions=make('div','guided-lesson-actions'),previous=make('button','btn ghost','← Önceki adım'),next=make('button','btn','Sonraki adım →');
- previous.type='button';next.type='button';let activeStage=0;
- const updateGuide=()=>{stages.forEach((stage,i)=>stage.hidden=i!==activeStage);guideStatus.textContent=(activeStage+1)+' / 5';guideTrack.querySelectorAll('.guided-lesson-dot').forEach((dot,i)=>{dot.classList.toggle('is-active',i===activeStage);dot.classList.toggle('is-complete',i<activeStage);});previous.disabled=activeStage===0;previous.textContent=activeStage===0?'← İlk adım': '← '+stageNames[activeStage-1];next.textContent=activeStage===4?'Başa dön: '+stageNames[0]+' ↻':'Sonraki: '+stageNames[activeStage+1]+' →';};
- previous.addEventListener('click',()=>{if(activeStage>0){activeStage--;updateGuide();}});next.addEventListener('click',()=>{activeStage=activeStage===4?0:activeStage+1;updateGuide();});
- guideHead.append(guideTitle,guideStatus);guide.append(guideHead,guideTrack,stageContent);guideActions.append(previous,next);guide.append(guideActions);updateGuide();panel.append(top,guide);
+ const guideActions=make('div','guided-lesson-actions'),previousStageButton=make('button','btn ghost','← Önceki adım'),next=make('button','btn','Sonraki adım →');
+ previousStageButton.type='button';next.type='button';let activeStage=0;
+ const updateGuide=()=>{stages.forEach((stage,i)=>stage.hidden=i!==activeStage);guideStatus.textContent=(activeStage+1)+' / 5';guideTrack.querySelectorAll('.guided-lesson-dot').forEach((dot,i)=>{dot.classList.toggle('is-active',i===activeStage);dot.classList.toggle('is-complete',i<activeStage);});previousStageButton.disabled=activeStage===0;previousStageButton.textContent=activeStage===0?'← İlk adım': '← '+stageNames[activeStage-1];next.textContent=activeStage===4?'Başa dön: '+stageNames[0]+' ↻':'Sonraki: '+stageNames[activeStage+1]+' →';};
+ previousStageButton.addEventListener('click',()=>{if(activeStage>0){activeStage--;updateGuide();}});next.addEventListener('click',()=>{activeStage=activeStage===4?0:activeStage+1;updateGuide();});
+ guideHead.append(guideTitle,guideStatus);guide.append(guideHead,guideTrack,stageContent);guideActions.append(previousStageButton,next);guide.append(guideActions);updateGuide();panel.append(top,guide);
  // Dersler arası gezinme: mevcut ders sırasını kullanır; içerik ve ilerleme kayıtlarına dokunmaz.
  const lessonPosition=lessons.findIndex(item=>item[1]===x[1]);
  if(lessonPosition!==-1){
