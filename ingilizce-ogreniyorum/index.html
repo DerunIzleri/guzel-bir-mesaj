@@ -325,6 +325,31 @@ body{background:#eaeaf4;color:#28243a}
 .grammar-feedback.incorrect,.feedback.bad{background:#fae8e8;color:#842f39;border:1px solid #edc8cc}
 @media(max-width:420px){.grammar-lesson-navigation{grid-template-columns:1fr}.grammar-lesson-navigation button{width:100%}}
 
+
+/* Derûn İzleri dershane ana ekranı */
+.academy-hub{margin-top:16px;padding:21px;border:1px solid #e5def4;border-radius:23px;background:radial-gradient(ellipse at 100% 0%,#eee8ff 0,transparent 36%),linear-gradient(145deg,#fff,#faf8ff 65%,#f1f7ff);box-shadow:0 13px 34px #392b7210}
+.academy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.academy-heading .eyebrow{font-size:10px;letter-spacing:.13em;font-weight:850;color:#866bc4}
+.academy-heading h2{margin:5px 0;color:#30245f;font-size:clamp(21px,4vw,27px);letter-spacing:-.035em}
+.academy-heading p{margin:0;color:#77718c;font-size:13px;max-width:510px}
+.academy-seal{flex:none;width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#6554d5,#a45bd6);color:#fff;font-size:23px;box-shadow:0 7px 17px #7255c533}
+.academy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.academy-card{position:relative;display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:6px;min-height:172px;padding:14px;border:1px solid #e5def4;border-radius:17px;background:#fff;text-align:left;color:#302a49;font-family:inherit;cursor:pointer;box-shadow:0 5px 14px #38276d0a;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.academy-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px #38276d15;border-color:#c9b9ed}
+.academy-card:active{transform:scale(.985)}
+.academy-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f0ecff;font-size:20px}
+.academy-card-kicker{font-size:9px;font-weight:900;letter-spacing:.1em;color:#8a79b5}
+.academy-card strong{font-size:15px;line-height:1.25;color:#35296c}
+.academy-card small{font-size:11px;line-height:1.4;color:#79738e}
+.academy-open{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:8px;border-top:1px solid #eeeaf6;color:#5c4aaf;font-size:11px;font-weight:800}
+.academy-open b{font-size:15px}
+.academy-words .academy-icon{background:#eaf7f3}.academy-speaking .academy-icon{background:#fff1e8}.academy-reading .academy-icon{background:#edf5ff}
+.academy-footer{display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px 12px;border:1px solid #e9e3f5;border-radius:13px;background:#f8f6ff;color:#655b7c;font-size:11px}
+.academy-footer>span:first-child{font-size:17px}.academy-footer b{color:#493a86}
+.academy-card:focus-visible{outline:3px solid #a48be7;outline-offset:3px}
+@media(max-width:380px){.academy-hub{padding:15px}.academy-grid{gap:8px}.academy-card{padding:11px;min-height:165px}.academy-card strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.academy-card{transition:none}}
+
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
@@ -332,6 +357,17 @@ body{background:#eaeaf4;color:#28243a}
 <div class="appbar"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">✍️ GRAMER</div><button type="button" class="drawer-grammar-toggle" id="grammarMenuToggle" aria-expanded="false"><span>✍</span> Gramer konuları <b>＋</b></button><div id="grammarMenuTopics" class="grammar-menu-topics" hidden></div><a href="#grammar"><span>⚙</span> Cümle kurma laboratuvarı</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
 <main id="homeScreen" class="home-screen">
 <header class="hero"><div class="eyebrow">BUGÜN YENİ BİR ŞEY KEŞFET</div><h1>İngilizce dünyana hoş geldin.</h1><p>Burada her gün küçük bir keşif seni bekliyor. Hazır olduğunda bir kapı seç; gerisini birlikte hallederiz.</p><div class="hero-actions"><button class="btn light" type="button" data-go="today">Bugünün dersini keşfet</button><button class="btn" type="button" data-go="teacher">Kişisel Öğretmenim</button></div></header>
+
+<section class="academy-hub" aria-labelledby="academyTitle">
+ <div class="academy-heading"><div><span class="eyebrow">DERÛN İZLERİ · ÖĞRENME MERKEZİ</span><h2 id="academyTitle">Kendi İngilizce dershanen</h2><p>Bir beceri seç, kısa bir dersle başla. Öğrendiklerini hemen uygula.</p></div><span class="academy-seal" aria-hidden="true">✦</span></div>
+ <div class="academy-grid">
+  <button class="academy-card academy-grammar" type="button" data-go="grammar"><span class="academy-icon">✍️</span><span class="academy-card-kicker">KURALLARI ANLA</span><strong>Gramer atölyesi</strong><small>A1–C2 konu anlatımları ve örnekler</small><span class="academy-open">Derse git <b>↗</b></span></button>
+  <button class="academy-card academy-words" type="button" data-go="vocab"><span class="academy-icon">📚</span><span class="academy-card-kicker">KELİME HAZİNEN</span><strong>Kelime çalışması</strong><small>Kelime kartları ve sözlük</small><span class="academy-open">Kelimeleri öğren <b>↗</b></span></button>
+  <button class="academy-card academy-speaking" type="button" data-go="speaking"><span class="academy-icon">🗣️</span><span class="academy-card-kicker">KONUŞMAYA BAŞLA</span><strong>Konuşma laboratuvarı</strong><small>Günlük ve mesleki diyaloglar</small><span class="academy-open">Pratik yap <b>↗</b></span></button>
+  <button class="academy-card academy-reading" type="button" data-go="stories"><span class="academy-icon">📖</span><span class="academy-card-kicker">OKU VE PEKİŞTİR</span><strong>Hikâyelerle İngilizce</strong><small>Seviyene uygun metinler ve sorular</small><span class="academy-open">Hikâyeleri aç <b>↗</b></span></button>
+ </div>
+ <div class="academy-footer"><span>🎯</span><span><b>Öğrenme sırası:</b> Anla → Hatırla → Kullan → Tekrar et</span></div>
+</section>
 <section class="home-surprise"><div class="surprise-orbit">✦</div><div class="eyebrow">GÜNÜN KÜÇÜK SÜRPRİZİ</div><h2>Bir kelime, yeni bir kapı.</h2><p id="surpriseText">Bugün karşına çıkacak kelimeyi merak ediyor musun?</p><button class="btn surprise-button" id="revealSurprise" type="button">Sürprizi aç ✨</button></section>
 <section class="home-progress"><div class="home-progress-head"><div><span class="eyebrow">YOLCULUĞUN</span><h2>İlerlemen, sana özel.</h2></div><button class="btn ghost" type="button" data-go="progress">Tümünü gör ↗</button></div><div class="home-progress-grid"><div><b id="homeLevel">—</b><span>Seviyen</span></div><div><b id="homeDone">0</b><span>Tamamlanan çalışma</span></div><div><b id="homeStreak">0</b><span>Çalışma günü</span></div></div><div class="home-word-goal"><div class="home-word-head"><b>📚 9.000 kelime hedefi</b><strong id="homeWordCount">0 / 9.000</strong></div><div class="progress"><i id="homeWordBar"></i></div><p id="homeWordText">Kelime çalışmalarına başladığında ilerlemen burada görünecek.</p></div></section>
 <div class="home-bottom"><span class="home-dot"></span><span>Her gün biraz daha ileri. Kendi hızında, kendi yolunda.<br><small>Learn English · v1.0.0 · Developed by Derûn Izleri</small></span></div>
@@ -615,7 +651,7 @@ function renderSentenceFeedback(){
  if(!raw){$('sentenceFeedback').className='feedback bad';$('sentenceFeedback').textContent='Önce üç cümleni yaz.';return false;}
  const sentences=splitPracticeSentences(raw);
  const specs=[['I am','am'],['I live','live'],['I like','like']];
- const results=specs.map(([label,kind])=>{const line=sentences.find(x=>new RegExp('^'+label.replace(' ','\s+')+'\b','i').test(x));return {label,line,result:line?analyzePracticeSentence(line,kind):{ok:false,issue:'Bu cümleyi bulamadım.',fix:kind==='am'?'I am happy.':kind==='live'?'I live in Adana.':'I like music.'}};});
+ const results=specs.map(([label,kind])=>{const line=sentences.find(x=>new RegExp('^'+label.replace(' ','\\s+')+'\\b','i').test(x));return {label,line,result:line?analyzePracticeSentence(line,kind):{ok:false,issue:'Bu cümleyi bulamadım.',fix:kind==='am'?'I am happy.':kind==='live'?'I live in Adana.':'I like music.'}};});
  const good=results.filter(x=>x.result.ok).length;
  $('sentenceFeedback').className='feedback '+(good===3?'':'bad');
  $('sentenceFeedback').innerHTML='<b>'+good+'/3 cümle uygun.</b><ul>'+results.map(x=>'<li><b>'+x.label+':</b> '+(x.line?x.line.replace(/&/g,'&amp;').replace(/</g,'&lt;'):'Yazılmamış')+'<br>'+(x.result.ok?'✓ '+x.result.note:'✗ '+x.result.issue+'<br><b>Düzeltme:</b> '+x.result.fix)+'</li>').join('')+'</ul>';
