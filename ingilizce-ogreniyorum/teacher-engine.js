@@ -87,6 +87,26 @@ function nounPhraseTR(raw){
 }
 export function translateTurkish(question){
  let q=trNorm(question);
+ if(/^(arka tarafimdaki insanlar bana bakiyor|arkamda duran insanlar bana bakiyor|arkamdaki insanlar bana bakiyor)$/.test(q)){
+  return `DOĞAL ÇEVİRİ:
+The people behind me are looking at me.
+
+ANLAM GRUPLARI:
+• Arka tarafımdaki insanlar → the people behind me (arka tarafta bulunan kişiler)
+• bana → at me (bakışın yöneldiği kişi)
+• bakıyor → are looking (şu anda devam eden eylem)
+
+İNGİLİZCE DİZİLİŞ:
+The people (özne) + behind me (yer öbeği) + are looking (Present Continuous) + at me (bakışın yöneldiği kişi).
+
+KALIP AÇIKLAMASI:
+• look at + kişi/nesne: birine/bir şeye bakmak.
+• are looking: am/is/are + fiil-ing; şu anda devam eden eylem.
+• behind me: benim arkamda.
+
+MİNİ ALIŞTIRMA:
+“Önümdeki insanlar gülümsüyor.” cümlesini İngilizceye çevir.`;
+ }
  if(/^(kalbimi kiran insanlarla gorusmek istemiyorum|kalbimi kiranlarla gorusmek istemiyorum|kalbimi kiran kisilerle gorusmek istemiyorum|beni inciten insanlarla gorusmek istemiyorum)$/.test(q)){
   return `DOĞAL ÇEVİRİ:
 I don't want to see people who have hurt me.
