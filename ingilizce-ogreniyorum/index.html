@@ -255,7 +255,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-layout-scroll{display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important}
 .grammar-layout-scroll>*{flex:0 0 84%!important;width:auto!important;scroll-snap-align:start!important}
 @media(max-width:600px){.grammar-layout-grid{grid-template-columns:1fr!important}.grammar-layout-grid .grammar-practice{grid-column:auto!important}.grammar-layout-scroll>*{flex-basis:88%!important}}
-</style>
+.grammar-topic-english{display:block;margin-top:3px;font-size:10px;line-height:1.3;font-weight:600;color:#897bb5}</style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
 
@@ -860,7 +860,15 @@ function renderLessons(){
    const topicList=document.createElement('div');topicList.className='grammar-topic-list';topicList.hidden=true;topicList.style.setProperty('display','none','important');
    levelButton.addEventListener('click',()=>{const opening=topicList.hidden;topicList.hidden=!opening;topicList.style.setProperty('display',opening?'grid':'none','important');levelButton.setAttribute('aria-expanded',String(opening));levelMark.textContent=opening?'－':'＋';});
    items.forEach(x=>{
-    const topic=document.createElement('button');topic.type='button';topic.className='grammar-menu-topic';const name=document.createElement('span');name.textContent=x[1];topic.append(name);
+    const topic=document.createElement('button');topic.type='button';topic.className='grammar-menu-topic';
+    const topicEnglish={
+     'Cümle sırası':'Word order','To be: am / is / are':'The verb to be: am / is / are','Olumsuz cümle':'Negative sentences','Yes/No soruları':'Yes/No questions','Present simple':'Simple present tense','Articles: a / an / the':'Articles: a / an / the','Çoğul isimler':'Plural nouns','There is / There are':'There is / There are',
+     'Present continuous':'Present continuous tense','Past simple':'Simple past tense','Future: will / going to':'Future forms: will / going to','Countable / uncountable':'Countable and uncountable nouns','Some / any':'Some and any','Comparatives':'Comparative adjectives','Superlatives':'Superlative adjectives','Present perfect':'Present perfect tense','Past continuous':'Past continuous tense','Present perfect vs past simple':'Present perfect vs. simple past','Modal verbs':'Modal verbs','First conditional':'First conditional','Gerund / infinitive':'Gerunds and infinitives','Relative clauses':'Relative clauses','Passive voice':'Passive voice','Second conditional':'Second conditional','Third conditional':'Third conditional','Reported speech':'Reported speech','Past perfect':'Past perfect tense','Wish / if only':'Wish and if only','Inversion':'Inversion','Mixed conditionals':'Mixed conditionals','Cleft sentences':'Cleft sentences','Participle clauses':'Participle clauses','Advanced modality':'Advanced modality','Ellipsis and substitution':'Ellipsis and substitution',
+     'Bilgisayar parçaları':'Computer components','Teknik talimatlar':'Technical instructions','Ağ bağlantısı anlatımı':'Describing network connections','Sorun bildirme':'Reporting technical problems','Yapılması gereken işlemler':'Required actions','Teknik süreçler':'Technical processes','Edilgen teknik anlatım':'Passive voice in technical English','Koşullu sorun giderme':'Conditional troubleshooting','Kayıt ve raporlama':'Logs and reporting','Kök neden analizi':'Root cause analysis'
+    };
+    const name=document.createElement('span');name.textContent=x[1];
+    const translation=document.createElement('small');translation.className='grammar-topic-english';translation.textContent=topicEnglish[x[1]]||'English grammar topic';
+    topic.append(name,translation);
     topic.addEventListener('click',()=>{
      const page=document.getElementById('grammarTopicPage');const content=document.getElementById('grammarTopicContent');if(!page||!content){console.error('Gramer ders sayfası bulunamadı.');return;}
      content.replaceChildren();const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer menüsüne dön';
