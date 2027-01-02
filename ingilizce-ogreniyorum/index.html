@@ -2031,7 +2031,32 @@ function renderLessons(){
   levelBox.append(levelButton,topicList);grammarMenuTopics.append(levelBox);
  });}
 // Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
-grammarMenuToggle.addEventListener('click',()=>{const opening=grammarMenuTopics.hidden;grammarMenuTopics.hidden=!opening;grammarMenuToggle.setAttribute('aria-expanded',String(opening));grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';});
+grammarMenuToggle.addEventListener('click',()=>{
+ const opening=grammarMenuTopics.hidden;
+ if(opening&&(!grammarMenuTopics.children.length)){
+  try{renderLessons();}catch(error){
+   console.error('Gramer listesi oluşturulamadı:',error);
+   grammarMenuTopics.replaceChildren();
+   if(Array.isArray(lessons)&&lessons.length){
+    ['A1','A2','B1','B2','C1','C2'].forEach(level=>{
+     const items=lessons.filter(item=>item[0]===level);if(!items.length)return;
+     const group=document.createElement('div');group.className='grammar-level-group';
+     const head=document.createElement('button');head.type='button';head.className='grammar-level-button';head.textContent=level+' · '+items.length+' konu';
+     const list=document.createElement('div');list.className='grammar-topic-list';list.hidden=true;
+     head.addEventListener('click',()=>{list.hidden=!list.hidden;head.setAttribute('aria-expanded',String(!list.hidden));});
+     items.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='grammar-menu-topic';button.textContent=item[1];button.addEventListener('click',()=>openLesson(item));list.append(button);});
+     group.append(head,list);grammarMenuTopics.append(group);
+    });
+   }else{
+    const note=document.createElement('p');note.className='grammar-feedback incorrect';note.textContent='Gramer konuları şu anda yüklenemedi. Sayfayı yenileyip tekrar dene.';grammarMenuTopics.append(note);
+   }
+  }
+ }
+ grammarMenuTopics.hidden=!opening;
+ grammarMenuTopics.style.display=opening?'grid':'none';
+ grammarMenuToggle.setAttribute('aria-expanded',String(opening));
+ grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';
+});
 
 
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);
