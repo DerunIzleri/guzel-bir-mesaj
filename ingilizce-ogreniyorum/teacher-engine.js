@@ -68,6 +68,10 @@ function nounPhraseTR(raw){
 }
 export function translateTurkish(question){
  let q=trNorm(question);
+ // Video-based phrase chunking method: translate meaning groups, then rebuild English word order.
+ if(/^(arka planda bir ev goruyorum|arkaplanda bir ev goruyorum|arka planda ev goruyorum|arkaplanda ev goruyorum)$/.test(q)){
+  return "Türkçe cümle: Arka planda bir ev görüyorum.\\nİngilizcesi: I see a house in the background.\\n\\n1. Anlamlı parçalara ayıralım:\\n• Arka planda → in the background (yer bildiren öbek)\\n• bir ev → a house (isim öbeği; a belirsiz artikel, house isim)\\n• görüyorum → I see (İngilizcede özne I ayrıca söylenir; see fiili şimdiki/genel anlatımda kullanılır)\\n\\n2. İngilizce cümleyi kuralım:\\nI (özne) + see (fiil) + a house (nesne) + in the background (yer öbeği).\\n\\nDikkat: Türkçede “arka planda” başta gelebilir; İngilizcede bu cümlede doğal sıra “I see a house” ve ardından “in the background” şeklindedir. Parçaları kelime kelime değil, anlam grupları olarak öğren.\\n\\nMini alıştırma: “Ön planda bir kadın görüyorum.” cümlesini İngilizceye çevir.";
+ }
  // Güvenilir, sık kullanılan sevgi fiili kalıpları: yerel modelin anlamsız kelime kelime çeviri üretmesini engelle.
  if(/elmayi sevmek|elm[aä]yi cok sevmek/.test(q)){
   const strong=/cok/.test(q);
