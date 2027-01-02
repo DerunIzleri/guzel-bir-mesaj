@@ -732,47 +732,72 @@ const beginnerGuides={
 'There is / There are':{what:'Bir yerde bir şeyin bulunduğunu veya bulunmadığını söylemek için kullanılır.',form:'There is + tekil  |  There are + çoğul',examples:[['There is a cat in the room.','Odada bir kedi var.'],['There are two chairs.','İki sandalye var.']],tip:'Tek bir şey için is, birden fazla şey için are kullan.'}
 };
 function openLesson(x){
- const g=beginnerGuides[x[1]]||{what:x[3]+' Bu yapı, verilen örneklerdeki dilbilgisi ilişkisini anlamak ve doğru cümle kurmak için kullanılır.',form:'Kalıp: '+x[2],examples:[[x[2],'Örnek cümle.']],tip:'Önce örneği oku, özneyi ve fiili bul. Sonra aynı kalıpla kendi cümleni kur.'};
+ const guides=beginnerGuides[x[1]]||{what:x[3]+' Bu yapıyı örneklerdeki özne, fiil ve anlam ilişkisini inceleyerek öğren.',form:'Kalıp: '+x[2],examples:[[x[2],'Bu kalıbı kendi cümlende kullan.']],tip:'Önce özneyi belirle, sonra fiilin doğru biçimini seç. Cümleyi Türkçeye çevirerek anlamını kontrol et.'};
+ const g=guides;
+ const questionBank={
+  'Present simple':{q:'She ___ English every day.',opts:['study','studies','studying'],answer:1,why:'“She” üçüncü tekil şahıstır. Geniş zamanda olumlu cümlede fiile -s / -es gelir: “She studies.”'},
+  'To be: am / is / are':{q:'They ___ happy.',opts:['am','is','are'],answer:2,why:'“They” çoğul öznedir. “They” ile “are” kullanılır: “They are happy.”'},
+  'There is / There are':{q:'There ___ two books on the desk.',opts:['is','are','am'],answer:1,why:'“Two books” çoğuldur. Çoğul isimlerle “there are” kullanılır.'},
+  'Cümle sırası':{q:'Choose the correct sentence:',opts:['I books read.','I read books.','Books I read.'],answer:1,why:'İngilizcede temel olumlu cümle sırası genellikle Özne + Fiil + Nesne şeklindedir: “I read books.”'},
+  'Articles: a / an / the':{q:'I eat ___ apple.',opts:['a','an','the'],answer:1,why:'“Apple” sesli harfle başlayan bir sesle başlar. Tekil, belirsiz isimden önce “an” kullanılır.'},
+  'Çoğul isimler':{q:'Two ___ (book).',opts:['book','books','bookes'],answer:1,why:'“Book” düzenli bir isimdir; çoğul yapmak için sonuna -s eklenir: “books”.'},
+  'Olumsuz cümle':{q:'He ___ not work here.',opts:['do','does','is'],answer:1,why:'Geniş zamanda he / she / it ile olumsuzluk için “does not” kullanılır. Ana fiil yalın hâlde kalır: “does not work”.'}
+ };
+ const item=questionBank[x[1]]||{q:'“'+x[2]+'” kalıbını doğru tamamlayan seçeneği belirle:',opts:['Do','Does','Are'],answer:0,why:'Bu alıştırma temel soru kalıbını hatırlatır. “You” öznesiyle geniş zamanda “Do” kullanılır.'};
  let panel=document.getElementById('grammarLessonDetail');
  if(!panel){panel=document.createElement('section');panel.id='grammarLessonDetail';}
  panel.className='grammar-lesson';
  panel.setAttribute('aria-live','polite');
- panel.innerHTML='';
- const top=document.createElement('div');top.className='grammar-lesson-head';
- const identity=document.createElement('div');
- const eyebrow=document.createElement('span');eyebrow.className='grammar-lesson-eyebrow';eyebrow.textContent=x[0]+' · GRAMER DERSİ';
- const h=document.createElement('h3');h.textContent=x[1];identity.append(eyebrow,h);
- const close=document.createElement('button');close.type='button';close.className='grammar-close';close.textContent='✕';close.setAttribute('aria-label','Dersi kapat');close.addEventListener('click',()=>{panel.remove();selectedGrammarTopic=null;document.querySelectorAll('.grammar-topic-button').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false');});});
+ panel.replaceChildren();
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+ const top=make('div','grammar-lesson-head');
+ const identity=make('div','');
+ identity.append(make('span','grammar-lesson-eyebrow',x[0]+' · GRAMER DERSİ'),make('h3','',x[1]));
+ const close=make('button','grammar-close','✕');close.type='button';close.setAttribute('aria-label','Dersi kapat');
+ close.addEventListener('click',()=>{panel.remove();selectedGrammarTopic=null;});
  top.append(identity,close);
- const intro=document.createElement('div');intro.className='grammar-lesson-section';
- const introTitle=document.createElement('h4');introTitle.textContent='Bu konu ne anlatıyor?';
- const what=document.createElement('p');what.textContent=g.what;intro.append(introTitle,what);
- const formula=document.createElement('div');formula.className='grammar-formula';
- const formulaLabel=document.createElement('span');formulaLabel.textContent='CÜMLE KALIBI';
- const form=document.createElement('strong');form.textContent=g.form;formula.append(formulaLabel,form);
- const exSection=document.createElement('div');exSection.className='grammar-lesson-section';
- const exTitle=document.createElement('h4');exTitle.textContent='Örneklerle öğren';
- const examples=document.createElement('div');examples.className='grammar-example-list';
- g.examples.forEach((pair,i)=>{const row=document.createElement('div');row.className='grammar-example';const num=document.createElement('span');num.className='grammar-example-number';num.textContent=String(i+1).padStart(2,'0');const copy=document.createElement('div');const en=document.createElement('strong');en.textContent=pair[0];const tr=document.createElement('p');tr.textContent=pair[1];copy.append(en,tr);row.append(num,copy);examples.append(row);});
- exSection.append(exTitle,examples);
- const tip=document.createElement('div');tip.className='grammar-teacher-tip';const tipLabel=document.createElement('strong');tipLabel.textContent='Öğretmeninden ipucu';const tipText=document.createElement('p');tipText.textContent=g.tip;tip.append(tipLabel,tipText);
- const practice=document.createElement('div');practice.className='grammar-practice';
- const practiceTitle=document.createElement('h4');practiceTitle.textContent='Şimdi sıra sende';
- const q=document.createElement('p');q.className='grammar-question';q.textContent=x[1]==='Present simple'?'She ___ English every day.':x[1]==='To be: am / is / are'?'They ___ happy.':x[1]==='There is / There are'?'There ___ two books.':x[1]==='Cümle sırası'?'Choose the correct sentence:':x[1]==='Articles: a / an / the'?'I eat ___ apple.':x[1]==='Çoğul isimler'?'Two ___ (book).':x[1]==='Olumsuz cümle'?'He ___ not work here.':'___ you speak English?';
- const opts=x[1]==='Present simple'?['study','studies','studying']:x[1]==='To be: am / is / are'?['am','is','are']:x[1]==='There is / There are'?['is','are','am']:x[1]==='Cümle sırası'?['I books read.','I read books.','Books I read.']:x[1]==='Articles: a / an / the'?['a','an','the']:x[1]==='Çoğul isimler'?['book','books','bookes']:x[1]==='Olumsuz cümle'?['do','does','is']:['Do','Does','Are'];
- const correct=opts[1];const choices=document.createElement('div');choices.className='grammar-choices';const feedback=document.createElement('p');feedback.className='grammar-feedback';
- opts.forEach(v=>{const btn=document.createElement('button');btn.type='button';btn.className='grammar-choice';btn.textContent=v;btn.addEventListener('click',()=>{feedback.className='grammar-feedback '+(v===correct?'correct':'incorrect');feedback.textContent=v===correct?'✓ Doğru cevap. '+g.tip:'Tekrar deneyelim. Doğru cevap: '+correct+'. '+g.tip;});choices.append(btn);});
- practice.append(practiceTitle,q,choices,feedback);
- const viewBar=document.createElement('div');viewBar.className='grammar-view-switch';
- const viewLabel=document.createElement('span');viewLabel.textContent='Görünüm:';
- const gridBtn=document.createElement('button');gridBtn.type='button';gridBtn.textContent='Yan yana';gridBtn.className='active';
- const scrollBtn=document.createElement('button');scrollBtn.type='button';scrollBtn.textContent='Yatay kartlar';
- const content=document.createElement('div');content.className='grammar-layout-grid';
- const sections=[intro,formula,exSection,tip,practice];sections.forEach(el=>content.append(el));
- const setView=(mode)=>{content.className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
+ const intro=make('div','grammar-lesson-section');intro.append(make('h4','','Bu konu ne anlatıyor?'),make('p','',g.what));
+ const formula=make('div','grammar-formula');formula.append(make('span','','CÜMLE KALIBI'),make('strong','',g.form));
+ const exSection=make('div','grammar-lesson-section');exSection.append(make('h4','','Örneklerle öğren'));
+ const examples=make('div','grammar-example-list');
+ (g.examples||[]).forEach((pair,i)=>{const row=make('div','grammar-example'),num=make('span','grammar-example-number',String(i+1).padStart(2,'0')),copy=make('div',''),en=make('strong','',pair[0]),tr=make('p','',pair[1]);copy.append(en,tr);row.append(num,copy);examples.append(row);});
+ exSection.append(examples);
+ const tip=make('div','grammar-teacher-tip');tip.append(make('strong','','Öğretmeninden ipucu'),make('p','',g.tip));
+ const practice=make('div','grammar-practice');practice.append(make('h4','','Şimdi sıra sende'));
+ const progress=make('div','grammar-practice-progress','ADIM 1 · CEVABINI SEÇ');
+ const q=make('p','grammar-question',item.q),choices=make('div','grammar-choices'),feedback=make('div','grammar-feedback');
+ feedback.setAttribute('aria-live','polite');
+ let attempts=0,completed=false;
+ item.opts.forEach((value,index)=>{
+  const btn=make('button','grammar-choice',value);btn.type='button';
+  btn.addEventListener('click',()=>{
+   if(completed)return;
+   attempts++;
+   if(index===item.answer){
+    completed=true;feedback.className='grammar-feedback correct';
+    feedback.textContent='✓ Harika, doğru cevap! '+item.why+' Konuyu öğrendin; bir sonraki derse geçebilirsin.';
+    progress.textContent='TAMAMLANDI · '+attempts+'. DENEME';
+    choices.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add('is-correct');});
+   }else{
+    feedback.className='grammar-feedback incorrect';
+    feedback.textContent='Henüz değil. İpucu: '+g.tip+' Bir de özneye bak: “'+item.q.replace('___','…')+'” cümlesinde hangi özne var? Tekrar dene.';
+    progress.textContent='TEKRAR DENE · '+attempts+'. DENEME';
+    btn.disabled=true;btn.classList.add('is-mistake');
+   }
+  });
+  choices.append(btn);
+ });
+ practice.append(progress,q,choices,feedback);
+ const viewBar=make('div','grammar-view-switch');
+ viewBar.append(make('span','','Ders görünümü:'));
+ const gridBtn=make('button','active','Ders kartları');gridBtn.type='button';
+ const scrollBtn=make('button','','Yatay görünüm');scrollBtn.type='button';
+ const content=make('div','grammar-layout-grid');
+ [intro,formula,exSection,tip,practice].forEach(el=>content.append(el));
+ const setView=mode=>{content.className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
  gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
- viewBar.append(viewLabel,gridBtn,scrollBtn);
- panel.append(top,content);
+ viewBar.append(gridBtn,scrollBtn);
+ panel.append(top,viewBar,content);
  return panel;
 }
 let selectedGrammarTopic=null;
