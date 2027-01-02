@@ -1,10 +1,10 @@
-/* Derûn Izleri — persistent offline teacher memory */
+/* Derûn Izleri — local teacher answer memory for GitHub Pages */
 (() => {
   "use strict";
   const DB_NAME = "derun-english-teacher-memory";
   const STORE = "answers";
   const MAX_ITEMS = 300;
-  const normalize = value => String(value || "").trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ");
+  const normalize = value => String(value || "").trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ");
   let dbPromise;
   function openDB() {
     if (dbPromise) return dbPromise;
@@ -22,115 +22,99 @@
     });
     return dbPromise;
   }
-  async function get(key) {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, "readonly");
-      const req = tx.objectStore(STORE).get(key);
+  function read(key) {
+    return openDB().then(db => new Promise((resolve, reject) => {
+      const req = db.transaction(STORE, "readonly").objectStore(STORE).get(key);
       req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => reject(req.error);
-    });
+    }));
   }
-  async function put(item) {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
+  function write(item) {
+    return openDB().then(db => new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
       tx.objectStore(STORE).put(item);
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
-    });
+    }));
   }
-  async function count() {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
-      const req = db.transaction(STORE, "readonly").objectStore(STORE).count();
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
+  function trim() {
+    return openDB().then(db => new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      const store = tx.objectStore(STORE);
+      const req = store.getAll();
+      req.onsuccess = () => {
+        const rows = req.result.sort((a, b) => b.updatedAt - a.updatedAt);
+        rows.slice(MAX_ITEMS).forEach(item => store.delete(item.key));
+      };
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    }));
   }
-  const keyFor = (question, direction) => direction + "::" + normalize(question);
-  function status(text, kind) {
+  function status(message, state) {
     let el = document.getElementById("teacherMemoryStatus");
     if (!el) {
       el = document.createElement("p");
       el.id = "teacherMemoryStatus";
       el.className = "small muted";
       el.setAttribute("aria-live", "polite");
-      const answer = document.getElementById("teacherAnswer");
-      if (answer) answer.insertAdjacentElement("afterend", el);
+      document.getElementById("teacherAnswer")?.insertAdjacentElement("afterend", el);
     }
-    el.textContent = text;
-    el.dataset.state = kind || "info";
+    if (el) {
+      el.textContent = message;
+      el.dataset.state = state || "info";
+    }
   }
-  function render(answer, label) {
-    const host = document.getElementById("teacherAnswer");
-    if (!host) return;
-    const box = document.createElement("div");
-    host.classList.remove("hidden");
-    box.className = "card";
-    const heading = document.createElement("h3");
-    heading.textContent = label;
-    const content = document.createElement("div");
-    content.style.whiteSpace = "pre-wrap";
-    content.textContent = answer;
-    box.append(heading, content);
-    host.replaceChildren(box);
+  function cacheKey(question, direction) {
+    return (direction || "auto") + "::" + normalize(question);
   }
-  const conversation = [];
   async function init() {
     try {
-      const total = await count();
-      status("Çevrim dışı öğretmen hafızası hazır · " + total + " kayıtlı açıklama.", "ready");
+      const db = await openDB();
+      const req = db.transaction(STORE, "readonly").objectStore(STORE).count();
+      req.onsuccess = () => status("Yerel öğretmen hafızası hazır · " + req.result + " açıklama kayıtlı.", "ready");
     } catch (_) {
-      status("Bu tarayıcı kalıcı hafızayı desteklemiyor; çevrim dışı kayıt kullanılamayabilir.", "warning");
+      status("Bu tarayıcı yerel hafızayı desteklemiyor; açıklamalar oturum boyunca kullanılabilir.", "warning");
     }
   }
+  // The app's own local teacher handles the click first. This listener then saves
+  // the rendered lesson, or restores an exact cached lesson when offline.
   document.addEventListener("click", async event => {
     const button = event.target.closest("#askLocalTeacher");
     if (!button) return;
-    const questionEl = document.getElementById("teacherQuestion");
-    const directionEl = document.getElementById("teacherDirection");
-    const question = String(questionEl?.value || "").trim();
-    const direction = directionEl?.value || "auto";
+    const question = document.getElementById("teacherQuestion")?.value?.trim() || "";
+    const direction = document.getElementById("teacherDirection")?.value || "auto";
     if (!question) return;
-    const key = keyFor(question, direction);
+    const host = document.getElementById("teacherAnswer");
+    const key = cacheKey(question, direction);
     if (!navigator.onLine) {
       try {
-        const cached = await get(key);
-        if (cached) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-          render(cached.answer, "Öğretmeninin kayıtlı açıklaması");
-          status("İnternet yok · Bu soru daha önce yanıtlanmış ve cihazına kaydedilmiş.", "offline");
-        } else {
-          status("İnternet yok · Kayıtlı tam yanıt bulunamadı. Yerel sözlük ve ders içerikleri kullanılacak.", "offline");
+        const saved = await read(key);
+        if (saved && host) {
+          host.classList.remove("hidden");
+          host.innerHTML = saved.html;
+          status("İnternet yok · Bu soru için cihazında kayıtlı öğretmen açıklaması açıldı.", "offline");
+          return;
         }
-      } catch (_) { status("Çevrim dışı hafızaya erişilemedi; yerel dersler kullanılacak.", "warning"); }
+        status("İnternet yok · Kayıtlı açıklama bulunamadı; yerel öğretmen yanıtı gösteriliyor.", "offline");
+      } catch (_) {
+        status("Yerel hafızaya erişilemedi; yerel öğretmen yanıtı gösteriliyor.", "warning");
+      }
       return;
     }
-    status("Yapay zekâ öğretmenin yanıt hazırlıyor…", "loading");
-    try {
-      const response = await fetch("/api/teacher", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, direction, history: conversation.slice(-8) })
-      });
-      const data = await response.json();
-      if (!response.ok || !data.answer) throw new Error(data.error || "Öğretmen servisi şu anda kullanılamıyor.");
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      render(data.answer, "Kişisel öğretmeninin yanıtı");
-      conversation.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
-      const item = { key, question, direction, answer: data.answer, model: data.model || "", updatedAt: Date.now(), source: "ai" };
-      await put(item);
-      const total = await count();
-      status("Yapay zekâ yanıtı cihazına kaydedildi · Çevrim dışı hafızada " + total + " açıklama var.", "saved");
-    } catch (error) {
-      status("Çevrim içi öğretmen şu anda kullanılamıyor. Yerel öğretmen devreye giriyor. " + error.message, "fallback");
-    }
-  }, true);
-  window.addEventListener("online", () => status("İnternet bağlantısı var · Yapay zekâ öğretmeni kullanılabilir.", "online"));
-  window.addEventListener("offline", () => status("Çevrim dışısın · Kayıtlı öğretmen hafızası ve yerel dersler kullanılacak.", "offline"));
+    // Target click handler runs before this bubbling listener.
+    queueMicrotask(async () => {
+      if (!host || !host.innerHTML.trim()) return;
+      try {
+        await write({ key, question, direction, html: host.innerHTML, updatedAt: Date.now(), source: "local" });
+        await trim();
+        status("Yerel öğretmen açıklaması bu cihaza kaydedildi.", "saved");
+      } catch (_) {
+        status("Öğretmen yanıtı gösterildi; cihaz hafızasına kaydedilemedi.", "warning");
+      }
+    });
+  });
+  window.addEventListener("online", () => status("Bağlantı var · GitHub üzerindeki yerel öğretmen çalışıyor.", "online"));
+  window.addEventListener("offline", () => status("Çevrim dışısın · Yerel öğretmen ve kayıtlı açıklamalar kullanılacak.", "offline"));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
