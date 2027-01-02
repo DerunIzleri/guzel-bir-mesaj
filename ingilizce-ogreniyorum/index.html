@@ -2380,7 +2380,7 @@ answer.addEventListener('click',e=>{
   field.disabled=true;
   $('checkTeacherPractice').disabled=true;
  }else if(expected.result){
-  feedback.innerHTML='<b>HENÜZ DEĞİL.</b> Cevabını yeniden dene. <br><span class="small">İpucu: Yukarıdaki açıklamadaki temel karşılığı ve kelime sırasını kontrol et. Büyük/küçük harf ve noktalama önemli değil.</span>';
+  feedback.innerHTML='<b>YANLIŞ, TEKRAR DENE.</b> <br><span class="small">İpucu: Yukarıdaki açıklamadaki temel karşılığı ve kelime sırasını kontrol et. Büyük/küçük harf ve noktalama önemli değil.</span>';
  }else{
   feedback.textContent='Bu serbest cümleyi çevrimdışı sistem güvenilir biçimde puanlayamıyor. Yanlış değerlendirmemek için doğru/yanlış demiyorum. Cümleni ve hedef yapıyı birlikte inceleyebiliriz.';
  }
