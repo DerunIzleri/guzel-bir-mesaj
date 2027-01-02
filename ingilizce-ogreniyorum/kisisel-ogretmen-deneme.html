@@ -36,7 +36,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
-import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge} from "./teacher-engine.js?v=20270102-5";
+import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge} from "./teacher-engine.js?v=20270102-6";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
@@ -83,12 +83,12 @@ $("send").addEventListener("click",async()=>{
   if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
   const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Sorunun gerçek amacını belirle. Asla birim veri veya yapmış gibi anlamsız dolgu açıklamalar yazma. Her kelimenin cümledeki dilbilgisel görevini doğru adlandır; emin değilsen uydurma. Cümle çözümlemesinde özne, yüklem, nesne, sıfat, isim, belirleyici ve edat öbeği ayrımını doğru yap. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Kullanıcı önceki cevaba bağlı bir takip sorusu sorarsa yalnızca yeni talebi cevapla; önceki cevabı tekrar etme ve aynı örneğe takılı kalma. Kullanıcı birkaç kelime veya örnek isterse birbirinden farklı 3-5 yaygın kelime seç; her biri için kısa İngilizce cümle ve Türkçe anlam ver, kelimelerin bağlama göre değişen görevini açıkla. Kullanıcı “birkaç kelimeyle açıkla” derse birkaç kelimelik kısa bir özet ver, uzun paragraf yazma. Önceki mesajları yalnızca bağlam için kullan; son kullanıcı mesajının istediği işlemi mutlaka yerine getir. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
   conversation.push({role:"user",content:q});
-  const messages=[system,...conversation.slice(-4)];
   out.textContent="";
-  const qualityRule="ÇIKTI KALİTE KURALLARI: Yalnızca Türkçe açıklama ve İngilizce örnek kullan. Japonca, Çince veya başka yabancı alfabe kullanma. Kullanıcının istediği her kelimeyi ayrı başlıkta ele al; hiçbirini atlama. Her kelime için doğru ve doğal bir İngilizce örnek ile Türkçe çevirisini ver. Anlamları karıştırma, aynı cümleyi tekrar etme. Emin olmadığın bilgi uydurma. Sonunda farkları kısa ve doğru biçimde özetle.";
+  const qualityRule=" ÇIKTI KALİTE KURALLARI: Yalnızca Türkçe açıklama ve İngilizce örnek kullan. Japonca, Çince veya başka yabancı alfabe kullanma. Kullanıcının istediği her kelimeyi ayrı başlıkta ele al; hiçbirini atlama. Her kelime için doğru ve doğal bir İngilizce örnek ile Türkçe çevirisini ver. Anlamları karıştırma, aynı cümleyi tekrar etme. Emin olmadığın bilgi uydurma. Sonunda farkları kısa ve doğru biçimde özetle.";
   const generate=async(extra="")=>{
    let answer="";
-   const stream=await engine.chat.completions.create({messages:[...messages,{role:"system",content:qualityRule+extra}],temperature:0.1,max_tokens:420,stream:true});
+   const messages=[{role:"system",content:system.content+qualityRule+extra},...conversation.slice(-4)];
+   const stream=await engine.chat.completions.create({messages,temperature:0.1,max_tokens:420,stream:true});
    for await (const chunk of stream){const part=chunk.choices?.[0]?.delta?.content||"";if(part)answer+=part;}
    return answer.trim();
   };
