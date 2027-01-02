@@ -66,6 +66,7 @@
     const host = document.getElementById("teacherAnswer");
     if (!host) return;
     const box = document.createElement("div");
+    host.classList.remove("hidden");
     box.className = "card";
     const heading = document.createElement("h3");
     heading.textContent = label;
@@ -75,6 +76,7 @@
     box.append(heading, content);
     host.replaceChildren(box);
   }
+  const conversation = [];
   async function init() {
     try {
       const total = await count();
@@ -111,13 +113,14 @@
       const response = await fetch("/api/teacher", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, direction })
+        body: JSON.stringify({ question, direction, history: conversation.slice(-8) })
       });
       const data = await response.json();
       if (!response.ok || !data.answer) throw new Error(data.error || "Öğretmen servisi şu anda kullanılamıyor.");
       event.preventDefault();
       event.stopImmediatePropagation();
       render(data.answer, "Kişisel öğretmeninin yanıtı");
+      conversation.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
       const item = { key, question, direction, answer: data.answer, model: data.model || "", updatedAt: Date.now(), source: "ai" };
       await put(item);
       const total = await count();
