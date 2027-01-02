@@ -282,6 +282,10 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 #openMenu{position:relative;z-index:1002!important;touch-action:manipulation}
 #closeMenu,.drawer-links a,.drawer-grammar-toggle{touch-action:manipulation}
 @media(max-width:600px){.drawer{height:100vh!important;height:100dvh!important;padding:22px 17px!important}}
+/* Drawer katmanları body üzerinde: karartma yalnızca arka plana uygulanır. */
+.drawer-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important}
+.drawer{position:fixed!important;top:0!important;right:0!important;left:auto!important;z-index:2147483001!important;background:#fff!important;opacity:1!important;filter:none!important;transform:translate3d(105%,0,0)!important}
+.drawer-open .drawer{transform:translate3d(0,0,0)!important}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
@@ -2268,6 +2272,10 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
 /* Güvenli menü olayları: mobil dokunma ve gezinme */
 (function(){
  const body=document.body,drawer=document.getElementById('appDrawer');
+ /* Drawer ve backdrop'u wrap stacking context'inden çıkar; panel karartılmasın. */
+ const backdrop=document.getElementById('drawerBackdrop');
+ if(drawer&&drawer.parentElement!==body)body.appendChild(drawer);
+ if(backdrop&&backdrop.parentElement!==body)body.appendChild(backdrop);
  const open=document.getElementById('openMenu'),close=document.getElementById('closeMenu');
  const backdrop=document.getElementById('drawerBackdrop');
  if(!drawer||!open||!close||!backdrop)return;
