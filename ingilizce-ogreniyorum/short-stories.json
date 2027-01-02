@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "4",
+  "version": "5",
   "stories": [
     {
       "id": "the-lost-key",
@@ -80,7 +80,7 @@
         "To be: am / is / are",
         "Present simple",
         "There is / There are",
-        "Prepositions of place"
+        "Yer edatları"
       ]
     },
     {
@@ -168,7 +168,6 @@
       "topics": [
         "Present simple",
         "Past simple",
-        "Comparatives",
         "Gerund / infinitive"
       ]
     },
@@ -257,7 +256,6 @@
       "topics": [
         "Past simple",
         "Past continuous",
-        "Past simple vs present perfect",
         "First conditional"
       ]
     },
@@ -354,7 +352,6 @@
       "topics": [
         "Relative clauses",
         "Passive voice",
-        "Present perfect",
         "Reported speech"
       ]
     },
@@ -550,10 +547,9 @@
         }
       ],
       "topics": [
-        "Modal verbs",
-        "First conditional",
         "Complex passive structures",
-        "Cause and effect"
+        "Advanced modality",
+        "Linkers and discourse markers"
       ]
     },
     {
@@ -636,9 +632,9 @@
       ],
       "topics": [
         "There is / There are",
-        "Prepositions of place",
-        "Imperatives",
-        "Can / could"
+        "Yer edatları",
+        "Teknik talimatlar",
+        "Can / can’t"
       ]
     },
     {
@@ -725,7 +721,6 @@
       ],
       "topics": [
         "Past simple",
-        "Present perfect",
         "Gerund / infinitive",
         "Modal verbs"
       ]
@@ -912,9 +907,9 @@
         }
       ],
       "topics": [
-        "Past simple",
         "Present simple",
-        "To be: am / is / are"
+        "To be: am / is / are",
+        "Yes/No soruları"
       ]
     },
     {
@@ -1145,10 +1140,676 @@
         }
       ],
       "topics": [
-        "Modal verbs",
+        "Advanced modality",
         "Comparatives",
         "Cause and effect",
         "Advanced collocation and idiomatic precision"
+      ]
+    },
+    {
+      "id": "the-missing-notebook",
+      "title": "The Missing Notebook",
+      "level": "A1",
+      "minutes": 2,
+      "summary": "Sınıfta kayıp defterini arayan Lily.",
+      "paragraphs": [
+        {
+          "en": "Lily is in her classroom. Her notebook is not on her desk.",
+          "tr": "Lily sınıfında. Defteri masasının üzerinde değil."
+        },
+        {
+          "en": "She looks in her bag, but it is empty. Her books are under the chair.",
+          "tr": "Çantasına bakıyor ama çanta boş. Kitapları sandalyenin altında."
+        },
+        {
+          "en": "Her friend asks, “Is this your notebook?” Lily says, “Yes, it is!”",
+          "tr": "Arkadaşı, “Bu senin defterin mi?” diye soruyor. Lily, “Evet,” diyor."
+        },
+        {
+          "en": "They smile and start the lesson together.",
+          "tr": "Gülümsüyorlar ve derse birlikte başlıyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "classroom",
+          "meaning": "sınıf"
+        },
+        {
+          "word": "empty",
+          "meaning": "boş"
+        },
+        {
+          "word": "desk",
+          "meaning": "sıra / masa"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where is Lily?",
+          "options": [
+            "At home",
+            "In her classroom",
+            "At the park"
+          ],
+          "answer": 1,
+          "why": "İlk cümlede sınıfta olduğu belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Olumsuz cümle",
+        "Yes/No soruları"
+      ]
+    },
+    {
+      "id": "a-new-pet",
+      "title": "A New Pet",
+      "level": "A1",
+      "minutes": 2,
+      "summary": "Mert'in yeni evcil hayvanı.",
+      "paragraphs": [
+        {
+          "en": "Mert has a small pet. It is a rabbit, and its name is Snowy.",
+          "tr": "Mert'in küçük bir evcil hayvanı var. O bir tavşan ve adı Snowy."
+        },
+        {
+          "en": "Snowy has long ears and soft white fur. Mert gives it a carrot every morning.",
+          "tr": "Snowy'nin uzun kulakları ve yumuşak beyaz tüyleri var. Mert ona her sabah havuç veriyor."
+        },
+        {
+          "en": "There are two toys in its box. The rabbit likes the blue ball.",
+          "tr": "Kutunun içinde iki oyuncak var. Tavşan mavi topu seviyor."
+        },
+        {
+          "en": "Mert says, “Snowy is my best little friend.”",
+          "tr": "Mert, “Snowy benim en iyi küçük arkadaşım,” diyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "rabbit",
+          "meaning": "tavşan"
+        },
+        {
+          "word": "fur",
+          "meaning": "kürk / tüy"
+        },
+        {
+          "word": "carrot",
+          "meaning": "havuç"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What animal is Snowy?",
+          "options": [
+            "A cat",
+            "A rabbit",
+            "A dog"
+          ],
+          "answer": 1,
+          "why": "Hikâyede Snowy'nin tavşan olduğu söyleniyor."
+        }
+      ],
+      "topics": [
+        "Articles: a / an / the",
+        "Çoğul isimler",
+        "There is / There are"
+      ]
+    },
+    {
+      "id": "the-busy-morning",
+      "title": "The Busy Morning",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Okula hazırlanırken yaşanan yoğun bir sabah.",
+      "paragraphs": [
+        {
+          "en": "At seven o’clock, Emma is making breakfast while her brother is looking for his shoes.",
+          "tr": "Saat yedide Emma kahvaltı hazırlıyor, erkek kardeşi ise ayakkabılarını arıyor."
+        },
+        {
+          "en": "Their mother is talking on the phone, and the dog is waiting by the door.",
+          "tr": "Anneleri telefonda konuşuyor, köpek de kapının yanında bekliyor."
+        },
+        {
+          "en": "Emma usually eats toast, but today she is making eggs.",
+          "tr": "Emma genellikle tost yer ama bugün yumurta yapıyor."
+        },
+        {
+          "en": "When the bus arrives, everyone is ready.",
+          "tr": "Otobüs geldiğinde herkes hazır oluyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "breakfast",
+          "meaning": "kahvaltı"
+        },
+        {
+          "word": "usually",
+          "meaning": "genellikle"
+        },
+        {
+          "word": "arrive",
+          "meaning": "varmak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is Emma making today?",
+          "options": [
+            "Toast",
+            "Eggs",
+            "A cake"
+          ],
+          "answer": 1,
+          "why": "Emma bugün yumurta hazırlıyor."
+        }
+      ],
+      "topics": [
+        "Present continuous",
+        "Present simple"
+      ]
+    },
+    {
+      "id": "the-weekend-plan",
+      "title": "The Weekend Plan",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "İki arkadaşın hafta sonu planı.",
+      "paragraphs": [
+        {
+          "en": "Nina is going to visit her cousin on Saturday.",
+          "tr": "Nina cumartesi kuzenini ziyaret edecek."
+        },
+        {
+          "en": "Her friend Leo will join them if he finishes his work early.",
+          "tr": "Arkadaşı Leo işini erken bitirirse onlara katılacak."
+        },
+        {
+          "en": "They are going to take a train and spend the day by the sea.",
+          "tr": "Trene binip günü deniz kenarında geçirmeyi planlıyorlar."
+        },
+        {
+          "en": "Leo thinks the weather will be sunny, so he will bring his camera.",
+          "tr": "Leo havanın güneşli olacağını düşünüyor, bu yüzden fotoğraf makinesini getirecek."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cousin",
+          "meaning": "kuzen"
+        },
+        {
+          "word": "join",
+          "meaning": "katılmak"
+        },
+        {
+          "word": "by the sea",
+          "meaning": "deniz kenarında"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How will they travel?",
+          "options": [
+            "By train",
+            "By bus",
+            "By car"
+          ],
+          "answer": 0,
+          "why": "Trenle yolculuk yapmayı planlıyorlar."
+        }
+      ],
+      "topics": [
+        "Future: will / going to",
+        "First conditional"
+      ]
+    },
+    {
+      "id": "the-community-lunch",
+      "title": "The Community Lunch",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Mahallede düzenlenen ortak öğle yemeği.",
+      "paragraphs": [
+        {
+          "en": "The community is preparing lunch for fifty people.",
+          "tr": "Mahalle halkı elli kişi için öğle yemeği hazırlıyor."
+        },
+        {
+          "en": "There are many apples on the table, but there is not much milk in the fridge.",
+          "tr": "Masada çok sayıda elma var ama buzdolabında fazla süt yok."
+        },
+        {
+          "en": "Some volunteers are making soup, and others are cutting vegetables.",
+          "tr": "Bazı gönüllüler çorba yapıyor, diğerleri sebze doğruyor."
+        },
+        {
+          "en": "They hope everyone will have enough food.",
+          "tr": "Herkesin yeterince yiyeceği olmasını umuyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "community",
+          "meaning": "topluluk / mahalle"
+        },
+        {
+          "word": "volunteer",
+          "meaning": "gönüllü"
+        },
+        {
+          "word": "enough",
+          "meaning": "yeterli"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How many people is lunch for?",
+          "options": [
+            "Fifteen",
+            "Fifty",
+            "Five"
+          ],
+          "answer": 1,
+          "why": "İlk cümlede elli kişi için hazırlandığı yazıyor."
+        }
+      ],
+      "topics": [
+        "Countable / uncountable",
+        "Some / any"
+      ]
+    },
+    {
+      "id": "the-first-day-at-work",
+      "title": "The First Day at Work",
+      "level": "B1",
+      "minutes": 4,
+      "summary": "Yeni işinde ilk gününü tamamlayan Sara.",
+      "paragraphs": [
+        {
+          "en": "Sara has worked at the design studio for three weeks, but today is her first day leading a project.",
+          "tr": "Sara üç haftadır tasarım stüdyosunda çalışıyor ancak bugün bir projeye liderlik ettiği ilk gün."
+        },
+        {
+          "en": "She has already spoken to the client and has prepared a clear schedule.",
+          "tr": "Müşteriyle şimdiden konuştu ve açık bir program hazırladı."
+        },
+        {
+          "en": "Last year, she worked as an assistant and learned how to organise tasks.",
+          "tr": "Geçen yıl asistan olarak çalıştı ve görevleri düzenlemeyi öğrendi."
+        },
+        {
+          "en": "By the end of the meeting, the team has agreed on the next steps.",
+          "tr": "Toplantının sonunda ekip sonraki adımlar üzerinde anlaşmış durumda."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "studio",
+          "meaning": "stüdyo"
+        },
+        {
+          "word": "lead",
+          "meaning": "liderlik etmek"
+        },
+        {
+          "word": "schedule",
+          "meaning": "program"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How long has Sara worked at the studio?",
+          "options": [
+            "Three weeks",
+            "Three years",
+            "One day"
+          ],
+          "answer": 0,
+          "why": "İlk cümlede üç haftadır çalıştığı belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Present perfect",
+        "Present perfect vs past simple"
+      ]
+    },
+    {
+      "id": "if-the-power-goes-out",
+      "title": "If the Power Goes Out",
+      "level": "B1",
+      "minutes": 4,
+      "summary": "Elektrik kesintisine karşı hazırlık yapan aile.",
+      "paragraphs": [
+        {
+          "en": "The weather forecast says that a storm may reach the town tonight.",
+          "tr": "Hava tahmini bu gece kasabaya fırtına ulaşabileceğini söylüyor."
+        },
+        {
+          "en": "If the power goes out, we will use the battery lanterns,” Dad says.",
+          "tr": "Babam, “Elektrik kesilirse pilli fenerleri kullanacağız,” diyor."
+        },
+        {
+          "en": "Mina is checking the emergency kit while her brother is charging the phones.",
+          "tr": "Mina acil durum çantasını kontrol ediyor, erkek kardeşi telefonları şarj ediyor."
+        },
+        {
+          "en": "They know that preparing early can make a difficult night safer.",
+          "tr": "Erken hazırlanmanın zor bir geceyi daha güvenli hâle getirebileceğini biliyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "forecast",
+          "meaning": "tahmin"
+        },
+        {
+          "word": "power goes out",
+          "meaning": "elektrik kesilir"
+        },
+        {
+          "word": "emergency kit",
+          "meaning": "acil durum çantası"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What will they use if the power goes out?",
+          "options": [
+            "Candles only",
+            "Battery lanterns",
+            "A television"
+          ],
+          "answer": 1,
+          "why": "Baba elektrik kesilirse pilli fenerleri kullanacaklarını söylüyor."
+        }
+      ],
+      "topics": [
+        "First conditional",
+        "Modal verbs",
+        "Past continuous"
+      ]
+    },
+    {
+      "id": "the-old-photograph",
+      "title": "The Old Photograph",
+      "level": "B2",
+      "minutes": 4,
+      "summary": "Eski bir fotoğrafın ortaya çıkardığı aile hikâyesi.",
+      "paragraphs": [
+        {
+          "en": "The photograph was found inside a book that had belonged to my grandfather.",
+          "tr": "Fotoğraf, büyükbabama ait olmuş bir kitabın içinde bulundu."
+        },
+        {
+          "en": "It showed a small station that had been closed many years earlier.",
+          "tr": "Yıllar önce kapatılmış küçük bir istasyonu gösteriyordu."
+        },
+        {
+          "en": "My aunt said that the station had once been the centre of village life.",
+          "tr": "Teyzem istasyonun bir zamanlar köy yaşamının merkezi olduğunu söyledi."
+        },
+        {
+          "en": "The building has since been restored, and it is now used as a local library.",
+          "tr": "Bina o zamandan beri restore edildi ve şimdi yerel kütüphane olarak kullanılıyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "belong to",
+          "meaning": "ait olmak"
+        },
+        {
+          "word": "restore",
+          "meaning": "restore etmek / yenilemek"
+        },
+        {
+          "word": "station",
+          "meaning": "istasyon"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the building used for now?",
+          "options": [
+            "A school",
+            "A local library",
+            "A hotel"
+          ],
+          "answer": 1,
+          "why": "Son cümlede yerel kütüphane olarak kullanıldığı belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Passive voice",
+        "Reported speech",
+        "Past perfect"
+      ]
+    },
+    {
+      "id": "a-different-decision",
+      "title": "A Different Decision",
+      "level": "B2",
+      "minutes": 4,
+      "summary": "Geçmişte alınmayan bir karar üzerine düşünceler.",
+      "paragraphs": [
+        {
+          "en": "If I had accepted the offer, I would be working abroad now.",
+          "tr": "Teklifi kabul etmiş olsaydım, şimdi yurt dışında çalışıyor olurdum."
+        },
+        {
+          "en": "At the time, I thought staying close to my family was more important.",
+          "tr": "O zamanlar aileme yakın kalmanın daha önemli olduğunu düşünüyordum."
+        },
+        {
+          "en": "If I had known how quickly the company would grow, I might have chosen differently.",
+          "tr": "Şirketin ne kadar hızlı büyüyeceğini bilseydim, farklı bir seçim yapmış olabilirdim."
+        },
+        {
+          "en": "Still, I do not regret the experience I gained at home.",
+          "tr": "Yine de kendi ülkemde edindiğim deneyimden pişman değilim."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "accept an offer",
+          "meaning": "teklifi kabul etmek"
+        },
+        {
+          "word": "abroad",
+          "meaning": "yurt dışında"
+        },
+        {
+          "word": "regret",
+          "meaning": "pişman olmak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did the speaker stay?",
+          "options": [
+            "To study",
+            "To stay close to family",
+            "To travel"
+          ],
+          "answer": 1,
+          "why": "Ailesine yakın kalmayı daha önemli bulmuş."
+        }
+      ],
+      "topics": [
+        "Mixed conditionals",
+        "Third conditional"
+      ]
+    },
+    {
+      "id": "the-unexpected-message",
+      "title": "The Unexpected Message",
+      "level": "C1",
+      "minutes": 4,
+      "summary": "Beklenmedik bir mesajın ardından yapılan açıklama.",
+      "paragraphs": [
+        {
+          "en": "Rarely had the team received such an unclear instruction.",
+          "tr": "Ekip bu kadar belirsiz bir talimatı nadiren almıştı."
+        },
+        {
+          "en": "Only after the manager called did they understand the change.",
+          "tr": "Değişikliği ancak yönetici aradıktan sonra anladılar."
+        },
+        {
+          "en": "What concerned them most was the lack of a clear deadline.",
+          "tr": "Onları en çok endişelendiren şey açık bir son tarihin olmamasıydı."
+        },
+        {
+          "en": "The manager explained that the original message had been sent before the final decision.",
+          "tr": "Yönetici, ilk mesajın nihai karardan önce gönderilmiş olduğunu açıkladı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "unclear",
+          "meaning": "belirsiz"
+        },
+        {
+          "word": "deadline",
+          "meaning": "son tarih"
+        },
+        {
+          "word": "original",
+          "meaning": "ilk / orijinal"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What concerned the team most?",
+          "options": [
+            "The budget",
+            "The lack of a clear deadline",
+            "The office location"
+          ],
+          "answer": 1,
+          "why": "Üçüncü cümle bunu açıkça söylüyor."
+        }
+      ],
+      "topics": [
+        "Inversion",
+        "Cleft sentences",
+        "Reported speech"
+      ]
+    },
+    {
+      "id": "what-the-records-reveal",
+      "title": "What the Records Reveal",
+      "level": "C1",
+      "minutes": 5,
+      "summary": "Belgeler incelendiğinde ortaya çıkan gerçekler.",
+      "paragraphs": [
+        {
+          "en": "Having reviewed the records, the auditors identified several inconsistencies.",
+          "tr": "Kayıtları incelemiş olan denetçiler birkaç tutarsızlık belirledi."
+        },
+        {
+          "en": "The figures, which had previously been treated as reliable, were found to contain gaps.",
+          "tr": "Daha önce güvenilir kabul edilen rakamların eksikler içerdiği tespit edildi."
+        },
+        {
+          "en": "Rather than blaming individual staff, the report focused on procedures that had not been clearly documented.",
+          "tr": "Rapor, çalışanları suçlamak yerine açıkça belgelenmemiş süreçlere odaklandı."
+        },
+        {
+          "en": "The findings prompted a review of the system and its underlying assumptions.",
+          "tr": "Bulgular sistemin ve temel varsayımlarının gözden geçirilmesini sağladı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "auditor",
+          "meaning": "denetçi"
+        },
+        {
+          "word": "inconsistency",
+          "meaning": "tutarsızlık"
+        },
+        {
+          "word": "underlying",
+          "meaning": "temel / altında yatan"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What did the report focus on?",
+          "options": [
+            "Individual blame",
+            "Undocumented procedures",
+            "Office design"
+          ],
+          "answer": 1,
+          "why": "Rapor açıkça belgelenmemiş süreçlere odaklandı."
+        }
+      ],
+      "topics": [
+        "Participle clauses",
+        "Relative clauses",
+        "Passive voice"
+      ]
+    },
+    {
+      "id": "the-assumption-test",
+      "title": "The Assumption Test",
+      "level": "C2",
+      "minutes": 5,
+      "summary": "Bir araştırmacının kanıtları değerlendirirken yaptığı çıkarımlar.",
+      "paragraphs": [
+        {
+          "en": "The results must have been interpreted too confidently, given the limited sample.",
+          "tr": "Sınırlı örneklem dikkate alındığında sonuçlar gereğinden fazla güvenle yorumlanmış olmalı."
+        },
+        {
+          "en": "The missing data might have altered the conclusion, although it cannot have explained every discrepancy.",
+          "tr": "Eksik veriler sonucu değiştirmiş olabilir; ancak her tutarsızlığı açıklamış olamaz."
+        },
+        {
+          "en": "A more cautious account would distinguish what is known from what is merely plausible.",
+          "tr": "Daha temkinli bir açıklama, bilinenlerle yalnızca makul görünenleri birbirinden ayırırdı."
+        },
+        {
+          "en": "The panel therefore recommended that the claims be tested against independent evidence.",
+          "tr": "Bu nedenle kurul, iddiaların bağımsız kanıtlarla sınanmasını önerdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "sample",
+          "meaning": "örneklem"
+        },
+        {
+          "word": "discrepancy",
+          "meaning": "tutarsızlık / farklılık"
+        },
+        {
+          "word": "plausible",
+          "meaning": "makul / akla yatkın"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why was a cautious interpretation needed?",
+          "options": [
+            "The sample was limited",
+            "The report was too short",
+            "The topic was simple"
+          ],
+          "answer": 0,
+          "why": "İlk cümlede örneklemin sınırlı olduğu belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Advanced modality",
+        "Complex passive structures",
+        "Ellipsis and substitution"
       ]
     }
   ]
