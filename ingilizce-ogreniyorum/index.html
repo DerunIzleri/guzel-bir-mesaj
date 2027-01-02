@@ -2107,7 +2107,7 @@ function bilingualGrammarFoundation(){
 
 function explainSwimUsage(raw){
  const t=norm(raw).toLocaleLowerCase('tr-TR');
- if(!(/\\bswim\\b/.test(t)||t.includes('yüzme'))||!/(kaç|how many|örnek|example|kullanıl|usage|anlam)/i.test(t))return null;
+ if(!(/\bswim\b/.test(t)||t.includes('yüzme'))||!/(kaç|how many|örnek|example|kullanıl|usage|anlam)/i.test(t))return null;
  return '<p><b>Önce önemli bir düzeltme:</b> “Swim” kelimesinin tam olarak 17 kullanım yeri yoktur. Bir kelimenin kullanım sayısı sabit değildir; cümleye ve bağlama göre farklı görev ve anlamlarda kullanılabilir.</p>'+
  '<div class="card"><h3>Swim kelimesinin temel kullanımları</h3>'+
  '<p><b>1. Fiil – yüzmek</b><br><i>I swim every morning.</i> → Her sabah yüzerim.</p>'+
