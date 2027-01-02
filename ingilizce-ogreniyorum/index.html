@@ -787,7 +787,7 @@ function openLesson(x){
  const formula=make('div','grammar-formula');formula.append(make('span','','CÜMLE KALIBI'),make('strong','',g.form));
  const mapSection=make('div','grammar-visual-map');
  mapSection.append(make('div','grammar-visual-heading','KONU HARİTASI'),make('p','grammar-visual-caption','Bu yapının parçalarını bir arada gör.'));
- const mapParts=(g.form||x[2]).split(/\\s*(?:\\+|·|\\|)\\s*/).map(v=>v.trim()).filter(Boolean);
+ const mapParts=(g.form||x[2]).split(/\s*(?:\+|·|\|)\s*/).map(v=>v.trim()).filter(Boolean);
  const mapTrack=make('div','grammar-visual-track');
  mapParts.forEach((part,i)=>{const chip=make('div','grammar-visual-chip');chip.append(make('span','grammar-visual-index',String(i+1).padStart(2,'0')),make('strong','',part));mapTrack.append(chip);if(i<mapParts.length-1)mapTrack.append(make('span','grammar-visual-arrow','›'));});
  mapSection.append(mapTrack);
