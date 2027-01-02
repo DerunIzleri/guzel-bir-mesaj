@@ -2068,7 +2068,7 @@ function translate(raw,direction){
 function explain(raw){
  const chosen=mode.value==='auto'?detectDirection(raw):mode.value;
  const topic=matchTopic(raw),translated=translate(raw,chosen);
- let out='<p><b>Çalışma yönü:</b> '+(chosen==='tr-en'?'Türkçe → İngilizce':'İngilizce → Türkçe')+' · <b>Seviye:</b> '+level+'</p>';
+ let out='<p><b>Çalışma yönü:</b> '+(chosen==='tr-en'?'Türkçe → İngilizce':'İngilizce → Türkçe')+'</p>';
  if(translated.result){
   out+='<div class="card"><b>'+(chosen==='tr-en'?'İngilizce karşılığı':'Türkçe karşılığı')+'</b><p class="english">'+escapeTeacher(translated.result)+'</p><p class="small muted">'+escapeTeacher(translated.note)+'</p></div>';
  }else out+='<div class="notice"><b>Çeviri durumu:</b> '+escapeTeacher(translated.note)+'</div>';
