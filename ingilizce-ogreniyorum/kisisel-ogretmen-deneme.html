@@ -78,9 +78,14 @@ $("send").addEventListener("click",async()=>{
   if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
   const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Sorunun gerçek amacını belirle. Asla birim veri veya yapmış gibi anlamsız dolgu açıklamalar yazma. Her kelimenin cümledeki dilbilgisel görevini doğru adlandır; emin değilsen uydurma. Cümle çözümlemesinde özne, yüklem, nesne, sıfat, isim, belirleyici ve edat öbeği ayrımını doğru yap. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
   conversation.push({role:"user",content:q});
-  const messages=[system,...conversation.slice(-8)];
-  const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
-  out.textContent=result.choices?.[0]?.message?.content||"Yanıt üretilemedi.";
+  const messages=[system,...conversation.slice(-4)];
+  out.textContent="";
+  const stream=await engine.chat.completions.create({messages,temperature:0.2,max_tokens:320,stream:true});
+  for await (const chunk of stream){
+   const part=chunk.choices?.[0]?.delta?.content||"";
+   if(part)out.textContent+=part;
+  }
+  if(!out.textContent.trim())out.textContent="Yanıt üretilemedi.";
   conversation.push({role:"assistant",content:out.textContent});
   if(wasExercise){progress.attempts++;const low=out.textContent.toLocaleLowerCase("tr-TR");if(low.includes("henüz değil"))progress.needsReview++;const topic=conversation.slice(-3).find(x=>x.role==="assistant")?.content?.slice(0,70)||"Genel pratik";progress.topics[topic]=(progress.topics[topic]||0)+1;saveProgress();}awaitingExercise=true;
  }catch(e){out.textContent="Yanıt alınamadı: "+(e.message||e);}
