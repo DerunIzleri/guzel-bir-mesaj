@@ -36,7 +36,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
-import {teach,explainSentenceStructure,translateTurkish,explainPreposition} from "./teacher-engine.js?v=20270102-4";
+import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge} from "./teacher-engine.js?v=20270102-5";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
@@ -69,13 +69,13 @@ $("send").addEventListener("click",async()=>{
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
  try{
   const wasExercise=awaitingExercise;
-  const wantsStructure=/cümle(nin)? yapısını açıkla|cümle yapısı(nı)? açıkla|sentence structure/i.test(q);
+  const analysis=analyzeTeacherQuestion(q);
+  const wantsStructure=analysis.intent==="sentence_analysis";
   if(wantsStructure){const previous=[...conversation].reverse().find(x=>x.role==="assistant"&&/[A-Za-z].*[.!?]/.test(x.content));const match=previous?.content.match(/(?:There is|There are)[^\n.!?]*[.!?]/i);const structured=explainSentenceStructure(match?.[0]||"");if(structured){out.textContent=structured;conversation.push({role:"user",content:q},{role:"assistant",content:structured});awaitingExercise=true;return;}}
-  const prepQuery=q.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[?!.]/g," ").replace(/\s+/g," ").trim();
-  const prepMatch=prepQuery.match(/^(under|underneath|below|beneath|on|onto|in|inside|above|over|at|between|among|behind|in front of|beside|next to)\b/);
-  const prepIntent=!!prepMatch && (prepQuery===prepMatch[1] || /\b(kelime|kelimesi|nasil|nerede|nerelerde|kullanilir|kullanim|anlami|demek|anlama|gelir|durumlarda|ornek|acikla|farki|arasindaki)\b/.test(prepQuery));
-  const prepAnswer=prepIntent?explainPreposition(prepMatch[1]):null;
-  if(prepAnswer){out.textContent=prepAnswer;conversation.push({role:"user",content:q},{role:"assistant",content:prepAnswer});awaitingExercise=true;return;}
+  const knowledge=retrieveTeacherKnowledge(q);
+  if(knowledge.answer && (analysis.intent==="grammar"||analysis.intent==="usage"||analysis.intent==="meaning"||analysis.intent==="examples"||analysis.intent==="comparison")){
+   out.textContent=knowledge.answer;conversation.push({role:"user",content:q},{role:"assistant",content:knowledge.answer});awaitingExercise=true;return;
+  }
   const translation=translateTurkish(q);
   if(translation){out.textContent=translation;conversation.push({role:"user",content:q},{role:"assistant",content:translation});awaitingExercise=true;return;}
   if(/ingilizce(ye)? (nasıl|ne) (yazılır|denir|söylenir|çevir)/i.test(q)){const safe="Bu cümleyi mevcut doğrulanmış kalıplarla güvenilir biçimde çeviremedim. Yanlış bir cevap vermek yerine cümleyi biraz daha açık yazmanı isteyeceğim. Örneğin: “Kazağın üzerinde kırmızı kurdele var.”";out.textContent=safe;conversation.push({role:"user",content:q},{role:"assistant",content:safe});return;}
