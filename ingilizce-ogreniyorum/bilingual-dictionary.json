@@ -1,8 +1,8 @@
 {
   "title": "İngilizce–Türkçe Çekirdek Sözlük",
-  "version": "65",
+  "version": 66,
   "status": "curated-core",
-  "entryCount": 1157,
+  "entryCount": 1168,
   "policy": "Bu dosyadaki anlam ve örnekler editoryal olarak hazırlanmış çekirdek sözlüktür. 9.000 kelimelik frekans listesiyle aynı şey değildir. Çok anlamlı kelimelerde bağlam kontrol edilmelidir.",
   "entries": [
     {
@@ -14246,10 +14246,15 @@
       "usage": "Bir şeyi çalışır ve iyi durumda tutmak için yapılan bakım."
     }
   ],
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "changeLog": [
     "v63: 21 yeni, yinelenmeyen kelime; Türkçe anlam, örnek cümle ve kullanım notları eklendi.",
-    "v65: 18 doğrulanmış kelime ailesi ve ilişkili biçimleri eklendi; yeni kelime sayısı olarak sayılmadı."
+    "v65: 18 doğrulanmış kelime ailesi ve ilişkili biçimleri eklendi; yeni kelime sayısı olarak sayılmadı.",
+    {
+      "version": 66,
+      "date": "2027-01-02",
+      "note": "Sözlük kayıt sayacı gerçek kayıt sayısıyla eşitlendi."
+    }
   ],
   "changelog": [
     {
