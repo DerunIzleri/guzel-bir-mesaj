@@ -2652,17 +2652,24 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
  const root=document.getElementById('roadmap');if(!root)return;
  const levels=['A1','A2','B1','B2','C1','C2'];
  const names=['Temel ifadeler ve tanışma','Günlük işler ve geçmiş','Deneyimler ve fikirler','Akıcı ve ayrıntılı iletişim','Esnek, etkili ve akademik dil','İnce anlam ve ileri ustalık'];
- let saved={};try{saved=JSON.parse(localStorage.getItem('ingilizce-ogreniyorum-teacher-v1')||'{}')||{}}catch(e){}
- const level=levels.includes(saved.level)?saved.level:'A1',idx=levels.indexOf(level),done=Math.max(0,Number(saved.done)||0);
- document.getElementById('roadmapLevel').textContent=level;
- document.getElementById('roadmapLevelText').textContent=names[idx];
- document.getElementById('roadmapDone').textContent=done;
- root.querySelectorAll('.roadmap-step').forEach((card,i)=>{
-  const state=card.querySelector('.roadmap-state');
-  if(i===idx){card.classList.add('is-current');state.textContent='Başlangıç seviyen';}
-  else if(i<idx){card.classList.add('is-before');state.textContent='Önceki basamak';}
-  else state.textContent=i===idx+1?'Sonraki hedef':'İleride';
- });
- document.getElementById('roadmapNext').textContent=idx<5?level+' seviyesindeki temel konuları çalış; ardından '+levels[idx+1]+' seviyesine geçiş hedefini belirle.':'C2 seviyesindeki ileri kullanım, doğal anlatım ve ince anlam farklarına odaklan.';
-})();
+ function render(){
+  let saved={};try{saved=JSON.parse(localStorage.getItem('ingilizce-ogreniyorum-learning-core-v1')||'{}')||{}}catch(e){}
+  const level=levels.includes(saved.adaptiveLevel)?saved.adaptiveLevel:(levels.includes(saved.targetLevel)?saved.targetLevel:'A1');
+  const idx=levels.indexOf(level),daily=saved.daily&&typeof saved.daily==='object'?saved.daily:{};
+  const done=Object.keys(daily).filter(date=>daily[date]&&Number(daily[date].attempts)>0).length;
+  document.getElementById('roadmapLevel').textContent=level;
+  document.getElementById('roadmapLevelText').textContent=names[idx];
+  document.getElementById('roadmapDone').textContent=done;
+  root.querySelectorAll('.roadmap-step').forEach((card,i)=>{
+   const state=card.querySelector('.roadmap-state');
+   card.classList.toggle('is-current',i===idx);card.classList.toggle('is-before',i<idx);
+   if(i===idx)state.textContent='Mevcut seviyen';
+   else if(i<idx)state.textContent='Önceki basamak';
+   else state.textContent=i===idx+1?'Sonraki hedef':'İleride';
+  });
+  document.getElementById('roadmapNext').textContent=idx<5?level+' seviyesindeki temel konuları çalış; ardından '+levels[idx+1]+' seviyesine geçiş hedefini belirle.':'C2 seviyesindeki ileri kullanım, doğal anlatım ve ince anlam farklarına odaklan.';
+ }
+ render();
+ window.addEventListener('english-learning-updated',render);
+})();;
 </script></body></html>
