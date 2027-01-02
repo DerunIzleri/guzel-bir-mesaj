@@ -671,6 +671,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
 .speak-panel{padding:14px;margin:12px 0;border:1px solid #e5def8;border-radius:15px;background:linear-gradient(120deg,#f5f1ff,#f0faff)}
 
 .grammar-unit-progress{height:6px;background:rgba(128,128,128,.22);border-radius:99px;overflow:hidden;margin:7px 10px 4px}.grammar-unit-progress span{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee);border-radius:99px;transition:width .25s ease}.grammar-unit-next{font-size:.82rem;opacity:.85;margin:4px 10px 2px}.grammar-unit-start{margin:4px 8px 8px!important;border:1px solid rgba(139,92,246,.35)!important}.grammar-unit-start:disabled{opacity:.6;cursor:default}
+
+/* Derûn menu motion: restrained, fast and reduced-motion friendly. */
+.grammar-level-group,.grammar-sublevel{transition:background-color .18s ease,box-shadow .18s ease}
+.grammar-level-button,.grammar-sublevel-button,.grammar-menu-topic,.grammar-unit-start{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.grammar-level-button:hover,.grammar-sublevel-button:hover,.grammar-menu-topic:hover,.grammar-unit-start:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(75,55,130,.12)}
+.grammar-level-button:active,.grammar-sublevel-button:active,.grammar-menu-topic:active,.grammar-unit-start:not(:disabled):active{transform:scale(.985)}
+.grammar-level-button[aria-expanded="true"],.grammar-sublevel-button[aria-expanded="true"]{border-color:rgba(139,92,246,.5);background:linear-gradient(110deg,rgba(139,92,246,.10),rgba(34,211,238,.06))}
+.grammar-topic-list,.grammar-sublevels{transform-origin:top;animation:derunMenuIn .22s ease both}
+.grammar-menu-topic.is-mastered{border-color:rgba(45,170,125,.38)}
+.grammar-menu-topic:focus-visible,.grammar-level-button:focus-visible,.grammar-sublevel-button:focus-visible{outline:3px solid #8b5cf6;outline-offset:3px}
+@keyframes derunMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.grammar-level-group,.grammar-sublevel,.grammar-level-button,.grammar-sublevel-button,.grammar-menu-topic,.grammar-unit-start,.grammar-topic-list,.grammar-sublevels{animation:none!important;transition:none!important}}
 </style>
 <script>
 (function(){
@@ -823,6 +835,7 @@ function openLesson(x){
   'Olumsuz cümle':{q:'He ___ not work here.',opts:['do','does','is'],answer:1,why:'Geniş zamanda he / she / it ile olumsuzluk için “does not” kullanılır. Ana fiil yalın hâlde kalır: “does not work”.'}
  };
  const assessmentPools=window.__derunGrammarAssessmentPools||(window.__derunGrammarAssessmentPools={});
+ Object.assign(assessmentPools,{
  'Present simple':[
   ['She ___ English every day.',['study','studies','studying'],1,'She üçüncü tekil şahıs olduğu için fiil -s alır.'],
   ['They ___ football on Sundays.',['plays','play','playing'],1,'They ile fiilin yalın hâli kullanılır.'],
@@ -865,7 +878,7 @@ function openLesson(x){
   ['She does not ___ meat.',['eats','eat','eating'],1,'Does not sonrasında ana fiil yalın hâlde olur.'],
   ['I ___ not tired.',['am','do','does'],0,'Be fiiliyle olumsuzluk: I am not.'],
   ['We did not ___ yesterday.',['worked','work','working'],1,'Did not sonrasında fiilin yalın hâli kullanılır.']]
- };
+ });
  Object.assign(assessmentPools,{
  'Kişi zamirleri':[
   ['___ am a student.',['I','Me','My'],0,'Cümlenin öznesi gerektiği için I kullanılır.'],
