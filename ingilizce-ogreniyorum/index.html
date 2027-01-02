@@ -462,7 +462,7 @@ body{background:#eaeaf4;color:#28243a}
 <button class="btn" id="makeSentence" type="button" style="margin-top:12px">Cümle oluştur</button><div id="sentenceOutput" class="feedback hidden" aria-live="polite"></div></div>
 <div class="card"><h3>🎯 Gramer kontrolü</h3><p id="grammarQuestion" class="english">She ___ to work every day.</p><div id="grammarChoices" class="choices"></div><div id="grammarFeedback" aria-live="polite"></div><button class="btn ghost" id="nextGrammarQuestion" type="button" style="margin-top:10px">Yeni soru</button></div>
 </section>
-<section class="section" id="stories"><h2>📖 Kısa Hikâyelerle İngilizce</h2><p class="muted">A1’den C2’ye seviyene uygun hikâyeler oku; Türkçe karşılığını incele, kelimeleri öğren ve anlama sorularını çöz.</p><div id="storyApp"><p class="muted">Hikâyeler yükleniyor…</p></div></section>
+<section class="section" id="stories" hidden><h2>📖 Kısa Hikâyelerle İngilizce</h2><p class="muted">A1’den C2’ye seviyene uygun hikâyeler oku; Türkçe karşılığını incele, kelimeleri öğren ve anlama sorularını çöz.</p><div id="storyApp"><p class="muted">Hikâyeler yükleniyor…</p></div></section>
 <section class="section" id="speaking"><h2>🗣️ Konuşma ve diyaloglar</h2><p class="muted">Günlük hayattan senaryolarla konuşma pratiği yap. Bu bölüm çevrimdışı metin tabanlıdır.</p><div class="card"><label for="speakingScenario">Senaryo seç</label><select id="speakingScenario" class="field"><option value="cafe">Kafede sipariş</option><option value="introduce">Kendini tanıtma</option><option value="directions">Yol tarifi isteme</option><option value="work">İş görüşmesi</option><option value="technical">Teknik destek / BT</option><option value="travel">Otelde konaklama</option><option value="shopping">Mağazada alışveriş</option><option value="doctor">Doktor randevusu</option><option value="phone">Telefon görüşmesi</option><option value="airport">Havalimanında</option><option value="restaurant">Restoranda sorun çözme</option><option value="meeting">İş toplantısı</option><option value="ithelp">BT arıza bildirimi</option></select><div id="speakingDialogue" class="dialogue" style="margin-top:14px"></div><label for="speakingReply">Sen nasıl cevap verirdin?</label><textarea id="speakingReply" class="field" rows="3" placeholder="Write your answer in English..."></textarea><button type="button" class="btn" id="speakingCheck" style="margin-top:10px">Cevabımı kontrol et</button><div id="speakingFeedback" class="feedback hidden" aria-live="polite"></div></div></section><section class="section" id="askTeacher"><h2>🤖 Kişisel İngilizce öğretmenim</h2><p class="muted">Türkçe veya İngilizce, aklına gelen her soruyu doğal cümlelerle sor. Öğretmenin anlamı, dil bilgisini, kelime biçimlerini, bağlamı ve kullanım farklarını açıklar; örnek verir ve pekiştirmen için alıştırma hazırlar. GitHub Pages üzerinde çalışan çevrimdışı/yerel öğretmen; sözlük, dil bilgisi kuralları ve kayıtlı ders açıklamalarını kullanır.</p><div class="card"><label for="teacherQuestion">Öğretmenine ne sormak istersin?</label><textarea id="teacherQuestion" class="field" rows="3" placeholder="Örneğin: I have been working ile I worked arasındaki fark nedir?"></textarea><div class="lesson-actions"><button class="btn" type="button" id="askLocalTeacher">Öğretmenime sor</button></div><div id="teacherAnswer" class="feedback hidden" aria-live="polite"></div><p class="muted small">Soruların ve yerel açıklamalar bu cihazda saklanabilir; canlı yapay zekâ bağlantısı gerektirmez.</p></div></section>
 <section class="section" id="learningProgress"><h2>📊 Öğrenme takibim</h2><p class="muted">Bu cihazdaki doğru, yanlış ve tekrar çalışmalarını takip eder.</p><div class="grid"><div class="stat"><b id="trackedCorrect">0</b><span>Doğru cevap</span></div><div class="stat"><b id="trackedWrong">0</b><span>Yanlış cevap</span></div><div class="stat"><b id="trackedAccuracy">%0</b><span>Başarı oranı</span></div><div class="stat"><b id="trackedReviews">0</b><span>Tekrar listesi</span></div></div><div class="notice" id="trackedAdvice" style="margin-top:12px">Çalıştıkça burada öneriler göreceksin.</div><button class="btn ghost" type="button" id="resetTracked" style="margin-top:10px">Bu cihazdaki soru takibini sıfırla</button></section>
 <section class="section" id="roadmap">
@@ -2034,6 +2034,9 @@ function renderLessons(){
     const back=document.createElement('button');
     back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer konularına dön';
     back.addEventListener('click',()=>{
+     const storySection=document.getElementById('stories');
+     const speakingSection=document.getElementById('speaking');
+     if(storySection&&speakingSection){speakingSection.parentNode.insertBefore(storySection,speakingSection);storySection.hidden=true;}
      window.openAppPage('home');
      grammarMenuTopics.hidden=false;
      grammarMenuToggle.setAttribute('aria-expanded','true');
@@ -2052,6 +2055,16 @@ function renderLessons(){
      const lessonPanel=openLesson(x);
      if(!lessonPanel)throw new Error('Ders içeriği boş döndü.');
      content.replaceChildren(back,lessonPanel);
+     const storySection=document.getElementById('stories');
+     if(storySection){
+      storySection.hidden=false;
+      const storyHeading=storySection.querySelector('h2');
+      if(storyHeading)storyHeading.textContent='📖 '+x[1]+' · İlgili hikâye ve pratik';
+      content.append(storySection);
+      const hasExact=window.showStoriesForLesson?window.showStoriesForLesson(x[1],x[0]):false;
+      const storyIntro=storySection.querySelector(':scope > p');
+      if(storyIntro)storyIntro.textContent=hasExact?'Bu dersin konusuyla doğrudan ilişkili hikâyeyi oku ve alıştırmaları çöz.':'Bu konu için doğrudan eşleşen hikâye henüz yok. Aynı seviyedeki hikâyeler gösteriliyor.';
+     }
     }catch(lessonError){
      console.error('Gramer ayrıntısı yüklenemedi:',lessonError);
      const note=document.createElement('p');note.className='grammar-feedback incorrect';
@@ -2533,7 +2546,7 @@ render();
 'use strict';
 const host=document.getElementById('storyApp');if(!host)return;
 fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi yüklenemedi');return r.json();}).then(data=>{
- const stories=data.stories||[];let current=0,showTr=false,answers={},vocabAnswers={},vocabChecked=false;
+ const allStories=data.stories||[];let stories=allStories,current=0,showTr=false,answers={},vocabAnswers={},vocabChecked=false;
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
  const resetPractice=()=>{answers={};vocabAnswers={};vocabChecked=false;};
  function render(){
@@ -2800,6 +2813,14 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
   const actions=el('div','lesson-actions');const prev=el('button','btn ghost','← Önceki');prev.type='button';prev.disabled=current===0;prev.addEventListener('click',()=>{current--;showTr=false;resetPractice();render();});const next=el('button','btn','Sonraki hikâye →');next.type='button';next.disabled=current===stories.length-1;next.addEventListener('click',()=>{current++;showTr=false;resetPractice();render();});actions.append(prev,next);host.append(actions);
  }
  function renderFeedback(){const story=stories[current],quiz=host.querySelector('#storyQuiz');if(!quiz)return;quiz.querySelectorAll('.question').forEach((box,i)=>{const q=story.questions[i],good=answers[i]===q.answer;let f=box.querySelector('.feedback');if(!f){f=el('div','feedback');box.append(f);}f.className='feedback'+(good?'':' bad');f.textContent=(good?'Doğru. ':'Yanlış. Doğru cevap: '+q.options[q.answer]+'. ')+q.why;});}
+ window.showStoriesForLesson=function(topic,level){
+  const matches=allStories.filter(st=>Array.isArray(st.topics)&&st.topics.includes(topic));
+  stories=matches.length?matches:allStories.filter(st=>st.level===level);
+  current=0;showTr=false;resetPractice();render();
+  const picker=host.querySelector('select[aria-label="Hikâye seç"]');
+  if(picker)picker.disabled=stories.length<2;
+  return matches.length>0;
+ };
  render();
 }).catch(err=>{host.textContent='Hikâyeler şu anda yüklenemedi. Sayfayı yenileyerek tekrar dene.';console.error(err);});
 })();</script>
