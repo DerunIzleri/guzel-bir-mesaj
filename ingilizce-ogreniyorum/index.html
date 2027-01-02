@@ -1722,21 +1722,7 @@ function renderLessons(){
   groupBox.append(groupButton,levelsBox);grammarMenuTopics.append(groupBox);
  });
 }
-// Alt menülerin dokunmatik cihazlarda güvenilir aç/kapanması için tek merkezden olay yönetimi.
-grammarMenuTopics.addEventListener('click',(event)=>{
- const levelButton=event.target.closest('.grammar-sublevel-button');
- const groupButton=event.target.closest('.grammar-level-button');
- if(!levelButton&&!groupButton)return;
- event.preventDefault();event.stopPropagation();
- const button=levelButton||groupButton;
- const panel=button.nextElementSibling;
- if(!panel)return;
- const opening=panel.hidden||getComputedStyle(panel).display==='none';
- panel.hidden=!opening;
- panel.style.setProperty('display',opening?(levelButton?'grid':'block'):'none','important');
- button.setAttribute('aria-expanded',String(opening));
- const mark=button.querySelector('b');if(mark)mark.textContent=opening?'－':'＋';
-},true);
+// Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
 grammarMenuToggle.addEventListener('click',()=>{const opening=grammarMenuTopics.hidden;grammarMenuTopics.hidden=!opening;grammarMenuToggle.setAttribute('aria-expanded',String(opening));grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';});
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);
 document.getElementById('grammarTopic').addEventListener('input',renderLessons);
