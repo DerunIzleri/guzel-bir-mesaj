@@ -27,7 +27,6 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 </section>
 <section class="panel">
 <strong>2. Öğretmenine soru sor</strong>
-<label for="level">İngilizce seviyen</label><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
 <label for="question">Sorun veya öğrenmek istediğin konu</label><textarea id="question" placeholder="Örnek: Have been ile had been arasındaki fark nedir?"></textarea>
 <div class="actions"><button id="send" disabled>Soruyu gönder</button></div>
 <p class="hint">Türkçe cümlelerde önce kural tabanlı çeviri denenir. Tanınmayan ifadelerde yerel yapay zekâ yardımcı olur; doğrulanmamış cevapları kontrol et.</p>
@@ -49,7 +48,7 @@ function loadProgress(){try{return JSON.parse(localStorage.getItem(TRACK_KEY))||
 function saveProgress(){localStorage.setItem(TRACK_KEY,JSON.stringify(progress));renderProgress()}
 function renderProgress(){$("learningStats").textContent="Tamamlanan alıştırma: "+progress.attempts+" · Tekrar önerilen: "+progress.needsReview+" · Çalışılan konu: "+Object.keys(progress.topics).length;}
 
-function trustedLesson(q){return teach(q,$("level").value);}
+function trustedLesson(q){return teach(q);}
 function status(t){$("loadStatus").textContent=t}
 renderProgress();
 function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
@@ -77,7 +76,7 @@ $("send").addEventListener("click",async()=>{
   if(/ingilizce(ye)? (nasıl|ne) (yazılır|denir|söylenir|çevir)/i.test(q)){const safe="Bu cümleyi mevcut doğrulanmış kalıplarla güvenilir biçimde çeviremedim. Yanlış bir cevap vermek yerine cümleyi biraz daha açık yazmanı isteyeceğim. Örneğin: “Kazağın üzerinde kırmızı kurdele var.”";out.textContent=safe;conversation.push({role:"user",content:q},{role:"assistant",content:safe});return;}
   const known=trustedLesson(q);
   if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
-  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını belirle. Asla birim veri veya yapmış gibi anlamsız dolgu açıklamalar yazma. Her kelimenin cümledeki dilbilgisel görevini doğru adlandır; emin değilsen uydurma. Cümle çözümlemesinde özne, yüklem, nesne, sıfat, isim, belirleyici ve edat öbeği ayrımını doğru yap. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
+  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Sorunun gerçek amacını belirle. Asla birim veri veya yapmış gibi anlamsız dolgu açıklamalar yazma. Her kelimenin cümledeki dilbilgisel görevini doğru adlandır; emin değilsen uydurma. Cümle çözümlemesinde özne, yüklem, nesne, sıfat, isim, belirleyici ve edat öbeği ayrımını doğru yap. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
   conversation.push({role:"user",content:q});
   const messages=[system,...conversation.slice(-8)];
   const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
