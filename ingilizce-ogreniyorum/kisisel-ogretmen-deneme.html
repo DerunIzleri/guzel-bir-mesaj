@@ -32,6 +32,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <div class="actions"><button id="send" disabled>Soruyu gönder</button></div>
 <p class="hint">Bilgi tabanı temel konularda yapılandırılmış örnekler sunar. Diğer sorularda yerel yapay zekâ destek olur; yanıtları gerektiğinde kontrol et.</p>
 </section>
+<section class="panel"><strong>Öğrenme takibim</strong><p class="status" id="learningStats">Henüz alıştırma tamamlanmadı.</p><div class="actions"><button class="secondary" id="resetProgress">Öğrenme kayıtlarını sıfırla</button></div><p class="hint">Takip bilgileri yalnızca bu tarayıcıda saklanır; sunucuya gönderilmez.</p></section>
 <section class="panel"><strong>Sohbet</strong><div id="chat" class="chat"><div class="msg assistant">Merhaba! Önce ücretsiz yerel modeli yükle. Sonra bana Türkçe veya İngilizce soru sorabilirsin.</div></div></section>
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
@@ -41,8 +42,16 @@ const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
 const conversation=[];
+const TRACK_KEY="derun_teacher_progress_v1";
+let awaitingExercise=false;
+let progress=loadProgress();
+function loadProgress(){try{return JSON.parse(localStorage.getItem(TRACK_KEY))||{attempts:0,needsReview:0,topics:{}}}catch{return {attempts:0,needsReview:0,topics:{}}}}
+function saveProgress(){localStorage.setItem(TRACK_KEY,JSON.stringify(progress));renderProgress()}
+function renderProgress(){$("learningStats").textContent="Tamamlanan alıştırma: "+progress.attempts+" · Tekrar önerilen: "+progress.needsReview+" · Çalışılan konu: "+Object.keys(progress.topics).length;}
+
 function trustedLesson(q){return teach(q,$("level").value);}
 function status(t){$("loadStatus").textContent=t}
+renderProgress();
 function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
 $("capability").textContent=("gpu" in navigator&&navigator.gpu)?"Bu tarayıcı WebGPU sunuyor. Model yüklemeyi deneyebilirsin.":"Bu tarayıcıda WebGPU görünmüyor. Güncel Chrome kullan veya başka uyumlu cihazda dene.";
 $("load").addEventListener("click",async()=>{
@@ -60,17 +69,20 @@ $("send").addEventListener("click",async()=>{
  const q=$("question").value.trim();if(!q||!engine||busy)return;
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
  try{
+  const wasExercise=awaitingExercise;
   const known=trustedLesson(q);
-  if(known){out.textContent=known;conversation.push({role:"assistant",content:known});return;}
-  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını önce belirle. Daima önce doğru İngilizce karşılığı veya doğrudan cevabı ver; ardından Türkçe açıklama yap. Örnekleri Türkçe çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Öğrencinin cevabını değerlendirirken hatanın tam yerini göster. Soru belirsizse tahmin etme, açıklama iste. Tek bir kısa alıştırma ver. Türkçe cümleler yazıp İngilizce karşılığı atlama. Uydurma veya ilgisiz cevap verme."};
+  if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
+  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını belirle. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
   conversation.push({role:"user",content:q});
   const messages=[system,...conversation.slice(-8)];
   const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
   out.textContent=result.choices?.[0]?.message?.content||"Yanıt üretilemedi.";
   conversation.push({role:"assistant",content:out.textContent});
+  if(wasExercise){progress.attempts++;const low=out.textContent.toLocaleLowerCase("tr-TR");if(low.includes("henüz değil")||low.includes("yanlış")||low.includes("hatalı"))progress.needsReview++;const topic=conversation.slice(-3).find(x=>x.role==="assistant")?.content?.slice(0,70)||"Genel pratik";progress.topics[topic]=(progress.topics[topic]||0)+1;saveProgress();awaitingExercise=true;}
  }catch(e){out.textContent="Yanıt alınamadı: "+(e.message||e);}
  finally{busy=false;$("send").disabled=false;}
 });
 $("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("send").click();});
-$("clear").addEventListener("click",()=>{conversation.length=0;$("chat").replaceChildren();add("assistant","Sohbet temizlendi. Yeni bir soruyla başlayabiliriz.");});
+$("clear").addEventListener("click",()=>{conversation.length=0;awaitingExercise=false;$("chat").replaceChildren();add("assistant","Sohbet temizlendi. Yeni bir soruyla başlayabiliriz.");});
+$("resetProgress").addEventListener("click",()=>{progress={attempts:0,needsReview:0,topics:{}};saveProgress();});
 </script></body></html>
