@@ -2031,11 +2031,21 @@ function renderLessons(){
   levelBox.append(levelButton,topicList);grammarMenuTopics.append(levelBox);
  });}
 // Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
-grammarMenuToggle.addEventListener('click',()=>{const opening=grammarMenuTopics.hidden;grammarMenuTopics.hidden=!opening;grammarMenuToggle.setAttribute('aria-expanded',String(opening));grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';});
+
 
 
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);
 document.getElementById('grammarTopic').addEventListener('input',renderLessons);
+// Gramer menüsünün tıklama olayını konu listesini oluşturmadan önce bağla.
+if(!grammarMenuToggle.dataset.toggleBound){
+ grammarMenuToggle.dataset.toggleBound='true';
+ grammarMenuToggle.addEventListener('click',()=>{
+  const opening=grammarMenuTopics.hidden;
+  grammarMenuTopics.hidden=!opening;
+  grammarMenuToggle.setAttribute('aria-expanded',String(opening));
+  const mark=grammarMenuToggle.querySelector('b');if(mark)mark.textContent=opening?'－':'＋';
+ });
+}
 renderLessons();
 const forms={
 present:s=>s==='He'||s==='She'?s+' learns English '+document.getElementById('sentenceExtra').value+'.':s+' '+document.getElementById('sentenceVerb').value+' '+document.getElementById('sentenceExtra').value+'.',
