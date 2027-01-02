@@ -864,6 +864,110 @@ function openLesson(x){
   ['I ___ not tired.',['am','do','does'],0,'Be fiiliyle olumsuzluk: I am not.'],
   ['We did not ___ yesterday.',['worked','work','working'],1,'Did not sonrasında fiilin yalın hâli kullanılır.']]
  };
+ Object.assign(assessmentPools,{
+ 'Kişi zamirleri':[
+  ['___ am a student.',['I','Me','My'],0,'Cümlenin öznesi gerektiği için I kullanılır.'],
+  ['Sarah is my sister. ___ is kind.',['He','She','They'],1,'Sarah için üçüncü tekil dişil özne zamiri she kullanılır.'],
+  ['Tom and I are friends. ___ are classmates.',['We','They','Us'],0,'Tom and I konuşanı da içerir; we kullanılır.'],
+  ['The dog is small. ___ is cute.',['He','It','They'],1,'Hayvanın cinsiyeti özellikle belirtilmiyorsa it kullanılabilir.'],
+  ['Jack and Emma are here. ___ are ready.',['They','Them','Their'],0,'İki kişi için çoğul özne zamiri they kullanılır.']],
+ 'İyelik sıfatları':[
+  ['I have a car. ___ car is blue.',['My','Mine','Me'],0,'İyelik sıfatı isimden önce gelir: my car.'],
+  ['She loves ___ job.',['her','hers','she'],0,'İsim job önünde iyelik sıfatı her gerekir.'],
+  ['We live here. This is ___ house.',['our','ours','us'],0,'House isminden önce our kullanılır.'],
+  ['The boys play with ___ toys.',['they','their','them'],1,'Çoğul sahiplikte isimden önce their gelir.'],
+  ['You have a new phone. Is this ___ phone?',['your','yours','you'],0,'İsim phone önünde your kullanılır.']],
+ 'Wh- soru kelimeleri':[
+  ['___ is your name?',['What','Where','When'],0,'Bir kişinin adını sormak için what kullanılır.'],
+  ['___ do you live?',['Who','Where','Why'],1,'Yer sormak için where kullanılır.'],
+  ['___ is your birthday?',['When','What','How'],0,'Zaman sormak için when kullanılır.'],
+  ['___ are you late?',['Why','Who','Where'],0,'Neden sormak için why kullanılır.'],
+  ['___ old are you?',['What','How','Who'],1,'Yaş sormada kalıp how old kullanılır.']],
+ 'Yer edatları':[
+  ['The keys are ___ the table.',['on','under','between'],0,'Bir yüzeyin üstündeki konum için on kullanılır.'],
+  ['The cat is ___ the chair.',['in','under','between'],1,'Sandalyenin altında olmak under ile anlatılır.'],
+  ['The bank is ___ the school and the park.',['between','behind','on'],0,'İki şeyin arasında olmak için between kullanılır.'],
+  ['The car is ___ the house. You cannot see it from the front.',['behind','on','in'],0,'Bir şeyin arkasındaki konum behind ile anlatılır.'],
+  ['The milk is ___ the fridge.',['in','on','between'],0,'Kapalı bir alanın içinde olmak için in kullanılır.']],
+ 'Can / can’t':[
+  ['Birds ___ fly.',['can','cans','can to'],0,'Can sonrasında fiilin yalın hâli gelir.'],
+  ['She ___ drive; she is only ten.',['can','can’t','does'],1,'Yapamama anlamı için cannot / can’t kullanılır.'],
+  ['___ you help me, please?',['Can','Do can','Are'],0,'Yetenek veya rica sorusunda can başa gelir.'],
+  ['He can ___ very fast.',['runs','running','run'],2,'Modal can sonrasında yalın fiil kullanılır.'],
+  ['I ___ speak three languages.',['can','am can','cans'],0,'Can bütün öznelerle aynı biçimde kullanılır.']],
+ 'Present continuous':[
+  ['Look! The baby ___.',['sleeps','is sleeping','sleep'],1,'Şu anda devam eden eylem: is + fiil-ing.'],
+  ['We ___ dinner now.',['are cooking','cook','cooks'],0,'We ile are + cooking kullanılır.'],
+  ['I ___ TV at the moment.',['watch','am watching','watches'],1,'I öznesiyle am + fiil-ing gerekir.'],
+  ['She is ___ a book.',['read','reads','reading'],2,'Be fiilinden sonra ana fiile -ing eklenir.'],
+  ['They ___ not listening.',['is','are','am'],1,'They çoğul öznesiyle are kullanılır.']],
+ 'Past simple':[
+  ['Yesterday, we ___ a film.',['watch','watched','watching'],1,'Düzenli fiilin geçmiş biçimi watched olur.'],
+  ['He ___ to school yesterday.',['go','went','gone'],1,'Go fiilinin past simple biçimi wenttir.'],
+  ['I ___ my keys last night.',['lose','lost','losing'],1,'Lose fiilinin geçmiş biçimi losttur.'],
+  ['She did not ___ yesterday.',['worked','work','working'],1,'Did not sonrasında fiil yalın hâlde kalır.'],
+  ['___ you call me last night?',['Did','Do','Were'],0,'Past simple sorusunda did kullanılır.']],
+ 'Future: will / going to':[
+  ['I think it ___ rain tomorrow.',['will','is going to','does'],0,'Tahminlerde will sık kullanılır.'],
+  ['Look at those clouds! It ___ rain.',['will','is going to','was'],1,'Görünen belirtiye dayalı tahminde going to kullanılır.'],
+  ['We have a plan. We ___ visit İzmir next week.',['are going to','will to','going'],0,'Önceden yapılmış plan için are going to kullanılır.'],
+  ['I’m thirsty. I ___ get some water.',['will','am going','did'],0,'Konuşma anında verilen kararda will kullanılır.'],
+  ['She ___ study medicine; she has already applied.',['is going to','will to','going'],0,'Belirlenmiş planı anlatmak için is going to kullanılır.']],
+ 'Countable / uncountable':[
+  ['How ___ apples do you need?',['much','many','any'],1,'Apples sayılabilir çoğul isimdir; many kullanılır.'],
+  ['How ___ water is there?',['many','much','few'],1,'Water sayılamayan isimdir; much kullanılır.'],
+  ['There are ___ chairs in the room.',['much','a little','many'],2,'Chairs sayılabilir çoğuldur; many kullanılır.'],
+  ['We don’t have ___ milk.',['many','much','few'],1,'Milk sayılamayan isimdir; much kullanılır.'],
+  ['I need a piece of ___.',['advice','advices','an advice'],0,'Advice İngilizcede sayılamayan isimdir.']],
+ 'Some / any':[
+  ['I have ___ friends in London.',['some','any','much'],0,'Olumlu cümlede some yaygın biçimde kullanılır.'],
+  ['Do you have ___ questions?',['some','any','a'],1,'Genel bilgi sorularında any kullanılır.'],
+  ['There isn’t ___ sugar left.',['some','any','many'],1,'Olumsuz cümlede any kullanılır.'],
+  ['Would you like ___ tea?',['some','any','many'],0,'Teklif sorularında some kullanılabilir.'],
+  ['We bought ___ oranges.',['any','some','much'],1,'Olumlu cümlede çoğul sayılabilir isimle some kullanılır.']],
+ 'Comparatives':[
+  ['This bag is ___ than that one.',['heavy','heavier','heaviest'],1,'İki şeyi karşılaştırırken heavy → heavier olur.'],
+  ['My car is ___ than yours.',['more fast','faster','fastest'],1,'Fast kısa sıfattır; comparative biçimi faster olur.'],
+  ['This exam is ___ difficult than the last one.',['most','more','many'],1,'Uzun sıfatlarda more + adjective kullanılır.'],
+  ['Today is ___ than yesterday.',['hotter','hottest','more hot'],0,'Hot tek hecelidir; son harf çiftlenerek hotter olur.'],
+  ['A train is usually ___ than a bus.',['quick','quicker','quickest'],1,'Quick sıfatının karşılaştırma biçimi quickerdır.']],
+ 'Superlatives':[
+  ['Mount Everest is the ___ mountain in the world.',['higher','highest','most high'],1,'High sıfatının üstünlük biçimi the highest olur.'],
+  ['She is the ___ student in class.',['more intelligent','most intelligent','intelligenter'],1,'Uzun sıfatlarda the most kullanılır.'],
+  ['This is the ___ day of my life.',['better','best','good'],1,'Good sıfatının düzensiz üstünlük biçimi besttir.'],
+  ['It is the ___ building in the city.',['tallest','taller','most tall'],0,'Tall kısa sıfattır; üstünlük biçimi tallest olur.'],
+  ['That was the ___ meal I have ever had.',['worse','worst','bad'],1,'Bad sıfatının üstünlük biçimi worsttür.']],
+ 'Sıklık zarfları':[
+  ['I ___ brush my teeth twice a day.',['never','usually','rarely'],1,'Düzenli alışkanlık için usually uygundur.'],
+  ['She is ___ late; she always arrives on time.',['never','often','sometimes'],0,'Always on time ifadesi never late anlamını destekler.'],
+  ['He ___ goes to the gym, about five days a week.',['rarely','often','never'],1,'Haftada beş gün sıklıkla yapılan eylemdir; often uygundur.'],
+  ['They are ___ happy.',['usually','usual','use'],0,'Be fiilinden sonra sıklık zarfı gelebilir.'],
+  ['I have ___ seen that film.',['ever','already','usually'],1,'Present perfect ile tamamlanmış deneyim için already kullanılabilir.']],
+ 'Object pronouns':[
+  ['Please call ___.',['I','me','my'],1,'Fiilin nesnesi gerektiği için me kullanılır.'],
+  ['I know Sarah. I see ___ every day.',['she','her','hers'],1,'See fiilinin nesnesi her olur.'],
+  ['This gift is for ___.',['they','their','them'],2,'Edat for sonrasında nesne zamiri them kullanılır.'],
+  ['Can you help ___?',['we','our','us'],2,'Help fiilinin nesnesi us olur.'],
+  ['He is talking to ___.',['I','mine','me'],2,'To edatından sonra me kullanılır.']],
+ 'Possessive pronouns':[
+  ['This book is not yours; it is ___.',['my','mine','me'],1,'Mine bağımsız iyelik zamiridir; ardından isim gelmez.'],
+  ['That car belongs to them. It is ___.',['their','theirs','them'],1,'Theirs, onlarınki anlamında bağımsız iyelik zamiridir.'],
+  ['This seat is ___. I paid for it.',['my','mine','me'],1,'Mine tek başına sahipliği belirtir.'],
+  ['Is this pen ___?',['your','yours','you'],1,'İsim verilmediği için yours kullanılır.'],
+  ['The red house is ___.',['our','ours','us'],1,'Ours, bizimki anlamında kullanılır.']],
+ 'Must / have to / should':[
+  ['You ___ wear a seat belt. It is the law.',['must','should','might'],0,'Yasal ve güçlü zorunluluk must ile anlatılabilir.'],
+  ['You look tired. You ___ rest.',['should','mustn’t','can’t'],0,'Tavsiye vermek için should kullanılır.'],
+  ['I ___ get up early for work every day.',['have to','shouldn’t','might'],0,'Dış koşullardan kaynaklanan gereklilik have to ile anlatılır.'],
+  ['You ___ smoke here. It is forbidden.',['mustn’t','don’t have to','should'],0,'Mustn’t yasak bildirir.'],
+  ['You ___ bring food; there will be plenty.',['must','don’t have to','mustn’t'],1,'Gerekli olmama anlamında don’t have to kullanılır.']],
+ 'Too / enough':[
+  ['The coffee is ___ hot to drink.',['too','enough','many'],0,'Too + adjective, aşırı derece bildirir.'],
+  ['She is old ___ to drive.',['too','enough','very'],1,'Enough sıfattan sonra gelir: old enough.'],
+  ['This box is ___ heavy for me to lift.',['too','enough','so many'],0,'Too heavy, kaldıramayacak kadar ağır demektir.'],
+  ['We don’t have ___ time.',['enough','too','many'],0,'Enough isimden önce kullanılır: enough time.'],
+  ['The room is big ___ for all of us.',['too','enough','many'],1,'Enough sıfattan sonra kullanılır: big enough.']]
+ });
  const item=questionBank[x[1]];
  const assessment=assessmentPools[x[1]]||null;
  let panel=document.getElementById('grammarLessonDetail');
