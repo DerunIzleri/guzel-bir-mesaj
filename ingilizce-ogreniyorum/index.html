@@ -1005,7 +1005,7 @@ lessons.push(
 );
 
 const lessonsBox=document.getElementById('grammarLessons');
-if(!lessonsBox)return;
+// Eski grammarLessons kapsayıcısı bulunmasa da menü ve ders motoru başlatılmaya devam eder.
 const beginnerGuides={
 'Cümle sırası':{what:'İngilizcede basit bir cümlede önce kimin veya neyin iş yaptığını, sonra yapılan işi, ardından varsa nesneyi söyleriz.',form:'Özne + fiil + nesne',examples:[['I read books.','Ben kitap okurum.'],['She likes music.','O müziği sever.']],tip:'Türkçede “Ben kitap okurum” deriz. İngilizcede fiil nesneden önce gelir: I read books.'},
 'To be: am / is / are':{what:'Am, is ve are “olmak” anlamındaki be fiilinin şimdiki zamandaki biçimleridir. Bir kişinin kim olduğunu, nasıl olduğunu veya nerede bulunduğunu anlatır.',form:'I am · He/She/It is · You/We/They are',examples:[['I am happy.','Ben mutluyum.'],['She is a student.','O bir öğrenci.'],['They are at home.','Onlar evde.']],tip:'I ile am; he, she, it ile is; you, we, they ile are kullanılır.'},
