@@ -71,7 +71,7 @@ $("send").addEventListener("click",async()=>{
   const wasExercise=awaitingExercise;
   // Follow-up requests must explain the quoted or immediately preceding English sentence.
   if(/bu cümlenin kalıbını açıkla|bu cumlenin kalibini acikla|cümle yapısını açıkla|cumle yapisini acikla|sentence structure/i.test(q)){
-   const quoted=q.match(/["“']([^"”']{8,})["”']/);
+   const quoted=q.match(/["“]([^"”]{8,})["”]/);
    const previousAssistant=[...conversation].reverse().find(m=>m.role==="assistant")?.content||"";
    const knownSentence=previousAssistant.match(/I don't keep in touch with people who hurt me\.?/i)?.[0];
    const target=quoted?.[1]||knownSentence||"";
