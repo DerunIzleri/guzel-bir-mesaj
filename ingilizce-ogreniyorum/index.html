@@ -352,7 +352,28 @@ body{background:#eaeaf4;color:#28243a}
 
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
-<style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
+<style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style><style>
+#roadmap .roadmap-overview{display:grid;grid-template-columns:1.3fr .7fr;gap:12px;margin:16px 0}
+#roadmap .roadmap-current,#roadmap .roadmap-total{border:1px solid #e8e1f5;border-radius:17px;padding:16px;background:linear-gradient(135deg,#f6f1ff,#f0f8ff)}
+#roadmap .roadmap-kicker{display:block;color:#8970c5;font-size:10px;font-weight:850;letter-spacing:.12em}
+#roadmap .roadmap-current strong{display:block;font-size:32px;color:#6753d1;margin:3px 0}
+#roadmap .roadmap-current>span:last-child,#roadmap .roadmap-total span{display:block;color:#756f8c;font-size:12px}
+#roadmap .roadmap-total{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#roadmap .roadmap-total b{font-size:28px;color:#6753d1}
+#roadmap .roadmap-track{display:grid;gap:9px}
+#roadmap .roadmap-step{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:11px;padding:13px;border:1px solid #e9e4f3;border-radius:15px;background:#fff}
+#roadmap .roadmap-step-no{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f0ebfb;color:#765cc5;font-weight:850;font-size:12px}
+#roadmap .roadmap-step b{color:#382d68;font-size:13px}
+#roadmap .roadmap-step p{margin:3px 0 0;color:#827c96;font-size:11px;line-height:1.45}
+#roadmap .roadmap-state{font-size:10px;font-weight:800;color:#88819b;background:#f5f3f8;padding:6px 8px;border-radius:20px;white-space:nowrap}
+#roadmap .roadmap-step.is-current{border-color:#9b82e5;background:linear-gradient(110deg,#faf7ff,#f5fbff);box-shadow:0 5px 18px #7054b315}
+#roadmap .roadmap-step.is-current .roadmap-step-no{background:#7258d4;color:white}
+#roadmap .roadmap-step.is-current .roadmap-state{background:#e9e1ff;color:#6148b7}
+#roadmap .roadmap-step.is-before .roadmap-state{background:#e9f7f0;color:#26845e}
+#roadmap .roadmap-next{margin-top:15px;padding:16px;border-radius:16px;background:#f7f4ff;border:1px solid #e8e1f5}
+#roadmap .roadmap-next p{font-size:13px;color:#716b88}
+@media(max-width:420px){#roadmap .roadmap-step{grid-template-columns:32px 1fr;gap:8px}#roadmap .roadmap-state{grid-column:2;justify-self:start}#roadmap .roadmap-overview{grid-template-columns:1fr 1fr}}
+</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
 
 <div class="appbar" id="top"><a class="brand" href="#top"><span class="brand-mark" aria-label="Baykuş">🦉</span><span>İngilizce <b>Öğreniyorum</b><small>Kişisel öğrenme alanın</small></span></a><button class="home-return" id="homeReturn" type="button" data-go="home" aria-label="Ana sayfaya dön">⌂ <span>Ana sayfa</span></button><button class="menu-trigger" id="openMenu" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="appDrawer" aria-label="Ana menü" aria-hidden="true"><div class="drawer-head"><div><small>ÖĞRENME MERKEZİ</small><h2>Menü</h2></div><button id="closeMenu" class="drawer-close" aria-label="Menüyü kapat">×</button></div><div class="drawer-profile"><div class="profile-icon">✦</div><div><b>Bugün öğrenmeye hazır mısın?</b><small>Küçük adımlar, kalıcı gelişim.</small></div></div><nav class="drawer-links"><a href="#home" class="drawer-home-link"><span>⌂</span> Ana sayfa</a><a href="#teacher"><span>✦</span> Kişisel Öğretmenim</a><a href="#methods"><span>◈</span> Çalışma yöntemleri</a><a href="#placement"><span>◎</span> Seviye tespiti</a><a href="#today"><span>▣</span> Bugünkü ders</a><a href="#practice"><span>✎</span> Alıştırma</a><div class="drawer-category">✍️ GRAMER</div><button type="button" class="drawer-grammar-toggle" id="grammarMenuToggle" aria-expanded="false"><span>✍</span> Gramer konuları <b>＋</b></button><div id="grammarMenuTopics" class="grammar-menu-topics" hidden></div><a href="#grammar"><span>⚙</span> Cümle kurma laboratuvarı</a><div class="drawer-category">📚 KELİME ÖĞRENİYORUM</div><a href="#vocab"><span>▤</span> Kelime kartları</a><a href="#vocabulary-bank"><span>文</span> İki dilli sözlük</a><a href="#stories"><span>📖</span> Kısa hikâyeler</a><div class="drawer-category">🗣️ KONUŞUYORUM</div><a href="#speaking"><span>◉</span> Konuşma ve diyaloglar</a><a href="#subtitle"><span>▤</span> Duyguya duyarlı altyazı</a><div class="drawer-category">📈 GELİŞİMİM</div><a href="#roadmap"><span>⌁</span> Öğrenme yolum</a><a href="#progress"><span>↗</span> İlerlemem</a></nav><div class="drawer-foot">Learn English · v1.0.0<br>Developed by Derûn Izleri</div></aside>
 <main id="home" class="home-screen">
@@ -416,7 +437,24 @@ body{background:#eaeaf4;color:#28243a}
 </section>
 <section class="section" id="speaking"><h2>🗣️ Konuşma ve diyaloglar</h2><p class="muted">Günlük hayattan senaryolarla konuşma pratiği yap. Bu bölüm çevrimdışı metin tabanlıdır.</p><div class="card"><label for="speakingScenario">Senaryo seç</label><select id="speakingScenario" class="field"><option value="cafe">Kafede sipariş</option><option value="introduce">Kendini tanıtma</option><option value="directions">Yol tarifi isteme</option><option value="work">İş görüşmesi</option><option value="technical">Teknik destek / BT</option><option value="travel">Otelde konaklama</option><option value="shopping">Mağazada alışveriş</option><option value="doctor">Doktor randevusu</option><option value="phone">Telefon görüşmesi</option><option value="airport">Havalimanında</option><option value="restaurant">Restoranda sorun çözme</option><option value="meeting">İş toplantısı</option><option value="ithelp">BT arıza bildirimi</option></select><div id="speakingDialogue" class="dialogue" style="margin-top:14px"></div><label for="speakingReply">Sen nasıl cevap verirdin?</label><textarea id="speakingReply" class="field" rows="3" placeholder="Write your answer in English..."></textarea><button type="button" class="btn" id="speakingCheck" style="margin-top:10px">Cevabımı kontrol et</button><div id="speakingFeedback" class="feedback hidden" aria-live="polite"></div></div></section><section class="section" id="askTeacher"><h2>🤖 Kişisel İngilizce öğretmenim</h2><p class="muted">Türkçe veya İngilizce, aklına gelen her soruyu doğal cümlelerle sor. Öğretmenin anlamı, dil bilgisini, kelime biçimlerini, bağlamı ve kullanım farklarını açıklar; örnek verir ve pekiştirmen için alıştırma hazırlar. GitHub Pages üzerinde çalışan çevrimdışı/yerel öğretmen; sözlük, dil bilgisi kuralları ve kayıtlı ders açıklamalarını kullanır.</p><div class="card"><label for="teacherQuestion">Öğretmenine ne sormak istersin?</label><textarea id="teacherQuestion" class="field" rows="3" placeholder="Örneğin: I have been working ile I worked arasındaki fark nedir?"></textarea><div class="lesson-actions"><button class="btn" type="button" id="askLocalTeacher">Öğretmenime sor</button></div><div id="teacherAnswer" class="feedback hidden" aria-live="polite"></div><p class="muted small">Soruların ve yerel açıklamalar bu cihazda saklanabilir; canlı yapay zekâ bağlantısı gerektirmez.</p></div></section>
 <section class="section" id="learningProgress"><h2>📊 Öğrenme takibim</h2><p class="muted">Bu cihazdaki doğru, yanlış ve tekrar çalışmalarını takip eder.</p><div class="grid"><div class="stat"><b id="trackedCorrect">0</b><span>Doğru cevap</span></div><div class="stat"><b id="trackedWrong">0</b><span>Yanlış cevap</span></div><div class="stat"><b id="trackedAccuracy">%0</b><span>Başarı oranı</span></div><div class="stat"><b id="trackedReviews">0</b><span>Tekrar listesi</span></div></div><div class="notice" id="trackedAdvice" style="margin-top:12px">Çalıştıkça burada öneriler göreceksin.</div><button class="btn ghost" type="button" id="resetTracked" style="margin-top:10px">Bu cihazdaki soru takibini sıfırla</button></section>
-<section class="section" id="roadmap"><h2>🗺️ Öğrenme yolum</h2><div class="grid"><div class="stat"><b>A1</b><span>Temel ifadeler ve tanışma</span></div><div class="stat"><b>A2</b><span>Günlük işler ve geçmiş</span></div><div class="stat"><b>B1</b><span>Deneyimler ve fikirler</span></div><div class="stat"><b>B2</b><span>Akıcı ve ayrıntılı iletişim</span></div><div class="stat"><b>C1</b><span>Esnek, etkili ve akademik dil</span></div><div class="stat"><b>C2</b><span>İnce anlam ve ileri ustalık</span></div></div><p class="muted small">Bu çevrim içi seviye tespiti bir başlangıç önerisidir; resmî CEFR sınavı veya sertifika yerine geçmez.</p></section>
+<section class="section" id="roadmap">
+<h2>🗺️ Öğrenme yolum</h2>
+<p class="muted">Seviye tespitindeki sonucuna göre başlangıç noktanı gör. Her seviyenin hedeflerini tamamladıkça bir sonraki basamağa geçebilirsin.</p>
+<div class="roadmap-overview">
+ <div class="roadmap-current"><span class="roadmap-kicker">BAŞLANGIÇ NOKTAN</span><strong id="roadmapLevel">A1</strong><span id="roadmapLevelText">Temel ifadeler ve tanışma</span></div>
+ <div class="roadmap-total"><b id="roadmapDone">0</b><span>tamamlanan günlük ders</span></div>
+</div>
+<div class="roadmap-track" id="roadmapTrack">
+ <article class="roadmap-step" data-level="A1"><span class="roadmap-step-no">01</span><div><b>A1 · Temel İngilizce</b><p>Tanışma, am/is/are, basit cümleler ve günlük kelimeler.</p></div><span class="roadmap-state">Başlangıç</span></article>
+ <article class="roadmap-step" data-level="A2"><span class="roadmap-step-no">02</span><div><b>A2 · Günlük iletişim</b><p>Geçmişten söz etme, karşılaştırma, alışveriş ve yol tarifi.</p></div><span class="roadmap-state">Sıradaki</span></article>
+ <article class="roadmap-step" data-level="B1"><span class="roadmap-step-no">03</span><div><b>B1 · Bağımsız kullanım</b><p>Deneyimleri anlatma, fikir belirtme ve daha uzun metinleri anlama.</p></div><span class="roadmap-state">İleride</span></article>
+ <article class="roadmap-step" data-level="B2"><span class="roadmap-step-no">04</span><div><b>B2 · Akıcı iletişim</b><p>Ayrıntılı anlatım, edilgen yapı, koşullar ve mesleki iletişim.</p></div><span class="roadmap-state">İleride</span></article>
+ <article class="roadmap-step" data-level="C1"><span class="roadmap-step-no">05</span><div><b>C1 · İleri ve esnek dil</b><p>Akademik metinler, nüanslar ve karmaşık düşünceleri ifade etme.</p></div><span class="roadmap-state">İleride</span></article>
+ <article class="roadmap-step" data-level="C2"><span class="roadmap-step-no">06</span><div><b>C2 · Ustalık</b><p>İnce anlam farkları, doğal anlatım ve ileri düzey dil hâkimiyeti.</p></div><span class="roadmap-state">İleride</span></article>
+</div>
+<div class="roadmap-next"><b>🎯 Bir sonraki adımın</b><p id="roadmapNext">Seviye tespitini tamamlayarak sana uygun başlangıç noktasını belirle.</p><button class="btn" type="button" data-go="today">Bugünkü derse git</button></div>
+<p class="muted small">Seviye etiketi, seviye tespitindeki başlangıç önerini gösterir; bu kartlar resmî CEFR sertifikası veya tamamlanmış seviye iddiası değildir. İlerlemen bu cihazda saklanır.</p>
+</section>
 
 <section class="section" id="stories"><h2>📖 Kısa Hikâyelerle İngilizce</h2><p class="muted">A1’den B2’ye seviyene uygun hikâyeler oku; Türkçe karşılığını incele, kelimeleri öğren ve anlama sorularını çöz.</p><div id="storyApp"><p class="muted">Hikâyeler yükleniyor…</p></div></section>
 <div class="footer">İngilizce Öğreniyorum · Kişisel çalışma rehberi · İlerleme bu cihazda saklanır.</div></div>
@@ -2609,4 +2647,22 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
 
 
 <script src="./teacher-memory.js"></script>
-</body></html>
+<script>
+(function(){
+ const root=document.getElementById('roadmap');if(!root)return;
+ const levels=['A1','A2','B1','B2','C1','C2'];
+ const names=['Temel ifadeler ve tanışma','Günlük işler ve geçmiş','Deneyimler ve fikirler','Akıcı ve ayrıntılı iletişim','Esnek, etkili ve akademik dil','İnce anlam ve ileri ustalık'];
+ let saved={};try{saved=JSON.parse(localStorage.getItem('ingilizce-ogreniyorum-teacher-v1')||'{}')||{}}catch(e){}
+ const level=levels.includes(saved.level)?saved.level:'A1',idx=levels.indexOf(level),done=Math.max(0,Number(saved.done)||0);
+ document.getElementById('roadmapLevel').textContent=level;
+ document.getElementById('roadmapLevelText').textContent=names[idx];
+ document.getElementById('roadmapDone').textContent=done;
+ root.querySelectorAll('.roadmap-step').forEach((card,i)=>{
+  const state=card.querySelector('.roadmap-state');
+  if(i===idx){card.classList.add('is-current');state.textContent='Başlangıç seviyen';}
+  else if(i<idx){card.classList.add('is-before');state.textContent='Önceki basamak';}
+  else state.textContent=i===idx+1?'Sonraki hedef':'İleride';
+ });
+ document.getElementById('roadmapNext').textContent=idx<5?level+' seviyesindeki temel konuları çalış; ardından '+levels[idx+1]+' seviyesine geçiş hedefini belirle.':'C2 seviyesindeki ileri kullanım, doğal anlatım ve ince anlam farklarına odaklan.';
+})();
+</script></body></html>
