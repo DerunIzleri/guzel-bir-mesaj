@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "3",
+  "version": "4",
   "stories": [
     {
       "id": "the-lost-key",
@@ -762,6 +762,321 @@
           ],
           "answer": 0,
           "why": "Son paragraf, kalıcı çevresel iyileşmenin sürekli iş birliği gerektirdiğini vurguluyor."
+        }
+      ]
+    },
+    {
+      "id": "a-small-surprise",
+      "title": "A Small Surprise",
+      "level": "A1",
+      "minutes": 2,
+      "summary": "Parkta kaybolan topunu ararken yeni bir arkadaş bulan Sam.",
+      "paragraphs": [
+        {
+          "en": "Sam is in the park with his red ball. He throws the ball, but it goes behind a big tree.",
+          "tr": "Sam kırmızı topuyla parkta. Topu fırlatıyor ama top büyük bir ağacın arkasına gidiyor."
+        },
+        {
+          "en": "Sam looks behind the tree. The ball is not there. He looks near a bench and under a bush.",
+          "tr": "Sam ağacın arkasına bakıyor. Top orada değil. Bir bankın yanına ve bir çalının altına bakıyor."
+        },
+        {
+          "en": "A girl called Emma sees him. She asks, “Are you looking for this?” She has the red ball in her hands.",
+          "tr": "Emma adında bir kız onu görüyor. “Bunu mu arıyorsun?” diye soruyor. Kırmızı top ellerinde."
+        },
+        {
+          "en": "Sam smiles and says, “Yes, thank you!” They play together. Sam goes home with a new friend.",
+          "tr": "Sam gülümsüyor ve “Evet, teşekkür ederim!” diyor. Birlikte oynuyorlar. Sam yeni bir arkadaşla eve dönüyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "throw",
+          "meaning": "fırlatmak, atmak"
+        },
+        {
+          "word": "behind",
+          "meaning": "arkasında"
+        },
+        {
+          "word": "bench",
+          "meaning": "bank"
+        },
+        {
+          "word": "bush",
+          "meaning": "çalı"
+        },
+        {
+          "word": "look for",
+          "meaning": "aramak"
+        },
+        {
+          "word": "together",
+          "meaning": "birlikte"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where is Sam?",
+          "options": [
+            "At school",
+            "In the park",
+            "At home"
+          ],
+          "answer": 1,
+          "why": "İlk cümlede Sam'in parkta olduğu söyleniyor."
+        },
+        {
+          "q": "What is Sam looking for?",
+          "options": [
+            "His red ball",
+            "His bag",
+            "His dog"
+          ],
+          "answer": 0,
+          "why": "Sam kırmızı topunu arıyor."
+        },
+        {
+          "q": "Who finds the ball?",
+          "options": [
+            "Sam's teacher",
+            "His brother",
+            "Emma"
+          ],
+          "answer": 2,
+          "why": "Emma topu bulup Sam'e gösteriyor."
+        },
+        {
+          "q": "What happens at the end?",
+          "options": [
+            "Sam goes home alone",
+            "Sam makes a new friend",
+            "Sam loses his shoes"
+          ],
+          "answer": 1,
+          "why": "Sam ve Emma birlikte oynuyor; Sam yeni bir arkadaş ediniyor."
+        }
+      ]
+    },
+    {
+      "id": "the-evidence-of-change",
+      "title": "The Evidence of Change",
+      "level": "C1",
+      "minutes": 7,
+      "summary": "Bir gazeteci, kasabanın dönüşümüne dair çelişkili tanıklıkları araştırıyor.",
+      "paragraphs": [
+        {
+          "en": "When journalist Maya was commissioned to write about the redevelopment of North Quay, the brief appeared straightforward: document the economic revival that officials attributed to the new waterfront district. The promotional figures were impressive, and the photographs showed crowded cafés where derelict warehouses had once stood.",
+          "tr": "Gazeteci Maya'dan North Quay bölgesinin yeniden geliştirilmesi hakkında yazması istendiğinde görev oldukça basit görünüyordu: Yetkililerin yeni sahil bölgesine bağladığı ekonomik canlanmayı belgelemek. Tanıtım verileri etkileyiciydi; fotoğraflarda bir zamanlar terk edilmiş depoların bulunduğu yerde kalabalık kafeler görülüyordu."
+        },
+        {
+          "en": "Yet the first residents she interviewed offered a less coherent account. Some welcomed the improved public spaces, while others described rising rents and the gradual disappearance of businesses that had served the neighbourhood for generations. Their experiences did not invalidate the official statistics, but they exposed what those figures left unexamined.",
+          "tr": "Ancak görüştüğü ilk sakinler daha az tutarlı, farklı bir tablo çizdi. Bazıları yenilenen kamusal alanları memnuniyetle karşılarken diğerleri artan kiralardan ve kuşaklar boyunca mahalleye hizmet etmiş işletmelerin yavaş yavaş kaybolmasından söz etti. Bu deneyimler resmî istatistikleri geçersiz kılmıyordu; fakat bu rakamların incelemeden bıraktığı noktaları açığa çıkarıyordu."
+        },
+        {
+          "en": "Maya therefore widened her investigation. She compared business registrations with archived planning documents, examined changes in rental prices, and spoke to former shopkeepers who had relocated. A pattern emerged: investment had increased, but its benefits and costs were unevenly distributed across the community.",
+          "tr": "Bu nedenle Maya araştırmasının kapsamını genişletti. İşletme kayıtlarını arşivlenmiş imar belgeleriyle karşılaştırdı, kira fiyatlarındaki değişimleri inceledi ve başka yerlere taşınmış eski esnafla konuştu. Bir örüntü ortaya çıktı: Yatırım artmıştı ancak yararları ve maliyetleri toplum içinde eşit dağılmamıştı."
+        },
+        {
+          "en": "Her editor initially questioned whether such a qualified conclusion would weaken the article. Maya argued that acknowledging competing evidence would make it more credible, not less. She distinguished between correlation and causation, avoiding the claim that redevelopment alone had produced every observed change.",
+          "tr": "Editörü başlangıçta bu kadar ihtiyatlı bir sonucun yazının etkisini azaltıp azaltmayacağını sorguladı. Maya, birbiriyle yarışan kanıtları kabul etmenin yazıyı zayıflatmayacağını, aksine daha güvenilir kılacağını savundu. Korelasyon ile nedenselliği birbirinden ayırdı ve gözlemlenen her değişimin tek nedeninin yeniden geliştirme olduğunu ileri sürmekten kaçındı."
+        },
+        {
+          "en": "The published investigation prompted a public discussion that was more nuanced than the original promotional campaign. It neither dismissed the improvements nor romanticised the past. Instead, it asked who had gained, who had been displaced, and what safeguards might ensure that future investment benefited a broader range of residents.",
+          "tr": "Yayımlanan araştırma, ilk tanıtım kampanyasından daha incelikli bir kamusal tartışma başlattı. Ne iyileştirmeleri reddetti ne de geçmişi romantikleştirdi. Bunun yerine kimin kazanç sağladığını, kimin yerinden edildiğini ve gelecekteki yatırımların daha geniş bir sakin kitlesine yarar sağlaması için hangi güvencelerin gerektiğini sorguladı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "redevelopment",
+          "meaning": "yeniden geliştirme, yeniden yapılandırma"
+        },
+        {
+          "word": "derelict",
+          "meaning": "harap, terk edilmiş"
+        },
+        {
+          "word": "invalidate",
+          "meaning": "geçersiz kılmak"
+        },
+        {
+          "word": "unexamined",
+          "meaning": "incelenmemiş, sorgulanmamış"
+        },
+        {
+          "word": "unevenly distributed",
+          "meaning": "eşit olmayan biçimde dağılmış"
+        },
+        {
+          "word": "qualified conclusion",
+          "meaning": "ihtiyatlı / koşullu sonuç"
+        },
+        {
+          "word": "correlation",
+          "meaning": "korelasyon, ilişki"
+        },
+        {
+          "word": "causation",
+          "meaning": "nedensellik"
+        },
+        {
+          "word": "safeguard",
+          "meaning": "güvence, koruyucu önlem"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Maya broaden her investigation?",
+          "options": [
+            "The official account did not reflect all residents' experiences",
+            "She could not find any photographs",
+            "Her editor asked her to change the subject"
+          ],
+          "answer": 0,
+          "why": "Sakinlerin anlatıları, resmî rakamların açıklamadığı etkileri gösterdi."
+        },
+        {
+          "q": "What did Maya's comparison reveal?",
+          "options": [
+            "No investment had taken place",
+            "Investment increased, but its effects were uneven",
+            "Every local business became more profitable"
+          ],
+          "answer": 1,
+          "why": "Yatırım artmış olsa da kazanç ve maliyetler toplumda eşit dağılmamıştı."
+        },
+        {
+          "q": "Why did Maya distinguish correlation from causation?",
+          "options": [
+            "To avoid making an unsupported claim about the sole cause of change",
+            "To prove that statistics were useless",
+            "To remove residents' opinions from the article"
+          ],
+          "answer": 0,
+          "why": "Birlikte görülen değişimlerin tek bir gelişme tarafından doğrudan oluşturulduğunu kanıtlamadığını dikkate aldı."
+        },
+        {
+          "q": "Which best describes the article's approach?",
+          "options": [
+            "Uncritical celebration",
+            "Nostalgic rejection of all development",
+            "Balanced examination of benefits, costs and evidence"
+          ],
+          "answer": 2,
+          "why": "Yazı hem olumlu gelişmeleri hem de yerinden edilme gibi maliyetleri kanıta dayalı biçimde ele aldı."
+        }
+      ]
+    },
+    {
+      "id": "the-limits-of-optimization",
+      "title": "The Limits of Optimization",
+      "level": "C2",
+      "minutes": 8,
+      "summary": "Bir araştırma ekibi, her şeyi ölçülebilir hâle getirmenin kararları neden iyileştirmeyebileceğini keşfediyor.",
+      "paragraphs": [
+        {
+          "en": "The consultancy's model was elegant in its simplicity. By translating a complex public service into a set of measurable indicators, it promised to identify inefficiencies, rank competing priorities, and allocate resources with a degree of consistency that human judgement, it was argued, could scarcely match. Its apparent neutrality was part of its appeal.",
+          "tr": "Danışmanlık şirketinin modeli sadeliğiyle etkileyiciydi. Karmaşık bir kamu hizmetini ölçülebilir göstergelere dönüştürerek verimsizlikleri belirlemeyi, birbiriyle yarışan öncelikleri sıralamayı ve kaynakları insan yargısının güçlükle ulaşabileceği bir tutarlılıkla dağıtmayı vaat ediyordu. Görünürde tarafsız olması da cazibesinin bir parçasıydı."
+        },
+        {
+          "en": "During the pilot, however, staff began adapting their behaviour to what the system rewarded. Cases that could be resolved quickly were prioritised, while complicated situations requiring sustained attention accumulated. The dashboard registered an improvement in throughput, even as the people most in need of assistance experienced longer delays.",
+          "tr": "Ancak pilot uygulama sırasında çalışanlar davranışlarını sistemin ödüllendirdiği ölçütlere göre uyarlamaya başladı. Hızla çözülebilen dosyalara öncelik verilirken sürekli ilgi gerektiren karmaşık durumlar birikti. Gösterge paneli işlem hacminde iyileşme kaydetti; buna karşın en fazla yardıma ihtiyaç duyan kişiler daha uzun gecikmeler yaşadı."
+        },
+        {
+          "en": "The discrepancy was not evidence of individual misconduct. It was a predictable consequence of treating proxies as though they were the underlying objectives. Once a measure became a target, participants had an incentive to optimise the measure itself, sometimes at the expense of the purpose it was intended to represent.",
+          "tr": "Bu tutarsızlık, bireysel suistimalin kanıtı değildi. Dolaylı göstergeleri asıl hedeflerin kendisiymiş gibi ele almanın öngörülebilir sonucuydu. Bir ölçüt hedef hâline geldiğinde katılımcılar, bazen temsil etmesi gereken amaca zarar verme pahasına, ölçütün kendisini eniyileme teşviki kazanıyordu."
+        },
+        {
+          "en": "The review panel recommended neither abandoning measurement nor granting the model greater authority. It proposed combining quantitative indicators with case audits, staff testimony, and periodic reassessment of the assumptions embedded in the scoring system. Crucially, it insisted that exceptions should be explainable rather than automatically treated as failures of compliance.",
+          "tr": "İnceleme kurulu ne ölçümden vazgeçilmesini ne de modele daha fazla yetki verilmesini önerdi. Nicel göstergelerin dosya denetimleri, çalışan tanıklıkları ve puanlama sistemine gömülü varsayımların düzenli olarak yeniden değerlendirilmesiyle birleştirilmesini teklif etti. En önemlisi, istisnaların otomatik olarak kurallara uyumsuzluk sayılması yerine açıklanabilir olması gerektiğini vurguladı."
+        },
+        {
+          "en": "The revised framework was less tidy and more demanding to administer. Nevertheless, it made visible the trade-offs that the original model had obscured. The team came to regard optimisation not as a destination, but as a provisional exercise whose legitimacy depended on whether the people affected could question its criteria and challenge its consequences.",
+          "tr": "Gözden geçirilmiş çerçeve daha az düzenliydi ve uygulanması daha fazla emek gerektiriyordu. Bununla birlikte ilk modelin gizlediği ödünleşimleri görünür kıldı. Ekip, eniyilemeyi bir varış noktası olarak değil; meşruiyeti, etkilenen insanların ölçütlerini sorgulayıp sonuçlarına itiraz edebilmesine bağlı geçici bir çalışma olarak görmeye başladı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "consultancy",
+          "meaning": "danışmanlık şirketi"
+        },
+        {
+          "word": "allocate",
+          "meaning": "tahsis etmek, paylaştırmak"
+        },
+        {
+          "word": "throughput",
+          "meaning": "işlem hacmi, işleme kapasitesi"
+        },
+        {
+          "word": "discrepancy",
+          "meaning": "uyuşmazlık, tutarsızlık"
+        },
+        {
+          "word": "proxy",
+          "meaning": "dolaylı gösterge / vekil ölçüt"
+        },
+        {
+          "word": "embedded",
+          "meaning": "içine yerleşmiş, gömülü"
+        },
+        {
+          "word": "compliance",
+          "meaning": "uyum, kurallara riayet"
+        },
+        {
+          "word": "trade-off",
+          "meaning": "ödünleşim; bir kazanım karşılığında verilen şey"
+        },
+        {
+          "word": "provisional",
+          "meaning": "geçici, kesinleşmemiş"
+        },
+        {
+          "word": "legitimacy",
+          "meaning": "meşruiyet"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What unintended effect emerged during the pilot?",
+          "options": [
+            "Staff prioritised cases that improved the measured indicators",
+            "All complex cases were resolved more quickly",
+            "The model stopped collecting data"
+          ],
+          "answer": 0,
+          "why": "Çalışanlar sistemin ödüllendirdiği hızlı çözülebilen dosyalara yöneldi; karmaşık dosyalar birikti."
+        },
+        {
+          "q": "What does the passage mean by treating proxies as objectives?",
+          "options": [
+            "Using indirect measures as if they were the real goals",
+            "Removing all numerical information",
+            "Allowing clients to choose the staff"
+          ],
+          "answer": 0,
+          "why": "Modelde ölçülen göstergeler, temsil etmeleri gereken asıl amaçların yerine geçti."
+        },
+        {
+          "q": "Why does the panel recommend case audits and staff testimony?",
+          "options": [
+            "To replace evidence with personal preference",
+            "To reveal effects that quantitative indicators may conceal",
+            "To make the system impossible to evaluate"
+          ],
+          "answer": 1,
+          "why": "Nitel ve dosya bazlı incelemeler, sayısal göstergelerin görünür kılamadığı sonuçları ortaya çıkarabilir."
+        },
+        {
+          "q": "Which conclusion is most consistent with the final paragraph?",
+          "options": [
+            "Optimisation is legitimate only when its criteria and consequences can be challenged",
+            "A perfect model can eliminate every trade-off",
+            "Measurement should never influence public decisions"
+          ],
+          "answer": 0,
+          "why": "Metin, eniyilemenin meşruiyetini etkilenen kişilerin ölçütleri ve sonuçları sorgulayabilmesine bağlıyor."
         }
       ]
     }
