@@ -1112,6 +1112,173 @@ function openLesson(x){
  ['I thought he was ready, but he wasn’t ___.',['so','it','one'],0,'Be so, önceki sıfat veya durumu tekrar etmeden karşılayabilir.']]
  });
 
+
+ // Kalan teknik İngilizce ve genişletilmiş CEFR konuları.
+ Object.assign(assessmentPools,{
+ 'Bilgisayar parçaları':[
+ ['The keyboard is used ___ text.',['typing','to type','type'],1,'Be used to + fiil değil, be used to + amaç yapısında to + yalın fiil kullanılır.'],
+ ['The CPU is the ___ of the computer.',['brain','screen','printer'],0,'CPU bilgisayarın işlemlerini yürüten temel işlem birimidir; yaygın benzetme brain şeklindedir.'],
+ ['You can see images on the ___.',['monitor','mouse','router'],0,'Monitor görüntüyü gösteren ekrandır.'],
+ ['RAM stores data ___ the computer is running.',['while','because of','despite'],0,'While, bilgisayar çalıştığı sırada anlamını verir.'],
+ ['A ___ connects a computer to a network.',['router','keyboard','speaker'],0,'Router ağlar arasında veri yönlendiren cihazdır.']],
+ 'Teknik talimatlar':[
+ ['First, ___ the power cable.',['connect','connected','connecting'],0,'Talimatlarda emir kipinde fiilin yalın hâli kullanılır.'],
+ ['Please ___ the application before restarting.',['close','closes','closed'],0,'Please sonrasında emir kipinde yalın fiil gelir.'],
+ ['Make sure that the device ___ switched off.',['is','are','be'],0,'Device tekil olduğu için is gerekir.'],
+ ['Do not ___ the cable while the system is running.',['disconnect','disconnected','disconnecting'],0,'Olumsuz emir Do not + yalın fiil ile kurulur.'],
+ ['After you install the driver, ___ the computer.',['restart','restarts','restarted'],0,'Sıralı talimatlarda emir kipi kullanılır.']],
+ 'Ağ bağlantısı anlatımı':[
+ ['The workstation is connected ___ the switch.',['at','to','with'],1,'Connected to, bir cihaza/ağa bağlantıyı ifade eder.'],
+ ['The server assigns an IP address ___ each client.',['for','to','at'],1,'Assign something to someone/something kalıbı kullanılır.'],
+ ['Data travels ___ the network.',['through','between','under'],0,'Through, ağın içinden geçişi anlatır.'],
+ ['The devices are on the same ___.',['subnet','keyboard','display'],0,'Aynı alt ağdaki cihazlar same subnet ifadesiyle anlatılır.'],
+ ['The connection was lost ___ a cable fault.',['due to','although','unless'],0,'Due to + isim, bir arızanın nedenini belirtir.']],
+ 'Sorun bildirme':[
+ ['The printer is not ___.',['respond','responding','responded'],1,'Be + not sonrasında devam eden eylem için responding kullanılır.'],
+ ['I cannot access the server. I get an error ___.',['message','messaging','messaged'],0,'Error message, hata iletisi anlamındaki isim tamlamasıdır.'],
+ ['The application ___ unexpectedly.',['crashed','crashing','crash'],0,'Geçmişte gerçekleşmiş arıza past simple ile crashed şeklinde anlatılır.'],
+ ['Users are unable ___ the shared folder.',['access','to access','accessing'],1,'Unable sonrasında to + infinitive gelir.'],
+ ['The issue occurs ___ I sign in.',['when','during','because'],0,'When, sorunun hangi durumda ortaya çıktığını belirtir.']],
+ 'Yapılması gereken işlemler':[
+ ['You need ___ the driver.',['update','updating','to update'],2,'Need to + fiilin yalın hâli gereklilik bildirir.'],
+ ['The technician should ___ the logs.',['checks','check','checking'],1,'Should sonrasında yalın fiil kullanılır.'],
+ ['The device must ___ before maintenance.',['be disconnected','disconnect','disconnected'],0,'Edilgen zorunluluk must be + V3 ile kurulur.'],
+ ['We have to ___ the backup first.',['create','created','creating'],0,'Have to sonrasında yalın fiil gelir.'],
+ ['It is necessary ___ the settings.',['change','changing','to change'],2,'It is necessary to + infinitive kalıbı kullanılır.']],
+ 'Teknik süreçler':[
+ ['The server ___ an IP address automatically.',['assigns','assign','assigning'],0,'Sistemlerin genel işleyişi present simple ile anlatılır; server tekildir.'],
+ ['When a client connects, the DHCP server ___ an address.',['provides','provide','provided'],0,'Genel süreçte present simple kullanılır; server öznesi tekildir.'],
+ ['The system checks the password before it ___ access.',['grants','grant','granting'],0,'Özne system tekil olduğu için grants kullanılır.'],
+ ['The router ___ packets to the destination network.',['forward','forwards','forwarding'],1,'Tekil üçüncü şahıs öznesiyle fiile -s eklenir.'],
+ ['If authentication fails, the system ___ the request.',['rejects','reject','rejected'],0,'Genel teknik kural present simple ile ifade edilir.']],
+ 'Edilgen teknik anlatım':[
+ ['The account was ___ by the administrator.',['disable','disabled','disabling'],1,'Past passive was + V3: was disabled.'],
+ ['The files are ___ every night.',['back up','backed up','backing up'],1,'Passive yapıda are + V3 kullanılır.'],
+ ['The update will be ___ tomorrow.',['install','installed','installing'],1,'Future passive will be + V3 ile kurulur.'],
+ ['The data has been ___.',['encrypt','encrypted','encrypting'],1,'Present perfect passive has been + V3 yapısını kullanır.'],
+ ['The devices must be ___ before use.',['configure','configured','configuring'],1,'Modal passive must be + V3 biçimindedir.']],
+ 'Koşullu sorun giderme':[
+ ['If the DNS server is unavailable, name resolution ___.',['fails','will fail','would failed'],1,'Gerçekçi gelecek/sonuç koşulunda if + present, will + fiil kullanılır.'],
+ ['If the cable is loose, ___ it firmly.',['connect','connected','connecting'],0,'Talimat niteliğindeki sonuç cümlesi emir kipiyle kurulabilir.'],
+ ['If the service does not start, ___ the event logs.',['check','checking','checked'],0,'Koşuldan sonra verilen yönerge emir kipindedir.'],
+ ['If the disk is full, the backup ___ complete.',['may not','must to','does not to'],0,'May not, olumsuz olasılık bildirir.'],
+ ['Unless you restart the device, the change ___.',['will not apply','would not applied','does not applied'],0,'Unless “if not” anlamındadır; sonuçta will not apply kullanılır.']],
+ 'Kayıt ve raporlama':[
+ ['The logs ___ that the service has stopped.',['indicates','indicate','indicating'],1,'Logs çoğuldur; present simple fiil yalın kalır.'],
+ ['The report ___ three failed login attempts.',['records','record','recording'],0,'Report tekil özne olduğu için records kullanılır.'],
+ ['The data suggests ___ a network issue.',['there is','there are','it be'],0,'Data burada tekil/kitlesel isim gibi ele alınır; there is uygundur.'],
+ ['According ___ the log file, the error occurred at noon.',['to','for','with'],0,'According to, kaynağa dayalı raporlama kalıbıdır.'],
+ ['The incident was reported ___ the support team.',['by','from','with'],0,'Edilgen cümlede eylemi yapan by ile belirtilir.']],
+ 'Kök neden analizi':[
+ ['The outage appears ___ caused by a routing issue.',['to have been','being','have'],0,'Appears to have been + V3 geçmişteki olası nedeni temkinli ifade eder.'],
+ ['The failure was likely ___ by a configuration change.',['cause','caused','causing'],1,'Was likely caused, edilgen geçmiş yapıdır.'],
+ ['We found no evidence ___ hardware failure.',['of','to','for'],0,'Evidence of + isim kalıbı kullanılır.'],
+ ['The issue may have resulted ___ a DNS misconfiguration.',['from','to','with'],0,'Result from, bir şeyden kaynaklanmak anlamındadır.'],
+ ['Further testing is required ___ confirm the cause.',['for','to','so'],1,'Is required to + infinitive, yapılması gereken amacı belirtir.']],
+ 'Used to / be used to':[
+ ['I ___ work nights, but not anymore.',['used to','am used to','use to'],0,'Used to + yalın fiil geçmiş alışkanlığı anlatır.'],
+ ['She is used to ___ under pressure.',['work','working','worked'],1,'Be used to sonrasında isim veya gerund gelir.'],
+ ['Did you ___ live here?',['used to','use to','using to'],1,'Did yardımcı fiilinden sonra use to yazılır.'],
+ ['They are getting used to ___ remotely.',['work','working','worked'],1,'Get used to sonrasında gerund kullanılır.'],
+ ['There used to ___ a cinema here.',['be','being','been'],0,'Used to sonrasında yalın be kullanılır.']],
+ 'Question tags':[
+ ['You are a technician, ___?',['are you','aren’t you','don’t you'],1,'Olumlu be cümlesi olumsuz be question tag alır.'],
+ ['She doesn’t work here, ___?',['does she','doesn’t she','is she'],0,'Olumsuz geniş zaman cümlesine olumlu does she gelir.'],
+ ['They finished the task, ___?',['didn’t they','don’t they','weren’t they'],0,'Past simple olumlu cümlesinin tag yapısı didn’t + özne olur.'],
+ ['Let’s start, ___?',['will we','shall we','do we'],1,'Let’s önerisinin standart question tag biçimi shall we? olur.'],
+ ['I am late, ___?',['am I','aren’t I','isn’t I'],1,'I am olumlu cümlesinin yerleşik tag biçimi aren’t I? olur.']],
+ 'Indirect questions':[
+ ['Could you tell me where the station ___?',['is','is it','does'],0,'Dolaylı soruda düz cümle sırası korunur: where the station is.'],
+ ['Do you know what time the meeting ___?',['starts','does start','does it start'],0,'Dolaylı soru bölümünde yardımcı fiil devri yapılmaz.'],
+ ['I wonder ___ he is coming.',['whether','that whether','what'],0,'Yes/no dolaylı sorularda whether veya if kullanılır.'],
+ ['Would you mind telling me how ___ this?',['does it work','it works','works it'],1,'Dolaylı soru kelime grubunda özne fiilden önce gelir.'],
+ ['Can you explain why the system ___?',['failed','did fail','did it fail'],0,'Why yan cümlesinde normal cümle sırası kullanılır.']],
+ 'Phrasal verbs':[
+ ['Please ___ the computer before leaving.',['turn off','turn up','turn into'],0,'Turn off, cihazı kapatmak anlamında ayrılabilir phrasal verbdür.'],
+ ['We need to ___ the problem.',['look into','look after','look up to'],0,'Look into, bir sorunu araştırmak anlamına gelir.'],
+ ['The meeting was ___ until Friday.',['put off','put on','put out'],0,'Put off, ertelemek anlamındadır.'],
+ ['I will ___ the information online.',['look up','look after','look into'],0,'Look up, sözlükte veya kaynakta bilgi aramak demektir.'],
+ ['Can you ___ this form?',['fill in','fill up','fill over'],0,'Fill in a form, form doldurmak için kullanılır.']],
+ 'Gerund ve infinitive anlam farkları':[
+ ['Remember ___ the door before you leave.',['locking','to lock','lock'],1,'Remember to do, yapılacak işi unutmamak anlamındadır.'],
+ ['I remember ___ him years ago.',['to meet','meeting','meet'],1,'Remember doing, geçmişte yapılan işi hatırlamak demektir.'],
+ ['He stopped ___ because he was tired.',['to work','working','work'],1,'Stop doing, yapılan eylemi bırakmak anlamındadır.'],
+ ['He stopped ___ some water.',['drinking','to drink','drink'],1,'Stop to do, başka bir işi yapmak için durmak demektir.'],
+ ['Try ___ the router; it may solve the issue.',['restarting','to restarting','restarted'],0,'Try doing, çözüm olarak bir yöntemi denemeyi anlatır.']],
+ 'Relative clauses: defining / non-defining':[
+ ['My brother, ___ lives in Ankara, is a doctor.',['that','who','whose'],1,'Virgüllü non-defining clause içinde kişi için who kullanılır; that kullanılmaz.'],
+ ['The laptop ___ I bought is very fast.',['which','who','where'],0,'Cansız varlığı tanımlayan defining clause içinde which kullanılır.'],
+ ['Adana, ___ is in southern Türkiye, has hot summers.',['that','which','who'],1,'Non-defining clause içinde that kullanılmaz; which kullanılır.'],
+ ['The engineer ___ designed the system won an award.',['who','where','whose'],0,'Kişiyi tanımlayan defining clause içinde who kullanılır.'],
+ ['The company for ___ she works is international.',['who','which','where'],1,'Edat sonrasında şirket gibi cansız varlık için which kullanılır.']],
+ 'Noun clauses':[
+ ['I believe ___ he is honest.',['that','what','where'],0,'That, believe fiilinin nesnesi olan noun clause başlatır.'],
+ ['What she said ___ true.',['are','is','be'],1,'What-clause tekil bir bütün olarak değerlendirilir.'],
+ ['We don’t know ___ the meeting will start.',['when','which','who'],0,'When, toplantının başlayacağı zamanı bildiren noun clause başlatır.'],
+ ['The question is ___ we have enough time.',['whether','what','who'],0,'Whether, seçenek/belirsizlik içeren noun clause başlatabilir.'],
+ ['I wonder ___ they rejected the proposal.',['why','which','whose'],0,'Why, neden bilgisini veren noun clause başlatır.']],
+ 'Linkers and discourse markers':[
+ ['The system was old. ___, it performed well.',['However','Because','Therefore'],0,'However, önceki ifadeye karşıtlık ekler.'],
+ ['The server was down; ___, users could not log in.',['therefore','although','meanwhile'],0,'Therefore, neden-sonuç ilişkisinde sonucu belirtir.'],
+ ['___ the heavy traffic, we arrived on time.',['Despite','Although','Because'],0,'Despite sonrasında isim öbeği gelir.'],
+ ['The update is useful. ___, it fixes several security issues.',['Moreover','Nevertheless','Otherwise'],0,'Moreover, ek bilgi sunar.'],
+ ['You must save the file; ___, your changes may be lost.',['otherwise','furthermore','similarly'],0,'Otherwise, aksi durumda oluşacak sonucu belirtir.']],
+ 'Advanced inversion':[
+ ['Under no circumstances ___ share your password.',['you should','should you','you do'],1,'Under no circumstances başa gelince inversion gerekir.'],
+ ['No sooner had the update finished ___ the server restarted.',['when','than','then'],1,'No sooner ... than kalıbı kullanılır.'],
+ ['Little ___ that the system had failed.',['we knew','did we know','we did knew'],1,'Little başta kullanıldığında did + özne + yalın fiil gelir.'],
+ ['Only after the test ___ the defect.',['we discovered','did we discover','we did discovered'],1,'Only after başa gelince yardımcı fiil özneden önce gelir.'],
+ ['So difficult ___ that nobody solved it.',['the problem was','was the problem','did the problem'],1,'So + adjective başa gelince inversion yapılır.']],
+ 'Subjunctive and formal mandative forms':[
+ ['The manager insisted that he ___ present.',['is','be','was'],1,'Formal mandative subjunctive yapısında that sonrasında yalın fiil be kullanılır.'],
+ ['They recommended that the report ___ revised.',['be','is','was'],0,'Edilgen subjunctive: that + subject + be + V3.'],
+ ['It is essential that every user ___ the policy.',['follows','follow','followed'],1,'Essential that yapısında formal subjunctive yalın fiil kullanır.'],
+ ['The board demanded that she ___ immediately.',['resigns','resign','resigned'],1,'Demand that sonrasında subjunctive yalın fiil gelir.'],
+ ['It is vital that the data ___ protected.',['is','be','was'],1,'Formal mandative passive yapıda be + V3 kullanılır.']],
+ 'Advanced hedging':[
+ ['The results ___ suggest a possible improvement.',['seem to','must','will'],0,'Seem to, iddiayı kesinlikten uzak ve temkinli sunar.'],
+ ['This may ___ indicate a configuration issue.',['possibly','definitely','certainly'],0,'May possibly, olasılığı temkinli biçimde ifade eder.'],
+ ['It would appear ___ the service is unstable.',['that','what','which'],0,'It would appear that, ihtiyatlı çıkarım kalıbıdır.'],
+ ['The findings are ___ consistent with the hypothesis.',['broadly','absolutely','never'],0,'Broadly consistent, genel olarak uyumlu demektir ve iddiayı sınırlar.'],
+ ['There is ___ evidence to support this claim.',['some','no any','many'],0,'There is some evidence, ölçülü destek ifadesidir.']],
+ 'Nominalisation':[
+ ['We decided to expand the network. → We made a ___ to expand the network.',['decide','decision','deciding'],1,'Decide fiilinin isimleşmiş biçimi decisiondır.'],
+ ['The system failed. → There was a system ___.',['failure','failing','fail'],0,'Fail fiilinin isim biçimi failuredır.'],
+ ['They analysed the data. → Their ___ of the data was thorough.',['analysis','analyse','analysing'],0,'Analyse fiilinin isim biçimi analysisdir.'],
+ ['The company improved security. → There was an ___ in security.',['improve','improvement','improving'],1,'Improve fiilinden improvement isimleşmesi türetilir.'],
+ ['The team agreed. → The team reached an ___.',['agree','agreement','agreeing'],1,'Agree fiilinin isim biçimi agreementtır.']],
+ 'Complex passive structures':[
+ ['The suspect is believed ___ the country.',['to leave','to have left','leaving'],1,'Geçmişte gerçekleştiği düşünülen eylem: is believed to have + V3.'],
+ ['The system is thought ___ by an external attacker.',['to compromise','to have been compromised','compromising'],1,'Geçmiş edilgen çıkarım: is thought to have been + V3.'],
+ ['The files are reported ___ deleted.',['to have been','being','have'],0,'Are reported to have been + V3, geçmiş edilgen raporlamadır.'],
+ ['The new policy is expected ___ next month.',['to introduce','to be introduced','introducing'],1,'Beklenen edilgen eylem: to be + V3.'],
+ ['He was made ___ the password.',['change','to change','changing'],1,'Make fiilinin passive biçiminden sonra to-infinitive gelir.']],
+ 'Advanced collocation and idiomatic precision':[
+ ['The team needs to ___ a decision.',['do','make','take up'],1,'Make a decision, doğru kelime eşleşmesidir.'],
+ ['The update had a ___ impact on performance.',['strong','significant','heavy'],1,'Significant impact, doğal akademik/teknik eşdizimdir.'],
+ ['We must ___ attention to the warning.',['pay','give','make'],0,'Pay attention to, dikkat etmek anlamında sabit eşdizimdir.'],
+ ['The evidence ___ the conclusion.',['strongly supports','heavily makes','deeply does'],0,'Strongly supports, doğal fiil-zarf eşdizimidir.'],
+ ['The company aims to ___ its market share.',['rise','increase','grow up'],1,'Increase market share, doğru iş İngilizcesi eşdizimidir.']],
+ 'Pragmatics: implication and register':[
+ ['“Would you mind closing the window?” is typically a ___.',['polite request','direct order','past habit'],0,'Would you mind, nazik rica kalıbıdır.'],
+ ['“Could you possibly help?” sounds more ___ than “Help me.”',['formal and polite','aggressive','casual slang'],0,'Could you possibly, rica tonunu yumuşatır.'],
+ ['In a formal email, “Hey!” is usually ___ than “Dear Ms Brown,”.',['less formal','more formal','more precise'],0,'Hey daha samimi ve daha az resmî hitaptır.'],
+ ['“That’s interesting” may imply doubt depending on ___.',['context and intonation','spelling only','verb tense only'],0,'Pragmatik anlam bağlam ve ses tonuyla değişebilir.'],
+ ['“I’m afraid we cannot approve this” is a ___ refusal.',['softened','rude','literal command'],0,'I’m afraid, olumsuz yanıtı yumuşatan nezaket ifadesidir.']],
+ 'Rhetorical emphasis and information structure':[
+ ['What matters most ___ the result.',['are','is','be'],1,'What-clause vurgulanan tekil içerik gibi ele alınır; is kullanılır.'],
+ ['It was the manager ___ approved the change.',['which','who','where'],1,'Kişi vurgulayan cleft yapısında who kullanılır.'],
+ ['The key point is ___ we need more evidence.',['that','what','who'],0,'That-clause, is sonrasında açıklanan temel noktayı verir.'],
+ ['Not the cost but the delay ___ the main issue.',['are','is','be'],1,'Not A but B yapısında fiil B öznesine, burada delay’e uyar.'],
+ ['What I want to stress ___ the urgency of the issue.',['are','is','be'],1,'What-clause tekil özne gibi davranır ve is alır.']],
+ 'Discourse cohesion and reference':[
+ ['The server failed. ___ caused the outage.',['This','Those','Who'],0,'This, önceki cümledeki duruma geri gönderimde bulunur.'],
+ ['Several devices were affected. ___ were restarted.',['They','It','Its'],0,'Çoğul devices için they zamiri kullanılır.'],
+ ['The first solution was expensive. The second one was cheaper; ___, it was slower.',['however','because','therefore'],0,'However, karşıtlık kurarak ikinci çözümün dezavantajını ekler.'],
+ ['The company changed its policy. ___ decision affected all users.',['This','These','Those'],0,'This decision, önceki cümledeki karara gönderim yapar.'],
+ ['The logs were incomplete. ___, the cause remained unclear.',['As a result','For example','Similarly'],0,'As a result, önceki durumun sonucunu bağlar.']]
+ });
+
  const item=questionBank[x[1]];
  const assessment=assessmentPools[x[1]]||null;
  let panel=document.getElementById('grammarLessonDetail');
