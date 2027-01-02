@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "7",
+  "version": "8",
   "stories": [
     {
       "id": "the-lost-key",
@@ -3105,6 +3105,159 @@
         "Countable / uncountable",
         "Some / any",
         "Present continuous"
+      ]
+    },
+    {
+      "id": "the-quiet-correction",
+      "title": "The Quiet Correction",
+      "level": "A1",
+      "minutes": 3,
+      "summary": "Bir öğrenci yanlış cevabını fark edip doğru biçimi öğrenir.",
+      "paragraphs": [
+        {
+          "en": "Lena does not understand the last question. She checks her notes again.",
+          "tr": "Lena son soruyu anlamıyor. Notlarını yeniden kontrol ediyor."
+        },
+        {
+          "en": "Her teacher asks, “Is the answer clear now?” Lena says, “No, it is not. I need one more example.”",
+          "tr": "Öğretmeni “Cevap şimdi açık mı?” diye soruyor. Lena “Hayır, değil. Bir örneğe daha ihtiyacım var.” diyor."
+        },
+        {
+          "en": "The teacher gives an example, and Lena corrects her sentence.",
+          "tr": "Öğretmen bir örnek veriyor ve Lena cümlesini düzeltiyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "decision",
+          "meaning": "karar"
+        },
+        {
+          "word": "result",
+          "meaning": "sonuç"
+        },
+        {
+          "word": "explain",
+          "meaning": "açıklamak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does the character act?",
+          "options": [
+            "To solve the situation",
+            "To make it worse",
+            "To leave without a reason"
+          ],
+          "answer": 0,
+          "why": "Karakter, karşılaştığı durumu çözmek için harekete geçiyor."
+        }
+      ],
+      "topics": [
+        "Olumsuz cümle",
+        "To be: am / is / are"
+      ]
+    },
+    {
+      "id": "the-highest-bridge",
+      "title": "The Highest Bridge",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Üç köprü arasında en güvenli olanı seçen bir ekip.",
+      "paragraphs": [
+        {
+          "en": "The team compares three bridges before opening the walking route.",
+          "tr": "Ekip yürüyüş yolunu açmadan önce üç köprüyü karşılaştırıyor."
+        },
+        {
+          "en": "The old bridge is longer, but the new bridge is the strongest and the safest.",
+          "tr": "Eski köprü daha uzun ama yeni köprü en güçlü ve en güvenli olanı."
+        },
+        {
+          "en": "They choose the safest bridge and explain their decision to the visitors.",
+          "tr": "En güvenli köprüyü seçiyorlar ve kararlarını ziyaretçilere açıklıyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "decision",
+          "meaning": "karar"
+        },
+        {
+          "word": "result",
+          "meaning": "sonuç"
+        },
+        {
+          "word": "explain",
+          "meaning": "açıklamak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does the character act?",
+          "options": [
+            "To solve the situation",
+            "To make it worse",
+            "To leave without a reason"
+          ],
+          "answer": 0,
+          "why": "Karakter, karşılaştığı durumu çözmek için harekete geçiyor."
+        }
+      ],
+      "topics": [
+        "Superlatives",
+        "Comparatives"
+      ]
+    },
+    {
+      "id": "the-shared-task",
+      "title": "The Shared Task",
+      "level": "C2",
+      "minutes": 3,
+      "summary": "İki ekip aynı görevi tamamlayınca tekrar etmeyen doğal ifadeler kullanır.",
+      "paragraphs": [
+        {
+          "en": "The first team completed the audit, and the second did too.",
+          "tr": "İlk ekip denetimi tamamladı, ikinci ekip de."
+        },
+        {
+          "en": "One group used the new checklist; the other did not.",
+          "tr": "Bir grup yeni kontrol listesini kullandı, diğeri kullanmadı."
+        },
+        {
+          "en": "The report was concise because repeated information was left out where the meaning was already clear.",
+          "tr": "Rapor özlüydü çünkü anlamın zaten açık olduğu yerlerde tekrarlanan bilgiler çıkarılmıştı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "decision",
+          "meaning": "karar"
+        },
+        {
+          "word": "result",
+          "meaning": "sonuç"
+        },
+        {
+          "word": "explain",
+          "meaning": "açıklamak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does the character act?",
+          "options": [
+            "To solve the situation",
+            "To make it worse",
+            "To leave without a reason"
+          ],
+          "answer": 0,
+          "why": "Karakter, karşılaştığı durumu çözmek için harekete geçiyor."
+        }
+      ],
+      "topics": [
+        "Ellipsis and substitution",
+        "Advanced modality"
       ]
     }
   ]
