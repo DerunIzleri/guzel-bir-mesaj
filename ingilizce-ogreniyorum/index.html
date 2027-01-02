@@ -1570,6 +1570,7 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
  let mastery={};try{mastery=JSON.parse(localStorage.getItem(masteryKey)||'{}')||{}}catch(e){mastery={}}
  const previous=mastery[x[1]]||{attempts:0,correct:0,mastered:false};
  let questionIndex=0,correctCount=0,answered=false,round=[];
+ let renderQuestion;
  if(assessment){
   // Soru havuzlarını güvenli, aynı dilbilgisi kalıbını koruyan bağlam değişimleriyle genişlet.
   const contextSwaps=[
@@ -1596,7 +1597,7 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
    });
    return found;
   };
-  const renderQuestion=()=>{
+  renderQuestion=()=>{
    answered=false;const current=round[questionIndex],v=current.v;
    progress.textContent='SORU '+(questionIndex+1)+' / '+round.length+' · DOĞRU '+correctCount;
    q.textContent=v[0];choices.replaceChildren();feedback.className='grammar-feedback';feedback.textContent='';
