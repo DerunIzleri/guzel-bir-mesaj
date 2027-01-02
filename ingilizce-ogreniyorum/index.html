@@ -2365,6 +2365,20 @@ function explain(raw){
  out+='<p class="small muted">Not: Bu çevrimdışı öğretmen, kayıtlı sözlük ve konu açıklamalarını kullanır. Kapsam dışı serbest cümlelerde kesin çeviri veya otomatik doğruluk iddiasında bulunmaz.</p>';
  return out;
 }
+function assessEnglishSentence(input){
+ const s=String(input||'').trim().replace(/[.!?]+$/,'');
+ const words=s.split(/\\s+/);
+ if(words.length<2||words.length>30||!/[a-z]/i.test(s))return null;
+ const lower=s.toLowerCase();
+ const fixes=[
+  {re:/\\b(he|she|it)\\s+(go|do|have|watch|wash|study|try|play|work|like|want|need|know|say|make|take|come|eat|drink|read|write)\\b/i,make:m=>s.replace(m[0],m[1]+' '+({go:'goes',do:'does',have:'has',watch:'watches',wash:'washes',study:'studies',try:'tries',play:'plays',work:'works',like:'likes',want:'wants',need:'needs',know:'knows',say:'says',make:'makes',take:'takes',come:'comes',eat:'eats',drink:'drinks',read:'reads',write:'writes'}[m[2].toLowerCase()]||m[2]+'s'),why:'He / She / It ile geniş zamanda fiile genellikle -s veya -es gelir. have fiili has olur.'},
+  {re:/\\b(do|does)\\s+(goes|does|has|watches|washes|studies|tries|plays|works|likes|wants|needs|knows|says|makes|takes|comes|eats|drinks|reads|writes)\\b/i,make:m=>s.replace(m[0],m[1]+' '+({goes:'go',does:'do',has:'have',watches:'watch',washes:'wash',studies:'study',tries:'try',plays:'play',works:'work',likes:'like',wants:'want',needs:'need',knows:'know',says:'say',makes:'make',takes:'take',comes:'come',eats:'eat',drinks:'drink',reads:'read',writes:'write'}[m[2].toLowerCase()]||m[2]),why:'Do / Does yardımcı fiilinden sonra ana fiil yalın hâlde kullanılır.'},
+  {re:/\\bdid\\s+(went|saw|ate|drank|came|took|made|wrote|read|played|worked|studied|watched|had)\\b/i,make:m=>s.replace(m[0],'did '+({went:'go',saw:'see',ate:'eat',drank:'drink',came:'come',took:'take',made:'make',wrote:'write',read:'read',played:'play',worked:'work',studied:'study',watched:'watch',had:'have'}[m[1].toLowerCase()]||m[1]),why:'Did geçmiş zamanı zaten gösterir; ardından fiilin yalın hâli gelir.'},
+  {re:/\\b(am|is|are)\\s+(go|eat|drink|work|play|study|watch|read|write|sleep|run|swim)\\b/i,make:m=>s.replace(m[0],m[1]+' '+({go:'going',eat:'eating',drink:'drinking',work:'working',play:'playing',study:'studying',watch:'watching',read:'reading',write:'writing',sleep:'sleeping',run:'running',swim:'swimming'}[m[2].toLowerCase()]||m[2]+'ing'),why:'Şu anda devam eden eylem için am / is / are + fiil-ing yapısı kullanılır.'}
+ ];
+ for(const rule of fixes){const m=s.match(rule.re);if(m)return {correct:false,correction:rule.make(m),explanation:rule.why};}
+ return null;
+}
 $('askLocalTeacher').addEventListener('click',()=>{const text=norm(q.value);if(!text){answer.className='feedback bad';answer.textContent='Önce Türkçe veya İngilizce kelime, cümle ya da sorunu yaz.';return;}answer.className='feedback';answer.innerHTML=explain(text);});
 answer.addEventListener('click',e=>{
  if(e.target.id!=='checkTeacherPractice')return;
@@ -2381,8 +2395,11 @@ answer.addEventListener('click',e=>{
   $('checkTeacherPractice').disabled=true;
  }else if(expected.result){
   feedback.innerHTML='<b>YANLIŞ, TEKRAR DENE.</b> <br><span class="small">İpucu: Yukarıdaki açıklamadaki temel karşılığı ve kelime sırasını kontrol et. Büyük/küçük harf ve noktalama önemli değil.</span>';
+ }else if(direction==='tr-en'&&assessEnglishSentence(val)){
+  const review=assessEnglishSentence(val);
+  feedback.innerHTML='<b>YANLIŞ, TEKRAR DENE.</b><p><b>Daha doğru hâli:</b> '+escapeTeacher(review.correction)+'</p><p><b>Neden?</b> '+escapeTeacher(review.explanation)+'</p><p>Şimdi düzeltilmiş cümleyi yeniden yaz.</p>';
  }else{
-  feedback.textContent='Bu serbest cümleyi çevrimdışı sistem güvenilir biçimde puanlayamıyor. Yanlış değerlendirmemek için doğru/yanlış demiyorum. Cümleni ve hedef yapıyı birlikte inceleyebiliriz.';
+  feedback.textContent='Bu serbest cümlede belirgin bir hata kuralı yakalayamadım. Bu, cümlenin tamamen doğru olduğu anlamına gelmez; emin olmadığım için yanlış işaretlemiyorum. Cümleni ve hedef yapıyı birlikte inceleyebiliriz.';
  }
  if(window.EnglishLearning&&expected.result)window.EnglishLearning.record({correct:!!accepted,skill:'Çift yönlü çeviri',topic:norm(q.value).slice(0,80)});
 });
