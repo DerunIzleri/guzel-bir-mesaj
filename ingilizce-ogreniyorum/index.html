@@ -1724,20 +1724,7 @@ function renderLessons(){
 }
 // Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
 grammarMenuToggle.addEventListener('click',()=>{const opening=grammarMenuTopics.hidden;grammarMenuTopics.hidden=!opening;grammarMenuToggle.setAttribute('aria-expanded',String(opening));grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';});
-/* Mobilde seviye/ünite düğmeleri için tek, merkezi dokunma yöneticisi. */
-grammarMenuTopics.addEventListener('click',event=>{
- const button=event.target.closest('button.grammar-level-button,button.grammar-sublevel-button');
- if(!button||!grammarMenuTopics.contains(button))return;
- event.preventDefault();event.stopImmediatePropagation();
- const panel=button.nextElementSibling;
- if(!panel)return;
- const opening=panel.hidden||getComputedStyle(panel).display==='none';
- panel.hidden=!opening;
- panel.style.setProperty('display',opening?(panel.classList.contains('grammar-topic-list')?'grid':'block'):'none','important');
- button.setAttribute('aria-expanded',String(opening));
- const mark=button.querySelector('b');
- if(mark)mark.textContent=opening?'－':'＋';
-},true);
+
 
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);
 document.getElementById('grammarTopic').addEventListener('input',renderLessons);
@@ -2269,31 +2256,6 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
 })();</script>
 
 
-<script>
-/* Güvenli menü olayları: mobil dokunma ve gezinme */
-(function(){
- const body=document.body,drawer=document.getElementById('appDrawer');
- /* Drawer ve backdrop'u wrap stacking context'inden çıkar; panel karartılmasın. */
- const backdrop=document.getElementById('drawerBackdrop');
- if(drawer&&drawer.parentElement!==body)body.appendChild(drawer);
- if(backdrop&&backdrop.parentElement!==body)body.appendChild(backdrop);
- const open=document.getElementById('openMenu'),close=document.getElementById('closeMenu');
- if(!drawer||!open||!close||!backdrop)return;
- function showMenu(){body.classList.add('drawer-open');open.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false');}
- function hideMenu(){body.classList.remove('drawer-open');open.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true');}
- open.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();showMenu();},true);
- close.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();hideMenu();},true);
- backdrop.addEventListener('click',function(e){e.preventDefault();hideMenu();},true);
- drawer.addEventListener('click',function(e){
-  const link=e.target.closest('a[href^="#"]');
-  if(!link)return;
-  e.preventDefault();e.stopImmediatePropagation();
-  const id=link.getAttribute('href').slice(1);
-  if(typeof window.openAppPage==='function')window.openAppPage(id);
-  hideMenu();
- },true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('drawer-open'))hideMenu();});
-})();
-</script>
+
 
 </body></html>
