@@ -21,9 +21,9 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <section class="panel">
 <strong>1. Cihazını ve modeli hazırla</strong>
 <p class="status" id="capability">Tarayıcı yetenekleri kontrol ediliyor…</p>
-<div class="actions"><button id="load">Ücretsiz öğretmeni yükle</button><button class="secondary" id="clear">Sohbeti temizle</button></div>
-<div class="progress" style="margin-top:12px"><i id="bar"></i></div><p class="status" id="loadStatus" aria-live="polite">Model henüz yüklenmedi.</p>
-<p class="hint">Yeni model yaklaşık 1,6 GB GPU belleği gerektirir; indirme boyutu ve süre bağlantına göre değişir. Telefonun belleği/GPU'su yetersizse yüklenmeyebilir. Model tarayıcıda çalışır; soru metinlerin bir AI sunucusuna gönderilmez. Bu deneme için internet ve WebGPU destekli tarayıcı gerekir.</p>
+<div class="actions"><button id="load">Öğretmeni başlat / ilk kez indir</button><button class="secondary" id="clear">Sohbeti temizle</button></div>
+<div class="progress" style="margin-top:12px"><i id="bar"></i></div><p class="status" id="loadStatus" aria-live="polite">Model ilk kullanımda indirilir; sonraki açılışlarda cihaz önbelleğinden hazırlanır.</p>
+<p class="hint">Model ilk kullanımda indirilir ve tarayıcının kalıcı Cache depolamasında tutulur. Sonraki ziyaretlerde yeniden indirilmez; yalnızca belleğe hazırlanır. Tarayıcı verilerini silersen veya depolama temizlenirse tekrar indirmek gerekebilir. Yaklaşık 1,6 GB depolama ve uyumlu WebGPU gerekir. Soruların AI sunucusuna gönderilmez.</p>
 </section>
 <section class="panel">
 <strong>2. Öğretmenine soru sor</strong>
@@ -53,17 +53,33 @@ function status(t){$("loadStatus").textContent=t}
 renderProgress();
 function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
 $("capability").textContent=("gpu" in navigator&&navigator.gpu)?"Bu tarayıcı WebGPU sunuyor. Model yüklemeyi deneyebilirsin.":"Bu tarayıcıda WebGPU görünmüyor. Güncel Chrome kullan veya başka uyumlu cihazda dene.";
-$("load").addEventListener("click",async()=>{
- if(engine||busy)return;busy=true;$("load").disabled=true;
+async function startTeacher(){
+ if(engine||busy)return;
+ busy=true;$("load").disabled=true;
  try{
   if(!navigator.gpu)throw new Error("WebGPU desteklenmiyor. Android'de güncel Chrome ile tekrar dene.");
-  status("Yapay zekâ motoru indiriliyor…");
+  if(navigator.storage?.persist){
+   const persisted=await navigator.storage.persist();
+   status(persisted?"Cihaz depolaması kalıcı olarak işaretlendi. Öğretmen hazırlanıyor…":"Tarayıcı depolamayı temizleyebilir. Öğretmen hazırlanıyor…");
+  }
   const webllm=await import("https://esm.run/@mlc-ai/web-llm");
-  engine=await webllm.CreateMLCEngine(MODEL,{initProgressCallback:p=>{status(p.text||"Model yükleniyor…");$("bar").style.width=Math.round((p.progress||0)*100)+"%";}});
-  status("Daha güçlü 1.5B model hazır. Sorunu yazabilirsin.");$("bar").style.width="100%";$("send").disabled=false;
+  const appConfig={...webllm.prebuiltAppConfig,cacheBackend:"cache"};
+  status("Öğretmen hazırlanıyor. İlk kullanımda model indirilir; sonraki kullanımlarda kayıtlı model açılır…");
+  engine=await webllm.CreateMLCEngine(MODEL,{appConfig,initProgressCallback:p=>{
+   status(p.text||"Model hazırlanıyor…");
+   if(typeof p.progress==="number")$("bar").style.width=Math.round(p.progress*100)+"%";
+  }});
+  localStorage.setItem("derun_teacher_model_installed_v1","1");
+  status("Öğretmenin hazır. Model cihaz önbelleğinden kullanılabilir.");$("bar").style.width="100%";$("send").disabled=false;
+  $("load").textContent="Öğretmen hazır";
  }catch(e){engine=null;status("Yükleme tamamlanamadı: "+(e.message||e));$("load").disabled=false;}
  finally{busy=false;}
-});
+}
+$("load").addEventListener("click",startTeacher);
+if(localStorage.getItem("derun_teacher_model_installed_v1")==="1"){
+ status("Daha önce indirilen öğretmen modeli aranıyor; otomatik hazırlanıyor…");
+ startTeacher();
+}
 $("send").addEventListener("click",async()=>{
  const q=$("question").value.trim();if(!q||!engine||busy)return;
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
