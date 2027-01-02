@@ -228,6 +228,15 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-sublevel-button>small{margin-left:auto;color:#8c82a8;font-size:10px}
 .grammar-topic-list:not([hidden]){display:grid;gap:5px;padding:6px 0 4px 10px;margin:4px 0 5px 8px;border-left:2px solid #eee8fa}.grammar-menu-topics [hidden]{display:none!important}
 .grammar-topic-list .grammar-menu-topic{min-height:42px;padding:9px 11px;font-size:12px}
+
+/* Öğretmen modu: anlaşılır adım göstergesi ve tekrar deneme geri bildirimi */
+.grammar-practice-progress{display:inline-flex;align-items:center;min-height:27px;padding:5px 10px;margin:0 0 10px;border-radius:99px;background:#eeeaff;color:#6a52bd;font-size:10px;font-weight:850;letter-spacing:.06em}
+.grammar-choice:disabled{opacity:.58;cursor:not-allowed;background:#f5f3fa}
+.grammar-choice.is-mistake{border-color:#e7b7bf;background:#fff4f5;color:#a34c5a}
+.grammar-choice.is-correct{border-color:#8bc9a7;background:#effaf3;color:#26734a;opacity:1}
+.grammar-feedback{padding:10px 12px;border-radius:11px;background:#f5f2ff;color:#5e4ba8}
+.grammar-feedback.correct{background:#edf9f1;color:#26734a}
+.grammar-feedback.incorrect{background:#fff3f4;color:#a34c5a}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
