@@ -2078,7 +2078,13 @@ function teacherEntry(word){
 }
 function resolveEnglishForm(word){
  const w=String(word||'').toLocaleLowerCase('en-US').replace(/^[^a-z']+|[^a-z']+$/g,'');
- const direct=teacherEntry(w);if(direct)return {entry:direct,rule:'Sözlükte kayıtlı biçim.'};
+ const direct=teacherEntry(w);
+ if(direct){
+  const family=(window.BilingualDictionaryFamilies||[]).find(f=>f.members.some(m=>m.toLowerCase()===w));
+  const root=family&&teacherEntry(family.base);
+  if(family&&root&&w!==family.base)return {entry:direct,lemma:family.base,rule:'Kelime ailesi biçimi: '+w+' → '+family.base+'.'};
+  return {entry:direct,lemma:direct.word,rule:'Sözlükte kayıtlı biçim.'};
+ }
  const irregular={am:'be',is:'be',are:'be',was:'be',were:'be',been:'be',being:'be',has:'have',had:'have',does:'do',did:'do',done:'do',went:'go',gone:'go',saw:'see',seen:'see',wrote:'write',written:'write',ate:'eat',eaten:'eat',took:'take',taken:'take',made:'make',got:'get',gave:'give',given:'give',came:'come',ran:'run',bought:'buy',brought:'bring',thought:'think',spoke:'speak',spoken:'speak',drank:'drink',drunk:'drink',swam:'swim',swum:'swim'};
  if(irregular[w]){const e=teacherEntry(irregular[w]);if(e)return {entry:e,rule:'Düzensiz biçim: '+w+' → '+irregular[w]+'.'};}
  const c=[];
@@ -2104,7 +2110,7 @@ function languageAnalysisHtml(raw,direction){
  if(tokens.length===1&&isEnglish){
   const r=resolveEnglishForm(tokens[0]),e=r&&r.entry;
   if(e){
-   out+='<p><b>Kelime:</b> '+escapeTeacher(tokens[0])+' · <b>Temel biçim:</b> '+escapeTeacher(e.word)+'</p><p><b>Tür:</b> '+escapeTeacher(e.partOfSpeech)+' · <b>Seviye:</b> '+escapeTeacher(e.level)+'</p><p><b>Anlam:</b> '+escapeTeacher((e.meanings||[]).join('; '))+'</p><p><b>Biçim bilgisi:</b> '+escapeTeacher(r.rule)+'</p>';
+   out+='<p><b>Kelime:</b> '+escapeTeacher(tokens[0])+' · <b>Temel biçim:</b> '+escapeTeacher(r.lemma||e.word)+'</p><p><b>Tür:</b> '+escapeTeacher(e.partOfSpeech)+' · <b>Seviye:</b> '+escapeTeacher(e.level)+'</p><p><b>Anlam:</b> '+escapeTeacher((e.meanings||[]).join('; '))+'</p><p><b>Biçim bilgisi:</b> '+escapeTeacher(r.rule)+'</p>';
    if(e.usage)out+='<p><b>Kullanım:</b> '+escapeTeacher(e.usage)+'</p>';
    if(e.exampleEn)out+='<p><i>'+escapeTeacher(e.exampleEn)+'</i><br>'+escapeTeacher(e.exampleTr||'')+'</p>';
    const family=(window.BilingualDictionaryFamilies||[]).find(f=>f.members.some(m=>m.toLowerCase()===e.word.toLowerCase()));
@@ -2116,6 +2122,11 @@ function languageAnalysisHtml(raw,direction){
  }else{
   const found=tokens.map(w=>({w,r:resolveEnglishForm(w)})).filter(x=>x.r);
   out+='<p><b>Tanımlanabilen kelimeler:</b> '+(found.length?found.map(x=>escapeTeacher(x.w)+' → '+escapeTeacher((x.r.entry.meanings||[]).join('/'))+' ('+escapeTeacher(x.r.entry.partOfSpeech)+')').join('; '):'Doğrulanmış sözlük eşleşmesi bulunamadı.')+'</p>';
+  const usageQuestion=/(kaç|how many).*(kullan|usage|use)/i.test(text);
+  if(usageQuestion&&found.length){
+   out+='<p><b>Kullanım sayısı:</b> Bir kelimenin sabit ve evrensel bir kullanım sayısı yoktur. Anlamı ve cümledeki görevi bağlama göre değişir. Bu nedenle doğrulanmış anlamları, kelime türünü, çekimlerini ve doğal örneklerini ayrı ayrı incelemek gerekir.</p>';
+   found.forEach(x=>{const e=x.r.entry,fam=(window.BilingualDictionaryFamilies||[]).find(f=>f.members.some(m=>m.toLowerCase()===e.word.toLowerCase()));if(e.usage)out+='<p><b>'+escapeTeacher(e.word)+' kullanımı:</b> '+escapeTeacher(e.usage)+'</p>';if(fam)out+='<p><b>Kelime ailesi:</b> '+escapeTeacher(fam.members.join(' · '))+' — '+escapeTeacher(fam.note)+'</p>';if(e.exampleEn)out+='<p><i>'+escapeTeacher(e.exampleEn)+'</i><br>'+escapeTeacher(e.exampleTr||'')+'</p>';});
+  }
   if(isEnglish){
    const low=' '+text.toLowerCase()+' ',notes=[];
    if(/\b(am|is|are|was|were)\s+\w+ing\b/.test(low))notes.push('be + fiil-ing: continuous (devam eden eylem) yapısı.');
