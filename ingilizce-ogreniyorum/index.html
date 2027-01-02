@@ -2936,3 +2936,14 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
 </script>
 
 </body></html>
+/* Derûn İzleri — okunabilirlik, ders kartları ve erişilebilir etkileşim iyileştirmeleri */
+:root{--focus-ring:#8b72e8}
+.section h2{display:flex;align-items:center;gap:9px}
+.section h2:before{content:"";width:5px;height:23px;border-radius:9px;background:linear-gradient(180deg,#7658ed,#d66bd2)}
+.section .card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.section .card:hover{transform:translateY(-2px);border-color:#d7cdf7;box-shadow:0 10px 24px #513b9212}
+.field,textarea,select{min-height:44px}
+button,.btn{min-height:42px;touch-action:manipulation}
+:focus-visible{outline:3px solid #9a83ef!important;outline-offset:3px!important}
+@media(max-width:600px){.section{scroll-margin-top:90px}.section h2{line-height:1.25}.grid{gap:8px}.stat{padding:10px}.card{padding:12px}.english{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.section .card{transition:none}.section .card:hover{transform:none}}
