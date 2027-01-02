@@ -292,6 +292,38 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .drawer-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important}
 .drawer{position:fixed!important;top:0!important;right:0!important;left:auto!important;z-index:2147483001!important;background:#fff!important;opacity:1!important;filter:none!important;transform:translate3d(105%,0,0)!important}
 .drawer-open .drawer{transform:translate3d(0,0,0)!important}
+
+/* Derun Izleri - kontrast ve buton hiyerarsisi */
+:root{--bg:#eaeaf4;--paper:#fff;--ink:#28243a;--muted:#625d73;--line:#d8d3e5;--blue:#55419a}
+body{background:#eaeaf4;color:#28243a}
+.panel,.section{background:#fff;border-color:#d8d3e5;box-shadow:0 5px 18px rgba(48,37,83,.07)}
+.card,.stat{background:#f5f4fa;border-color:#ded9eb}
+.teacher{background:#f0edf9;border-color:#d2c8e8}
+.hero{background:linear-gradient(125deg,#30245f,#55419a 72%,#7966bb)}
+.btn{min-height:46px;border:1px solid #493681;border-radius:13px;padding:11px 17px;background:#55419a;color:#fff;box-shadow:0 4px 11px rgba(55,40,105,.18);transition:background .16s ease,transform .16s ease,box-shadow .16s ease}
+.btn:hover:not(:disabled){background:#443278;box-shadow:0 6px 15px rgba(55,40,105,.23);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn.light{background:#fff;color:#443278;border:1px solid #bdb2d8;box-shadow:none}
+.btn.ghost{background:#f0edf7;color:#493681;border:1px solid #cfc6e2;box-shadow:none}
+.btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.links a{background:#f0edf8;color:#493681;border-color:#d8d0e8}
+.links a:hover{background:#e4def2}
+.grammar-lesson{background:#fff;border-color:#d8d1e8}
+.grammar-lesson-navigation{gap:10px;border-top-color:#dcd6e8}
+.grammar-lesson-navigation button{display:flex;flex-direction:column;justify-content:center;min-height:54px;border:1px solid #cfc6e2;border-radius:14px;background:#f0edf7;color:#493681;padding:11px 14px;font-family:inherit;font-size:13px;font-weight:750;line-height:1.35;box-shadow:none;transition:background .16s ease,transform .16s ease,box-shadow .16s ease}
+.grammar-lesson-navigation button:hover:not(:disabled){background:#e6e0f2;transform:translateY(-1px);box-shadow:0 4px 10px rgba(55,40,105,.10)}
+.grammar-lesson-navigation .grammar-nav-next{background:#55419a;border-color:#493681;color:#fff;align-items:flex-end;text-align:right}
+.grammar-lesson-navigation .grammar-nav-next:hover:not(:disabled){background:#443278}
+.grammar-lesson-navigation button:disabled{background:#f4f2f8;color:#aaa4b7;border-color:#e5e1ec;opacity:1}
+.grammar-choice{min-height:48px;border:1.5px solid #d2cbe0;border-radius:12px;background:#fff;color:#302a43;font-weight:650;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.grammar-choice:hover:not(:disabled){border-color:#8875b6;background:#f7f4fc}
+.grammar-choice:focus-visible,.grammar-lesson-navigation button:focus-visible,.btn:focus-visible{outline:3px solid #c5a8ff;outline-offset:3px}
+.grammar-view-switch button{background:#fff;border-color:#cfc6e2;color:#493681}
+.grammar-view-switch button.active{background:#55419a;border-color:#493681;color:#fff}
+.grammar-feedback.correct,.feedback:not(.bad){background:#e2f2eb;color:#155d45;border:1px solid #b9dfce}
+.grammar-feedback.incorrect,.feedback.bad{background:#fae8e8;color:#842f39;border:1px solid #edc8cc}
+@media(max-width:420px){.grammar-lesson-navigation{grid-template-columns:1fr}.grammar-lesson-navigation button{width:100%}}
+
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
