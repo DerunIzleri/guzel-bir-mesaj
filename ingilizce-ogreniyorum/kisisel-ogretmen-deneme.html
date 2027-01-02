@@ -88,7 +88,8 @@ $("send").addEventListener("click",async()=>{
  const q=$("question").value.trim();if(!q||busy)return;
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
  try{
-  const wasExercise=awaitingExercise;\n  awaitingExercise=false;
+  const wasExercise=awaitingExercise;
+  awaitingExercise=false;
   // Follow-up requests must explain the quoted or immediately preceding English sentence.
   if(/bu cümlenin kalıbını açıkla|bu cumlenin kalibini acikla|cümle yapısını açıkla|cumle yapisini acikla|sentence structure/i.test(q)){
    const quoted=q.match(/["“]([^"”]{8,})["”]/);
@@ -145,7 +146,7 @@ $("send").addEventListener("click",async()=>{
    out.textContent="Bu yanıtı güvenilir biçimde oluşturamadım. Yanlış bilgi vermemek için yeniden sormanı isteyeceğim.";
   }
   conversation.push({role:"assistant",content:out.textContent});
-  if(wasExercise){progress.attempts++;const low=out.textContent.toLocaleLowerCase("tr-TR");if(low.includes("henüz değil"))progress.needsReview++;const topic=conversation.slice(-3).find(x=>x.role==="assistant")?.content?.slice(0,70)||"Genel pratik";progress.topics[topic]=(progress.topics[topic]||0)+1;saveProgress();}awaitingExercise=true;
+  if(wasExercise){progress.attempts++;const low=out.textContent.toLocaleLowerCase("tr-TR");if(low.includes("henüz değil"))progress.needsReview++;const topic=conversation.slice(-3).find(x=>x.role==="assistant")?.content?.slice(0,70)||"Genel pratik";progress.topics[topic]=(progress.topics[topic]||0)+1;saveProgress();}awaitingExercise=containsExercise(out.textContent);
  }catch(e){out.textContent="Yanıt alınamadı: "+(e.message||e);}
  finally{busy=false;$("send").disabled=false;}
 });
