@@ -87,7 +87,8 @@ $("send").addEventListener("click",async()=>{
   const qualityRule=" ÇIKTI KALİTE KURALLARI: Yalnızca Türkçe açıklama ve İngilizce örnek kullan. Japonca, Çince veya başka yabancı alfabe kullanma. Kullanıcının istediği her kelimeyi ayrı başlıkta ele al; hiçbirini atlama. Her kelime için doğru ve doğal bir İngilizce örnek ile Türkçe çevirisini ver. Anlamları karıştırma, aynı cümleyi tekrar etme. Emin olmadığın bilgi uydurma. Sonunda farkları kısa ve doğru biçimde özetle.";
   const generate=async(extra="")=>{
    let answer="";
-   const history=conversation.filter(m=>m&&((m.role==="user")||(m.role==="assistant"))&&typeof m.content==="string").slice(-4);\n   const messages=[{role:"system",content:system.content+qualityRule+extra},...history];
+   const history=conversation.filter(m=>m&&((m.role==="user")||(m.role==="assistant"))&&typeof m.content==="string").slice(-4);
+   const messages=[{role:"system",content:system.content+qualityRule+extra},...history];
    const stream=await engine.chat.completions.create({messages,temperature:0.1,max_tokens:420,stream:true});
    for await (const chunk of stream){const part=chunk.choices?.[0]?.delta?.content||"";if(part)answer+=part;}
    return answer.trim();
