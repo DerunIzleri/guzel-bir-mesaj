@@ -83,7 +83,7 @@ export function translateTurkish(question){
 export function explainPreposition(term){
  const key=String(term||"").trim().toLowerCase().replace(/[?.!]+$/,"");
  const data={
-  under:["altında; bir şeyin daha aşağısında veya altında konumlanmayı anlatır.","The cat is under the table.","Kedi masanın altında.","The shoes are under the bed.","Ayakkabılar yatağın altında."],
+  under:["bir nesnenin başka bir nesnenin daha aşağısında bulunduğunu anlatır; Türkçesi genellikle “altında”dır.","The cat is under the table.","Kedi masanın altında.","The shoes are under the bed.","Ayakkabılar yatağın altında."],
   on:["üzerinde; bir yüzeye temas ederek konumlanmayı anlatır.","The book is on the table.","Kitap masanın üzerinde.","The picture is on the wall.","Resim duvarda."],
   in:["içinde; kapalı veya sınırları olan bir alanın içini anlatır.","The keys are in the bag.","Anahtarlar çantanın içinde.","She is in the room.","O odada."],
   above:["daha yukarısında; genellikle temas olmadan üst konumu anlatır.","The clock is above the door.","Saat kapının yukarısında.","The plane is above the clouds.","Uçak bulutların üzerinde."],
