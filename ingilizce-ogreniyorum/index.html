@@ -218,6 +218,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-formula strong{color:#44328b!important;font-size:16px!important}
 .grammar-teacher-tip{background:linear-gradient(120deg,#fff8e9,#fffdf7)!important;border-color:#f1e3c5!important}
 .grammar-teacher-tip>strong{color:#94651e!important}
+.grammar-teacher-tip .grammar-tip-translation{color:#5b4a32!important;font-weight:600;margin-top:9px!important;padding-top:9px;border-top:1px solid #eadfca}
 .grammar-choice{border:1px solid #ded7f1!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 9px #30245f0a!important}
 .grammar-choice:active{transform:scale(.985);background:#f0ebff!important}
 .grammar-menu-topic{min-height:47px;background:linear-gradient(110deg,#fff,#f6f2ff)!important;border-color:#e5def5!important;box-shadow:0 3px 9px #38256e09!important}
@@ -1697,7 +1698,7 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
   exSection.append(legend);
  }
  exSection.append(examples);
- const tip=make('div','grammar-teacher-tip');tip.append(make('strong','','Öğretmeninden ipucu · Teacher tip'),make('p','',g.tip),make('p','grammar-english-note',lessonEnglish[x[1]]||'Check the subject, verb form and sentence meaning before choosing your answer.'));
+ const tip=make('div','grammar-teacher-tip');tip.append(make('strong','','Öğretmeninden ipucu · Teacher tip'),make('p','',g.tip),make('p','grammar-tip-translation','Türkçe açıklama: '+g.what),make('p','grammar-english-note',lessonEnglish[x[1]]||'Check the subject, verb form and sentence meaning before choosing your answer.'));
  const practice=make('div','grammar-practice');practice.append(make('h4','','Şimdi sıra sende'));
  const progress=make('div','grammar-practice-progress');
  const q=make('p','grammar-question'),choices=make('div','grammar-choices'),feedback=make('div','grammar-feedback');
