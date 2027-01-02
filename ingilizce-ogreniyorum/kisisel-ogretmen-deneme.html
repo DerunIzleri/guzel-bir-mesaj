@@ -78,7 +78,7 @@ $("send").addEventListener("click",async()=>{
   const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
   out.textContent=result.choices?.[0]?.message?.content||"Yanıt üretilemedi.";
   conversation.push({role:"assistant",content:out.textContent});
-  if(wasExercise){progress.attempts++;const low=out.textContent.toLocaleLowerCase("tr-TR");if(low.includes("henüz değil")||low.includes("yanlış")||low.includes("hatalı"))progress.needsReview++;const topic=conversation.slice(-3).find(x=>x.role==="assistant")?.content?.slice(0,70)||"Genel pratik";progress.topics[topic]=(progress.topics[topic]||0)+1;saveProgress();awaitingExercise=true;}
+  if(wasExercise){progress.attempts++;const low=out.textContent.toLocaleLowerCase("tr-TR");if(low.includes("henüz değil"))progress.needsReview++;const topic=conversation.slice(-3).find(x=>x.role==="assistant")?.content?.slice(0,70)||"Genel pratik";progress.topics[topic]=(progress.topics[topic]||0)+1;saveProgress();}awaitingExercise=true;
  }catch(e){out.textContent="Yanıt alınamadı: "+(e.message||e);}
  finally{busy=false;$("send").disabled=false;}
 });
