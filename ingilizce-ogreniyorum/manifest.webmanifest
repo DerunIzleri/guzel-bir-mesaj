@@ -1,13 +1,13 @@
 {
   "name": "Benim İçin İngilizce",
   "short_name": "Benim İçin İngilizce",
-  "description": "Kişisel öğretmeninle İngilizce öğren ve pratik yap.",
+  "description": "Derûn İzleri ile A1–C2 İngilizce dersleri, kelime, gramer, konuşma ve okuma çalışmaları.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6fb",
-  "theme_color": "#173b73",
+  "background_color": "#eaeaf4",
+  "theme_color": "#55419a",
   "icons": [
     {
       "src": "./icons/app-icon.svg",
