@@ -68,6 +68,18 @@ function nounPhraseTR(raw){
 }
 export function translateTurkish(question){
  let q=trNorm(question);
+ // Güvenilir, sık kullanılan sevgi fiili kalıpları: yerel modelin anlamsız kelime kelime çeviri üretmesini engelle.
+ if(/elmayi sevmek|elm[aä]yi cok sevmek/.test(q)){
+  const strong=/cok/.test(q);
+  return (strong?"İngilizcesi: to love apples.":"İngilizcesi: to like apples. (Daha güçlü sevgi vurgusu için: to love apples.)")+
+   "\\nTürkçesi: "+(strong?"Elmaları çok sevmek.":"Elmayı sevmek.")+
+   "\\n\\nAçıklama: İngilizcede genel olarak sevdiğimiz şeylerden söz ederken çoğul sayılabilen isim kullanılır: apples. like, hoşlanmak/sevmek anlamında daha nötrdür; love daha güçlü bir sevgiyi anlatır."+
+   "\\n\\nÖrnekler:\\n• I like apples. — Elmayı severim.\\n• I love apples. — Elmayı çok severim.\\n• I like this apple. — Bu elmayı beğeniyorum."+
+   "\\n\\nMini alıştırma: “Çilekleri severim.” cümlesini İngilizce yaz.";
+ }
+ if(/insanlar.*(ayni|ayni sekilde|benzer).*(sevgi fiil|fiil)/.test(q) || /insanlar.*sevgi fiil/.test(q)){
+  return "Evet, insanları sevdiğimizi söylerken de like veya love kullanabiliriz.\\n\\n• I like people. — İnsanları severim / insanlardan hoşlanırım.\\n• I love people. — İnsanları çok severim.\\n• I love you. — Seni seviyorum.\\n\\nFark: like daha nötr bir hoşlanmayı, love daha güçlü sevgiyi anlatır. Nesne insan da olsa yiyecek de olsa fiil değişmek zorunda değildir; anlamı bağlam belirler.\\n\\nMini alıştırma: “Kedileri severim.” cümlesini İngilizce yaz.";
+ }
  q=q.replace(/^(.*?)(?:\s+)?(?:ingilizce(?:ye)?\s+(?:nasil|ne)\s+(?:yazilir|denir|soylenir)|ingilizceye\s+cevir)\s*$/,"$1").trim();
  q=q.replace(/[.!?]+$/,"").trim();
  const m=q.match(/^(.+?)(?:nin|nun|nın|nün|in|ın|un|ün)\s+uzerinde\s+(.+?)\s+var$/);
