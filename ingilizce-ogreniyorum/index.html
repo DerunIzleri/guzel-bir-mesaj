@@ -1731,36 +1731,47 @@ function renderLessons(){
    const translation=document.createElement('small');translation.className='grammar-topic-english';translation.textContent=topicEnglish[x[1]]||'English grammar topic';
    topic.append(name,translation);
    topic.addEventListener('click',()=>{
-    const page=document.getElementById('grammarTopicPage'),content=document.getElementById('grammarTopicContent');
-    if(!page||!content){console.error('Gramer ders sayfası bulunamadı.');return;}
+    // Önce sayfayı kesin olarak aç; ders üretimindeki bir hata gezinmeyi engellemesin.
+    const page=document.getElementById('grammarTopicPage');
+    const content=document.getElementById('grammarTopicContent');
+    if(!page||!content){console.error('Gramer ders alanı bulunamadı.');return;}
+    try{window.openAppPage('grammar-topic-page');}catch(routeError){console.error('Gramer sayfası açılamadı:',routeError);}
+    document.body.classList.remove('show-home','show-layout','show-teacher','show-methods','show-progress');
+    document.querySelectorAll('.wrap>section.section').forEach(section=>section.classList.remove('active-page'));
+    page.classList.add('active-page');
+    document.body.classList.add('show-page');
     content.replaceChildren();
-    const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer konularına dön';
+    const back=document.createElement('button');
+    back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer konularına dön';
     back.addEventListener('click',()=>{
-     window.openAppPage('home');grammarMenuTopics.hidden=false;
-     grammarMenuToggle.setAttribute('aria-expanded','true');grammarMenuToggle.querySelector('b').textContent='－';
+     window.openAppPage('home');
+     grammarMenuTopics.hidden=false;
+     grammarMenuToggle.setAttribute('aria-expanded','true');
+     grammarMenuToggle.querySelector('b').textContent='－';
      document.getElementById('openMenu').click();
     });
     content.append(back);
-    document.body.classList.remove('show-home','show-layout','show-teacher','show-methods','show-progress');
-    document.querySelectorAll('.wrap>section.section').forEach(section=>section.classList.remove('active-page'));
-    page.classList.add('active-page');document.body.classList.add('show-page');
-    history.replaceState(null,'','#grammar-topic-page');
+    // Hemen görünür bir ders iskeleti oluştur; ayrıntılı içerik daha sonra doldurulur.
+    const shell=document.createElement('article');shell.className='grammar-lesson';
+    const shellHead=document.createElement('div');shellHead.className='grammar-lesson-head';
+    const shellTitle=document.createElement('h3');shellTitle.textContent=x[1]||'Gramer dersi';
+    const shellIntro=document.createElement('p');shellIntro.textContent=(beginnerGuides[x[1]]&&beginnerGuides[x[1]].what)||x[3]||'Bu konuyu örneklerle öğren.';
+    const shellFormula=document.createElement('p');shellFormula.textContent='Cümle kalıbı: '+(x[2]||'');
+    shell.append(shellHead,shellIntro,shellFormula);shellHead.append(shellTitle);content.append(shell);
     try{
      const lessonPanel=openLesson(x);
-     if(lessonPanel)content.append(lessonPanel);
-     else throw new Error('Ders içeriği oluşturulamadı.');
+     if(!lessonPanel)throw new Error('Ders içeriği boş döndü.');
+     content.replaceChildren(back,lessonPanel);
     }catch(lessonError){
-     console.error('Gramer dersi oluşturulurken hata:',lessonError);
-     const fallback=document.createElement('article');fallback.className='grammar-lesson';
-     const head=document.createElement('div');head.className='grammar-lesson-head';
-     const title=document.createElement('h3');title.textContent=x[1];
-     const intro=document.createElement('p');intro.textContent=(beginnerGuides[x[1]]&&beginnerGuides[x[1]].what)||x[3]||'Bu konu için ders içeriği hazırlanıyor.';
-     const formula=document.createElement('p');formula.textContent='Cümle kalıbı: '+(x[2]||'');
-     const note=document.createElement('p');note.textContent='Dersin ayrıntılı bölümü yüklenemedi. Bu ekranı kapatıp tekrar deneyebilirsin.';
-     head.append(title);fallback.append(head,intro,formula,note);content.append(fallback);
+     console.error('Gramer ayrıntısı yüklenemedi:',lessonError);
+     const note=document.createElement('p');note.className='grammar-feedback incorrect';
+     note.textContent='Dersin temel başlığı açıldı; ayrıntılı içerik yüklenirken hata oluştu. Konu: '+x[1]+'.';
+     shell.append(note);
     }
+    history.replaceState(null,'','#grammar-topic-page');
     window.scrollTo({top:0,behavior:'smooth'});
-    document.getElementById('closeMenu').click();
+    const closeMenu=document.getElementById('closeMenu');
+    if(closeMenu)closeMenu.click();
    });
    topicList.append(topic);
   });
