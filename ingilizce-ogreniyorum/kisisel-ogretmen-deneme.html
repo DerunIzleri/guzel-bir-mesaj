@@ -37,7 +37,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
-import {teach} from "./teacher-engine.js";
+import {teach,explainSentenceStructure} from "./teacher-engine.js";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
@@ -72,7 +72,7 @@ $("send").addEventListener("click",async()=>{
   const wasExercise=awaitingExercise;
   const known=trustedLesson(q);
   if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
-  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını belirle. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
+  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını belirle. Asla "birim veri", "yapmış" gibi anlamsız dolgu açıklamalar yazma. Her kelimenin cümledeki dilbilgisel görevini doğru adlandır; emin değilsen uydurma. Cümle çözümlemesinde özne, yüklem, nesne, sıfat, isim, belirleyici ve edat öbeği ayrımını doğru yap. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
   conversation.push({role:"user",content:q});
   const messages=[system,...conversation.slice(-8)];
   const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
