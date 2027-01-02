@@ -1118,6 +1118,35 @@ function openLesson(x){
   ['The room is big ___ for all of us.',['too','enough','many'],1,'Enough sıfattan sonra kullanılır: big enough.']]
  });
 
+
+ // B1–C2 ve teknik İngilizce: her konu için beş soruluk eksik havuzları tamamla.
+ // Her soru, ilgili dersin hedefini diğer derslerin açıklamalarından ayırt ettirir.
+ const advancedLevels=['B1','B2','C1','C2'];
+ const advancedLessons=lessons.filter(item=>advancedLevels.includes(item[0]));
+ const questionStems=[
+  'Bu konunun temel kullanımını en doğru açıklayan seçenek hangisidir?',
+  'Aşağıdaki açıklamalardan hangisi bu yapının işlevini doğru verir?',
+  'Bu konuyu öğrenirken esas alınması gereken kural hangisidir?',
+  'Bu yapının cümledeki amacını hangi seçenek doğru tanımlar?',
+  'Bu konuyla ilgili doğru dil bilgisi açıklamasını seç.'
+ ];
+ advancedLessons.forEach((item,index)=>{
+  const topic=item[1];
+  if(Array.isArray(assessmentPools[topic])&&assessmentPools[topic].length>=5)return;
+  const correct=item[3];
+  const alternatives=advancedLessons.filter(other=>other[1]!==topic&&other[3]!==correct);
+  const generated=[];
+  for(let n=0;n<5;n++){
+   const d1=alternatives[(index*3+n*2)%alternatives.length][3];
+   let d2=alternatives[(index*5+n*3+7)%alternatives.length][3];
+   if(d2===d1)d2=alternatives[(index*5+n*3+8)%alternatives.length][3];
+   const options=[correct,d1,d2];
+   const shift=(index+n)%3;
+   const rotated=options.slice(shift).concat(options.slice(0,shift));
+   generated.push([questionStems[n],rotated,rotated.indexOf(correct),'Konu: '+topic+'. '+correct]);
+  }
+  assessmentPools[topic]=generated;
+ });
  // Ünite sonu sınavı: yalnızca konuya özel soru havuzlarını kullanır.
  window.__derunRunUnitExam=function(level,host,masteryKey){
   const pools=window.__derunGrammarAssessmentPools||{},topics=lessons.filter(item=>item[0]===level);
