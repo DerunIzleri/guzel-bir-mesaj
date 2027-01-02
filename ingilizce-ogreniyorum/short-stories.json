@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "5",
+  "version": "6",
   "stories": [
     {
       "id": "the-lost-key",
@@ -1801,6 +1801,681 @@
       "topics": [
         "Advanced modality",
         "Complex passive structures"
+      ]
+    },
+    {
+      "id": "the-classroom-challenge",
+      "title": "The Classroom Challenge",
+      "level": "A1",
+      "minutes": 3,
+      "summary": "Sınıfta verilen basit görevleri yapan öğrenciler.",
+      "paragraphs": [
+        {
+          "en": "Our classroom is bright, and there are twenty desks in it.",
+          "tr": "Sınıfımız aydınlık ve içinde yirmi sıra var."
+        },
+        {
+          "en": "The teacher says, “Open your books and write your names.”",
+          "tr": "Öğretmen, “Kitaplarınızı açın ve isimlerinizi yazın,” diyor."
+        },
+        {
+          "en": "I sit next to Emma. She is my friend, and we study together.",
+          "tr": "Emma'nın yanında oturuyorum. O benim arkadaşım ve birlikte ders çalışıyoruz."
+        },
+        {
+          "en": "There is a map on the wall, but there are no pictures near the door.",
+          "tr": "Duvarda bir harita var ama kapının yanında hiç resim yok."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "bright",
+          "meaning": "aydınlık"
+        },
+        {
+          "word": "desk",
+          "meaning": "sıra"
+        },
+        {
+          "word": "wall",
+          "meaning": "duvar"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How many desks are in the classroom?",
+          "options": [
+            "Twelve",
+            "Twenty",
+            "Thirty"
+          ],
+          "answer": 1,
+          "why": "İlk cümlede sınıfta yirmi sıra olduğu söyleniyor."
+        }
+      ],
+      "topics": [
+        "Cümle sırası",
+        "Çoğul isimler",
+        "There is / There are",
+        "Teknik talimatlar"
+      ]
+    },
+    {
+      "id": "the-rainy-afternoon",
+      "title": "The Rainy Afternoon",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Yağmurlu bir günde evde yapılanlar.",
+      "paragraphs": [
+        {
+          "en": "It is raining outside, so Tom is staying at home.",
+          "tr": "Dışarıda yağmur yağıyor, bu yüzden Tom evde kalıyor."
+        },
+        {
+          "en": "He is reading a book while his sister is listening to music.",
+          "tr": "Kız kardeşi müzik dinlerken o kitap okuyor."
+        },
+        {
+          "en": "Their mother usually makes tea at four, and today she is making hot chocolate.",
+          "tr": "Anneleri genellikle dörtte çay yapar, bugün ise sıcak çikolata yapıyor."
+        },
+        {
+          "en": "They are enjoying a quiet afternoon together.",
+          "tr": "Birlikte sakin bir öğleden sonranın tadını çıkarıyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "outside",
+          "meaning": "dışarıda"
+        },
+        {
+          "word": "quiet",
+          "meaning": "sakin"
+        },
+        {
+          "word": "hot chocolate",
+          "meaning": "sıcak çikolata"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is Tom doing?",
+          "options": [
+            "Reading a book",
+            "Playing football",
+            "Cooking dinner"
+          ],
+          "answer": 0,
+          "why": "Tom evde kitap okuyor."
+        }
+      ],
+      "topics": [
+        "Present continuous",
+        "Present simple"
+      ]
+    },
+    {
+      "id": "the-market-basket",
+      "title": "The Market Basket",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Pazardan alışveriş yapan iki arkadaş.",
+      "paragraphs": [
+        {
+          "en": "Maya has some apples and a little rice in her basket.",
+          "tr": "Maya'nın sepetinde biraz elma ve az miktarda pirinç var."
+        },
+        {
+          "en": "She does not have any milk, so she visits the dairy stall.",
+          "tr": "Hiç sütü yok, bu yüzden süt ürünleri tezgâhına gidiyor."
+        },
+        {
+          "en": "Her friend buys some tomatoes and asks for a few oranges.",
+          "tr": "Arkadaşı biraz domates alıyor ve birkaç portakal istiyor."
+        },
+        {
+          "en": "They check the list before they go home.",
+          "tr": "Eve gitmeden önce listeyi kontrol ediyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "basket",
+          "meaning": "sepet"
+        },
+        {
+          "word": "dairy stall",
+          "meaning": "süt ürünleri tezgâhı"
+        },
+        {
+          "word": "a few",
+          "meaning": "birkaç"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Maya not have?",
+          "options": [
+            "Apples",
+            "Milk",
+            "Rice"
+          ],
+          "answer": 1,
+          "why": "İkinci cümlede hiç sütü olmadığı belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Some / any",
+        "Countable / uncountable"
+      ]
+    },
+    {
+      "id": "choosing-a-bicycle",
+      "title": "Choosing a Bicycle",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "İki bisiklet arasında seçim yapan Deniz.",
+      "paragraphs": [
+        {
+          "en": "Deniz wants a new bicycle. The blue one is cheaper than the red one.",
+          "tr": "Deniz yeni bir bisiklet istiyor. Mavi olan kırmızı olandan daha ucuz."
+        },
+        {
+          "en": "The red bicycle is faster, but the blue bicycle is lighter.",
+          "tr": "Kırmızı bisiklet daha hızlı ama mavi bisiklet daha hafif."
+        },
+        {
+          "en": "The shop assistant shows him the most popular model.",
+          "tr": "Mağaza görevlisi ona en popüler modeli gösteriyor."
+        },
+        {
+          "en": "Deniz chooses the lightest bicycle because he rides to school every day.",
+          "tr": "Deniz her gün okula bisikletle gittiği için en hafif bisikleti seçiyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cheaper",
+          "meaning": "daha ucuz"
+        },
+        {
+          "word": "lighter",
+          "meaning": "daha hafif"
+        },
+        {
+          "word": "model",
+          "meaning": "model"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does Deniz choose the lightest bicycle?",
+          "options": [
+            "He rides to school every day",
+            "It is red",
+            "It is the fastest"
+          ],
+          "answer": 0,
+          "why": "Her gün okula bisikletle gittiği için hafif olanı seçiyor."
+        }
+      ],
+      "topics": [
+        "Comparatives",
+        "Superlatives"
+      ]
+    },
+    {
+      "id": "the-night-shift",
+      "title": "The Night Shift",
+      "level": "B1",
+      "minutes": 3,
+      "summary": "Gece vardiyasında yaşanan bir teknik sorun.",
+      "paragraphs": [
+        {
+          "en": "While the technician was checking the server, the alarm suddenly started.",
+          "tr": "Teknisyen sunucuyu kontrol ederken alarm aniden çalmaya başladı."
+        },
+        {
+          "en": "The network was running slowly, and several users were reporting errors.",
+          "tr": "Ağ yavaş çalışıyordu ve birkaç kullanıcı hata bildiriyordu."
+        },
+        {
+          "en": "The technician restarted the service and checked the connection.",
+          "tr": "Teknisyen hizmeti yeniden başlattı ve bağlantıyı kontrol etti."
+        },
+        {
+          "en": "By midnight, the system was working normally again.",
+          "tr": "Gece yarısına doğru sistem yeniden normal çalışıyordu."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "technician",
+          "meaning": "teknisyen"
+        },
+        {
+          "word": "alarm",
+          "meaning": "alarm"
+        },
+        {
+          "word": "connection",
+          "meaning": "bağlantı"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What was the technician doing when the alarm started?",
+          "options": [
+            "Checking the server",
+            "Leaving the office",
+            "Calling a customer"
+          ],
+          "answer": 0,
+          "why": "İlk cümlede alarm başladığında sunucuyu kontrol ettiği yazıyor."
+        }
+      ],
+      "topics": [
+        "Past continuous",
+        "Past simple",
+        "Sorun bildirme"
+      ]
+    },
+    {
+      "id": "the-driver-update",
+      "title": "The Driver Update",
+      "level": "B1",
+      "minutes": 3,
+      "summary": "Yazıcı sürücüsünü güncelleyen teknisyen.",
+      "paragraphs": [
+        {
+          "en": "The printer has stopped responding, so Ece has opened a support ticket.",
+          "tr": "Yazıcı yanıt vermeyi durdurdu, bu yüzden Ece destek kaydı açtı."
+        },
+        {
+          "en": "She has already checked the cable, but the problem remains.",
+          "tr": "Kabloyu zaten kontrol etti ama sorun devam ediyor."
+        },
+        {
+          "en": "The support guide recommends downloading the latest driver before restarting the device.",
+          "tr": "Destek kılavuzu cihazı yeniden başlatmadan önce en yeni sürücünün indirilmesini öneriyor."
+        },
+        {
+          "en": "Ece updates the driver and tests the printer again.",
+          "tr": "Ece sürücüyü güncelliyor ve yazıcıyı yeniden test ediyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "respond",
+          "meaning": "yanıt vermek"
+        },
+        {
+          "word": "support ticket",
+          "meaning": "destek kaydı"
+        },
+        {
+          "word": "driver",
+          "meaning": "sürücü"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Ece check first?",
+          "options": [
+            "The cable",
+            "The screen",
+            "The keyboard"
+          ],
+          "answer": 0,
+          "why": "İkinci cümlede önce kabloyu kontrol ettiği belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Present perfect vs past simple",
+        "Gerund / infinitive",
+        "Yapılması gereken işlemler",
+        "Sorun bildirme"
+      ]
+    },
+    {
+      "id": "the-office-network",
+      "title": "The Office Network",
+      "level": "B1",
+      "minutes": 3,
+      "summary": "Ofisteki ağ bağlantısının nasıl çalıştığını anlatan kısa hikâye.",
+      "paragraphs": [
+        {
+          "en": "Every workstation connects to a switch, which sends data to the main router.",
+          "tr": "Her iş istasyonu, verileri ana yönlendiriciye gönderen bir anahtara bağlanır."
+        },
+        {
+          "en": "The server assigns an IP address when a device joins the network.",
+          "tr": "Bir cihaz ağa katıldığında sunucu bir IP adresi atar."
+        },
+        {
+          "en": "If a cable becomes damaged, the connection may fail.",
+          "tr": "Bir kablo hasar görürse bağlantı başarısız olabilir."
+        },
+        {
+          "en": "The technician checks the port and replaces the cable if necessary.",
+          "tr": "Teknisyen bağlantı noktasını kontrol eder ve gerekirse kabloyu değiştirir."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "workstation",
+          "meaning": "iş istasyonu"
+        },
+        {
+          "word": "switch",
+          "meaning": "ağ anahtarı"
+        },
+        {
+          "word": "assign",
+          "meaning": "atamak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What assigns an IP address?",
+          "options": [
+            "The monitor",
+            "The server",
+            "The printer"
+          ],
+          "answer": 1,
+          "why": "İkinci cümlede IP adresini sunucunun atadığı belirtiliyor."
+        }
+      ],
+      "topics": [
+        "Ağ bağlantısı anlatımı",
+        "Teknik süreçler",
+        "First conditional",
+        "Modal verbs"
+      ]
+    },
+    {
+      "id": "the-backup-report",
+      "title": "The Backup Report",
+      "level": "B2",
+      "minutes": 3,
+      "summary": "Yedekleme kayıtlarını inceleyen sistem yöneticisi.",
+      "paragraphs": [
+        {
+          "en": "The backup files are checked every morning, and failed jobs are recorded automatically.",
+          "tr": "Yedekleme dosyaları her sabah kontrol edilir ve başarısız işler otomatik kaydedilir."
+        },
+        {
+          "en": "The latest report shows that three devices have not completed their backups.",
+          "tr": "Son rapor üç cihazın yedeklemelerini tamamlamadığını gösteriyor."
+        },
+        {
+          "en": "If the storage server becomes unavailable, the secondary system will be activated.",
+          "tr": "Depolama sunucusu kullanılamaz hâle gelirse ikincil sistem etkinleştirilecek."
+        },
+        {
+          "en": "The administrator said that the issue would be investigated before the next backup cycle.",
+          "tr": "Yönetici sorunun bir sonraki yedekleme döngüsünden önce inceleneceğini söyledi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "backup",
+          "meaning": "yedekleme"
+        },
+        {
+          "word": "storage",
+          "meaning": "depolama"
+        },
+        {
+          "word": "investigate",
+          "meaning": "incelemek"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How many devices missed their backups?",
+          "options": [
+            "Two",
+            "Three",
+            "Five"
+          ],
+          "answer": 1,
+          "why": "Rapor üç cihazın yedeklemeyi tamamlamadığını söylüyor."
+        }
+      ],
+      "topics": [
+        "Edilgen teknik anlatım",
+        "Koşullu sorun giderme",
+        "Kayıt ve raporlama",
+        "Reported speech"
+      ]
+    },
+    {
+      "id": "the-hidden-cause",
+      "title": "The Hidden Cause",
+      "level": "C1",
+      "minutes": 3,
+      "summary": "Tekrarlanan ağ kesintisinin temel nedenini araştıran ekip.",
+      "paragraphs": [
+        {
+          "en": "Having compared the event logs, the engineers noticed a pattern that had previously been overlooked.",
+          "tr": "Olay kayıtlarını karşılaştırmış olan mühendisler daha önce gözden kaçırılmış bir örüntü fark etti."
+        },
+        {
+          "en": "The outage appeared to have been triggered by a configuration change that had not been reviewed.",
+          "tr": "Kesinti, gözden geçirilmemiş bir yapılandırma değişikliği tarafından tetiklenmiş görünüyordu."
+        },
+        {
+          "en": "What made the investigation difficult was that several symptoms had appeared unrelated.",
+          "tr": "Araştırmayı zorlaştıran şey, birkaç belirtinin birbiriyle ilgisiz görünmesiydi."
+        },
+        {
+          "en": "The team documented the root cause and recommended a formal approval process.",
+          "tr": "Ekip temel nedeni belgeledi ve resmî bir onay süreci önerdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "event log",
+          "meaning": "olay kaydı"
+        },
+        {
+          "word": "configuration",
+          "meaning": "yapılandırma"
+        },
+        {
+          "word": "root cause",
+          "meaning": "temel neden"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What triggered the outage?",
+          "options": [
+            "A hardware upgrade",
+            "An unreviewed configuration change",
+            "A power cut"
+          ],
+          "answer": 1,
+          "why": "İkinci cümle yapılandırma değişikliğini neden olarak gösteriyor."
+        }
+      ],
+      "topics": [
+        "Kök neden analizi",
+        "Participle clauses",
+        "Complex passive structures",
+        "Cleft sentences"
+      ]
+    },
+    {
+      "id": "the-choice-to-wait",
+      "title": "The Choice to Wait",
+      "level": "B2",
+      "minutes": 3,
+      "summary": "Acele karar vermek yerine beklemeyi seçen bir çalışan.",
+      "paragraphs": [
+        {
+          "en": "If I were in charge, I would postpone the launch until the tests were complete.",
+          "tr": "Sorumlu ben olsaydım testler tamamlanana kadar lansmanı ertelerdim."
+        },
+        {
+          "en": "The team could release the update today, but doing so would increase the risk.",
+          "tr": "Ekip güncellemeyi bugün yayımlayabilir ama bunu yapmak riski artırırdı."
+        },
+        {
+          "en": "They wish they had received the test results earlier.",
+          "tr": "Test sonuçlarını daha erken almış olmayı diliyorlar."
+        },
+        {
+          "en": "In the end, they chose to wait rather than compromise reliability.",
+          "tr": "Sonunda güvenilirlikten ödün vermek yerine beklemeyi seçtiler."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "postpone",
+          "meaning": "ertelemek"
+        },
+        {
+          "word": "launch",
+          "meaning": "lansman / yayımlama"
+        },
+        {
+          "word": "reliability",
+          "meaning": "güvenilirlik"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does the speaker recommend postponing the launch?",
+          "options": [
+            "The tests are not complete",
+            "The team is on holiday",
+            "The update is too small"
+          ],
+          "answer": 0,
+          "why": "Testler tamamlanana kadar beklemeyi öneriyor."
+        }
+      ],
+      "topics": [
+        "Second conditional",
+        "Wish / if only",
+        "Gerund / infinitive"
+      ]
+    },
+    {
+      "id": "the-unfinished-plan",
+      "title": "The Unfinished Plan",
+      "level": "C1",
+      "minutes": 3,
+      "summary": "Tamamlanmamış bir planın sonuçlarını değerlendiren yönetici.",
+      "paragraphs": [
+        {
+          "en": "Had the risks been assessed earlier, the team might have avoided the delay.",
+          "tr": "Riskler daha önce değerlendirilmiş olsaydı ekip gecikmeden kaçınabilirdi."
+        },
+        {
+          "en": "The proposal, which was revised several times, still lacked a clear implementation path.",
+          "tr": "Birkaç kez gözden geçirilen teklif hâlâ açık bir uygulama yolundan yoksundu."
+        },
+        {
+          "en": "What the review revealed was a gap between the stated objectives and available resources.",
+          "tr": "İncelemenin ortaya çıkardığı şey, belirtilen hedeflerle mevcut kaynaklar arasındaki farktı."
+        },
+        {
+          "en": "The director recommended that the next phase be independently evaluated.",
+          "tr": "Direktör bir sonraki aşamanın bağımsız olarak değerlendirilmesini önerdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "assess",
+          "meaning": "değerlendirmek"
+        },
+        {
+          "word": "implementation",
+          "meaning": "uygulama"
+        },
+        {
+          "word": "objective",
+          "meaning": "hedef"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What gap did the review reveal?",
+          "options": [
+            "Between objectives and resources",
+            "Between two offices",
+            "Between staff shifts"
+          ],
+          "answer": 0,
+          "why": "Üçüncü cümle hedeflerle kaynaklar arasındaki farkı söylüyor."
+        }
+      ],
+      "topics": [
+        "Inversion",
+        "Mixed conditionals",
+        "Relative clauses",
+        "Subjunctive and formal mandative forms"
+      ]
+    },
+    {
+      "id": "the-shared-answer",
+      "title": "The Shared Answer",
+      "level": "C2",
+      "minutes": 3,
+      "summary": "Bir ekipte tekrarları azaltan ve doğal iletişimi sağlayan konuşma.",
+      "paragraphs": [
+        {
+          "en": "The first analyst reviewed the figures, and the second did so as well.",
+          "tr": "İlk analist rakamları inceledi, ikincisi de aynı şeyi yaptı."
+        },
+        {
+          "en": "Some recommendations were adopted, while others were not.",
+          "tr": "Bazı öneriler benimsendi, diğerleri benimsenmedi."
+        },
+        {
+          "en": "The revised plan may well prove more effective than the original.",
+          "tr": "Gözden geçirilmiş plan ilkinden çok daha etkili çıkabilir."
+        },
+        {
+          "en": "The team agreed that clarity mattered as much as speed.",
+          "tr": "Ekip açıklığın hız kadar önemli olduğu konusunda anlaştı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "adopt",
+          "meaning": "benimsemek"
+        },
+        {
+          "word": "revised",
+          "meaning": "gözden geçirilmiş"
+        },
+        {
+          "word": "clarity",
+          "meaning": "açıklık"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What did the team value as much as speed?",
+          "options": [
+            "Clarity",
+            "Cost",
+            "Size"
+          ],
+          "answer": 0,
+          "why": "Son cümlede açıklığın hız kadar önemli olduğu söyleniyor."
+        }
+      ],
+      "topics": [
+        "Ellipsis and substitution",
+        "Advanced modality",
+        "Comparatives"
       ]
     }
   ]
