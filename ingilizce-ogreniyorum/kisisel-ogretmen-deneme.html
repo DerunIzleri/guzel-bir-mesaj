@@ -49,6 +49,7 @@ function saveProgress(){localStorage.setItem(TRACK_KEY,JSON.stringify(progress))
 function renderProgress(){$("learningStats").textContent="Tamamlanan alıştırma: "+progress.attempts+" · Tekrar önerilen: "+progress.needsReview+" · Çalışılan konu: "+Object.keys(progress.topics).length;}
 
 function trustedLesson(q){return teach(q);}
+function containsExercise(text){return /(?:mini alıştırma|alıştırma|mini exercise|exercise)\s*:/i.test(String(text||""));}
 function status(t){$("loadStatus").textContent=t}
 renderProgress();
 function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
@@ -87,7 +88,7 @@ $("send").addEventListener("click",async()=>{
  const q=$("question").value.trim();if(!q||busy)return;
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
  try{
-  const wasExercise=awaitingExercise;
+  const wasExercise=awaitingExercise;\n  awaitingExercise=false;
   // Follow-up requests must explain the quoted or immediately preceding English sentence.
   if(/bu cümlenin kalıbını açıkla|bu cumlenin kalibini acikla|cümle yapısını açıkla|cumle yapisini acikla|sentence structure/i.test(q)){
    const quoted=q.match(/["“]([^"”]{8,})["”]/);
@@ -95,28 +96,28 @@ $("send").addEventListener("click",async()=>{
    const knownSentence=previousAssistant.match(/I don't keep in touch with people who hurt me\.?/i)?.[0];
    const target=quoted?.[1]||knownSentence||"";
    const structure=explainSentenceStructure(target);
-   if(structure){out.textContent=structure;conversation.push({role:"user",content:q},{role:"assistant",content:structure});awaitingExercise=true;return;}
+   if(structure){out.textContent=structure;conversation.push({role:"user",content:q},{role:"assistant",content:structure});awaitingExercise=containsExercise(structure);return;}
   }
   const analysis=analyzeTeacherQuestion(q);
   const wantsStructure=analysis.intent==="sentence_analysis";
-  if(wantsStructure){const previous=[...conversation].reverse().find(x=>x.role==="assistant"&&/[A-Za-z].*[.!?]/.test(x.content));const match=previous?.content.match(/(?:There is|There are)[^\n.!?]*[.!?]/i);const structured=explainSentenceStructure(match?.[0]||"");if(structured){out.textContent=structured;conversation.push({role:"user",content:q},{role:"assistant",content:structured});awaitingExercise=true;return;}}
+  if(wantsStructure){const previous=[...conversation].reverse().find(x=>x.role==="assistant"&&/[A-Za-z].*[.!?]/.test(x.content));const match=previous?.content.match(/(?:There is|There are)[^\n.!?]*[.!?]/i);const structured=explainSentenceStructure(match?.[0]||"");if(structured){out.textContent=structured;conversation.push({role:"user",content:q},{role:"assistant",content:structured});awaitingExercise=containsExercise(structured);return;}}
   const priorUser=[...conversation].reverse().find(m=>m.role==="user")?.content||"";
   const wordSource=/^(örnek ver|ornek ver|türkçe karşılığını da yaz|turkce karsiligini da yaz|çevirilerini yaz|cevirilerini yaz)$/i.test(q)?priorUser:q;
   const wordMatch=wordSource.match(/\b(swim)\b/i);
   const followMode=/örnek ver|ornekleri göster|ornek ver|examples?/i.test(q)?"examples":/türkçe karşılığ|turkce karsilik|çevir|cevir/i.test(q)?"translation":"full";
   if(wordMatch && (/kaç farklı yerde|kac farkli yerde|nasıl kullanılır|nasil kullanilir|kullanım|kullanim|usage|how.*use/i.test(q)||followMode!=="full"||/swim/i.test(q))){
    const wordAnswer=explainWordUsage(wordMatch[1],followMode);
-   if(wordAnswer){out.textContent=wordAnswer;conversation.push({role:"user",content:q},{role:"assistant",content:wordAnswer});awaitingExercise=true;return;}
+   if(wordAnswer){out.textContent=wordAnswer;conversation.push({role:"user",content:q},{role:"assistant",content:wordAnswer});awaitingExercise=containsExercise(wordAnswer);return;}
   }
   const knowledge=retrieveTeacherKnowledge(q);
   if(knowledge.answer && (analysis.intent==="grammar"||analysis.intent==="usage"||analysis.intent==="meaning"||analysis.intent==="examples"||analysis.intent==="comparison")){
-   out.textContent=knowledge.answer;conversation.push({role:"user",content:q},{role:"assistant",content:knowledge.answer});awaitingExercise=true;return;
+   out.textContent=knowledge.answer;conversation.push({role:"user",content:q},{role:"assistant",content:knowledge.answer});awaitingExercise=containsExercise(knowledge.answer);return;
   }
   const translation=translateTurkish(q);
-  if(translation){out.textContent=translation;conversation.push({role:"user",content:q},{role:"assistant",content:translation});awaitingExercise=true;return;}
+  if(translation){out.textContent=translation;conversation.push({role:"user",content:q},{role:"assistant",content:translation});awaitingExercise=containsExercise(translation);return;}
   if(/ingilizce(ye)? (nasıl|ne) (yazılır|denir|söylenir|çevir)/i.test(q)){const safe="Bu cümleyi mevcut doğrulanmış kalıplarla güvenilir biçimde çeviremedim. Yanlış bir cevap vermek yerine cümleyi biraz daha açık yazmanı isteyeceğim. Örneğin: “Kazağın üzerinde kırmızı kurdele var.”";out.textContent=safe;conversation.push({role:"user",content:q},{role:"assistant",content:safe});return;}
   const known=trustedLesson(q);
-  if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
+  if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=containsExercise(known);return;}
   if(!engine){
     const localReply="Bu soruyu hafif çevrim dışı öğretmen henüz tanımıyor. Büyük modeli telefonunu yormamak için otomatik açmadım. İstersen üstteki düğmeyle isteğe bağlı yükleyebilirsin; ya da cümleyi biraz farklı biçimde yaz.";
     out.textContent=localReply;conversation.push({role:"user",content:q},{role:"assistant",content:localReply});return;
