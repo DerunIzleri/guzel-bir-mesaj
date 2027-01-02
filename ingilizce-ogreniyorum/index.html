@@ -136,6 +136,12 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-example strong{font-size:14px}.grammar-example p{font-size:12px;margin-top:2px}
 .grammar-formula strong{font-size:14px;overflow-wrap:anywhere}
 .grammar-choices{display:grid;grid-template-columns:1fr;gap:7px}
+.grammar-lesson-navigation{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid #eee9f5}
+.grammar-lesson-navigation button{min-width:0;min-height:48px;border:1px solid #ded6f0;border-radius:14px;background:#f8f5ff;color:#51418a;padding:11px 13px;font:600 13px inherit;cursor:pointer;overflow-wrap:anywhere}
+.grammar-lesson-navigation .grammar-nav-next{background:#eee8ff;border-color:#cfc2f2}
+.grammar-lesson-navigation button:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:420px){.grammar-lesson-navigation{grid-template-columns:1fr}.grammar-lesson-navigation button{width:100%}}
+
 .grammar-choice{width:100%;min-height:44px;text-align:left;padding:10px 13px;font-family:inherit;font-size:14px}
 \n/* İki ders yerleşimini ayrı ayrı karşılaştırma */
 .grammar-view-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -1750,6 +1756,22 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
  gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
  viewBar.append(gridBtn,scrollBtn);
  panel.append(top,viewBar,content);
+ // Dersler arası gezinme: mevcut ders sırasını kullanır; içerik ve ilerleme kayıtlarına dokunmaz.
+ const lessonPosition=lessons.findIndex(item=>item[1]===x[1]);
+ if(lessonPosition!==-1){
+  const navigation=make('nav','grammar-lesson-navigation');
+  navigation.setAttribute('aria-label','Dersler arası gezinme');
+  const previousLesson=lessons[lessonPosition-1]||null;
+  const nextLesson=lessons[lessonPosition+1]||null;
+  const previousButton=make('button','grammar-choice grammar-nav-previous',previousLesson?'← '+previousLesson[1]:'İlk ders');
+  previousButton.type='button';previousButton.disabled=!previousLesson;
+  if(previousLesson)previousButton.addEventListener('click',()=>openLesson(previousLesson));
+  const nextButton=make('button','grammar-choice grammar-nav-next',nextLesson?'Sonraki ders: '+nextLesson[1]+' →':'Son ders tamamlandı');
+  nextButton.type='button';nextButton.disabled=!nextLesson;
+  if(nextLesson)nextButton.addEventListener('click',()=>openLesson(nextLesson));
+  navigation.append(previousButton,nextButton);
+  panel.append(navigation);
+ }
  return panel;
 }
 let selectedGrammarTopic=null;
