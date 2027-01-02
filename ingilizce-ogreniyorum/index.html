@@ -797,6 +797,18 @@ open.addEventListener('click',show);
 close.addEventListener('click',()=>hide());
 backdrop.addEventListener('click',()=>hide());
 drawer.addEventListener('click',e=>{
+ // Gramer açma/kapatma işlemini ana menünün delegasyonuyla yönet.
+ const grammarToggle=e.target.closest('#grammarMenuToggle');
+ if(grammarToggle){
+  const topics=document.getElementById('grammarMenuTopics');
+  if(!topics)return;
+  const opening=topics.hidden;
+  topics.hidden=!opening;
+  grammarToggle.setAttribute('aria-expanded',String(opening));
+  const mark=grammarToggle.querySelector('b');
+  if(mark)mark.textContent=opening?'－':'＋';
+  return;
+ }
  const link=e.target.closest('.drawer-links a');
  if(!link)return;
  e.preventDefault();
@@ -2036,16 +2048,7 @@ function renderLessons(){
 
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);
 document.getElementById('grammarTopic').addEventListener('input',renderLessons);
-// Gramer menüsünün tıklama olayını konu listesini oluşturmadan önce bağla.
-if(!grammarMenuToggle.dataset.toggleBound){
- grammarMenuToggle.dataset.toggleBound='true';
- grammarMenuToggle.addEventListener('click',()=>{
-  const opening=grammarMenuTopics.hidden;
-  grammarMenuTopics.hidden=!opening;
-  grammarMenuToggle.setAttribute('aria-expanded',String(opening));
-  const mark=grammarMenuToggle.querySelector('b');if(mark)mark.textContent=opening?'－':'＋';
- });
-}
+// Gramer açma/kapatma olayı üst menüde delegasyonla yönetilir.
 renderLessons();
 const forms={
 present:s=>s==='He'||s==='She'?s+' learns English '+document.getElementById('sentenceExtra').value+'.':s+' '+document.getElementById('sentenceVerb').value+' '+document.getElementById('sentenceExtra').value+'.',
