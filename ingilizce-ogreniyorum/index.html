@@ -2296,6 +2296,8 @@ try{
  const old=JSON.parse(localStorage.getItem(KEY)||'null');
  if(old&&(old.version===1||old.version===2))state={...fresh(),...old,version:2,skills:old.skills||{},topics:old.topics||{},review:Array.isArray(old.review)?old.review:[],history:Array.isArray(old.history)?old.history:[],daily:old.daily||{}};
 }catch(_){}
+// Önceki sürümde kaydedilmiş seviye tespit sonucunu ilk açılışta yeni öğrenme sistemine aktar.
+try{const legacy=JSON.parse(localStorage.getItem('ingilizce-ogreniyorum-teacher-v1')||'null');if(state.attempts===0&&state.history.length===0&&legacy&&LEVELS.includes(legacy.level)){state.adaptiveLevel=legacy.level;state.targetLevel='C2';}}catch(_){}
 const rank=l=>Math.max(0,LEVELS.indexOf(l));
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Öğrenme verisi kaydedilemedi',e);}}
