@@ -2815,11 +2815,15 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
  function renderFeedback(){const story=stories[current],quiz=host.querySelector('#storyQuiz');if(!quiz)return;quiz.querySelectorAll('.question').forEach((box,i)=>{const q=story.questions[i],good=answers[i]===q.answer;let f=box.querySelector('.feedback');if(!f){f=el('div','feedback');box.append(f);}f.className='feedback'+(good?'':' bad');f.textContent=(good?'Doğru. ':'Yanlış. Doğru cevap: '+q.options[q.answer]+'. ')+q.why;});}
  window.showStoriesForLesson=function(topic,level){
   const matches=allStories.filter(st=>Array.isArray(st.topics)&&st.topics.includes(topic));
-  stories=matches.length?matches:allStories.filter(st=>st.level===level);
-  current=0;showTr=false;resetPractice();render();
+  stories=matches;current=0;showTr=false;resetPractice();
+  if(!stories.length){
+   host.replaceChildren(el('p','muted','Bu dersle doğrudan eşleşen hikâye henüz eklenmedi. Alakasız hikâyeler gösterilmiyor.'));
+   return false;
+  }
+  render();
   const picker=host.querySelector('select[aria-label="Hikâye seç"]');
   if(picker)picker.disabled=stories.length<2;
-  return matches.length>0;
+  return true;
  };
  render();
 }).catch(err=>{host.textContent='Hikâyeler şu anda yüklenemedi. Sayfayı yenileyerek tekrar dene.';console.error(err);});
