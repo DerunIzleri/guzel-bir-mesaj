@@ -14123,6 +14123,127 @@
       "exampleEn": "The results validate our approach.",
       "exampleTr": "Sonuçlar yaklaşımımızı doğruluyor.",
       "usage": "Bir bilginin, yöntemin veya sonucun doğru/geçerli olduğunu kanıtlarla desteklemektir."
+    },
+    {
+      "word": "swim",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "yüzmek"
+      ],
+      "exampleEn": "I swim every morning.",
+      "exampleTr": "Her sabah yüzerim.",
+      "usage": "Düzensiz fiil: swim–swam–swum. Hem suda hareket etmeyi hem de bazı mecazlı kullanımları anlatabilir."
+    },
+    {
+      "word": "swims",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "meanings": [
+        "yüzer"
+      ],
+      "exampleEn": "She swims twice a week.",
+      "exampleTr": "Haftada iki kez yüzer.",
+      "usage": "Swim fiilinin Simple Present zamanında he/she/it ile kullanılan -s biçimi."
+    },
+    {
+      "word": "swam",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "yüzdü"
+      ],
+      "exampleEn": "We swam across the river.",
+      "exampleTr": "Nehri yüzerek geçtik.",
+      "usage": "Swim fiilinin Past Simple (V2) biçimi."
+    },
+    {
+      "word": "swum",
+      "partOfSpeech": "verb",
+      "level": "A2",
+      "meanings": [
+        "yüzmüş; yüzmüş olmak"
+      ],
+      "exampleEn": "He has swum in the sea before.",
+      "exampleTr": "Daha önce denizde yüzdü.",
+      "usage": "Swim fiilinin V3 biçimi; have/has/had ile perfect yapılarda kullanılır."
+    },
+    {
+      "word": "swimming",
+      "partOfSpeech": "noun/verb form",
+      "level": "A1",
+      "meanings": [
+        "yüzme; yüzüyor"
+      ],
+      "exampleEn": "Swimming is good exercise.",
+      "exampleTr": "Yüzmek iyi bir egzersizdir.",
+      "usage": "Bağlama göre isim-fiil, devam eden zaman yapısındaki fiil veya isimden önce gelen niteleyici olabilir."
+    },
+    {
+      "word": "swimmer",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "yüzücü"
+      ],
+      "exampleEn": "The swimmer won the race.",
+      "exampleTr": "Yüzücü yarışı kazandı.",
+      "usage": "Swim + -er: eylemi yapan kişiyi anlatan isim."
+    },
+    {
+      "word": "swimwear",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "mayo; yüzme kıyafeti"
+      ],
+      "exampleEn": "Swimwear is on the second floor.",
+      "exampleTr": "Mayolar ikinci katta.",
+      "usage": "Yüzme için kullanılan kıyafetlerin genel adı."
+    },
+    {
+      "word": "pool",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "meanings": [
+        "havuz"
+      ],
+      "exampleEn": "The children are in the swimming pool.",
+      "exampleTr": "Çocuklar yüzme havuzunda.",
+      "usage": "Pool farklı bağlamlarda havuz, ortak kaynak veya bilardo masası anlamına da gelebilir."
+    },
+    {
+      "word": "lane",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "kulvar; şerit; dar yol"
+      ],
+      "exampleEn": "Each swimmer has a lane.",
+      "exampleTr": "Her yüzücünün bir kulvarı vardır.",
+      "usage": "Spor bağlamında kulvar; trafikte şerit; genel kullanımda dar yol anlamına gelebilir."
+    },
+    {
+      "word": "stroke",
+      "partOfSpeech": "noun/verb",
+      "level": "A2",
+      "meanings": [
+        "yüzme stili; kulaç; vuruş; okşamak"
+      ],
+      "exampleEn": "Freestyle is a swimming stroke.",
+      "exampleTr": "Serbest stil bir yüzme stilidir.",
+      "usage": "Bağlama göre yüzme stili, kulaç/vuruş veya okşamak anlamında kullanılır."
+    },
+    {
+      "word": "maintenance",
+      "partOfSpeech": "noun",
+      "level": "A2",
+      "meanings": [
+        "bakım; idame"
+      ],
+      "exampleEn": "The pool needs regular maintenance.",
+      "exampleTr": "Havuzun düzenli bakıma ihtiyacı var.",
+      "usage": "Bir şeyi çalışır ve iyi durumda tutmak için yapılan bakım."
     }
   ],
   "lastUpdated": "2027-01-01",
@@ -14313,6 +14434,20 @@
         "various"
       ],
       "note": "Çeşitlenme, çeşitlilik ve çeşitli."
+    },
+    {
+      "id": "swim",
+      "base": "swim",
+      "members": [
+        "swim",
+        "swims",
+        "swam",
+        "swum",
+        "swimming",
+        "swimmer",
+        "swimwear"
+      ],
+      "note": "swim düzensiz fiildir (swim–swam–swum). -er kişi adı, -ing isim-fiil/fiil biçimi, swimwear ise yüzme kıyafeti anlamında türemiş isimdir."
     }
   ]
 }
