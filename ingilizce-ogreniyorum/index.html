@@ -267,7 +267,7 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-legend-item{display:inline-flex;align-items:center;gap:5px;color:#6f6689}
 .grammar-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .grammar-dot-subject{background:#9c83e5}.grammar-dot-verb{background:#57ad83}.grammar-dot-object,.grammar-dot-complement{background:#6b9bd9}
-.grammar-part-auxiliary{background:#fff0df;border-color:#f4d4ad;color:#89541f}.grammar-part-article{background:#fceafa;border-color:#f0c9e8;color:#8b477c}.grammar-part-noun{background:#e8f1ff;border-color:#c9dcfa;color:#315b91}.grammar-part-singular{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-part-plural{background:#e4f5ee;border-color:#bfe5d3;color:#236b4b}.grammar-part-existential{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-dot-auxiliary{background:#d89b54}.grammar-dot-article{background:#d58ac7}.grammar-dot-noun{background:#6b9bd9}.grammar-dot-singular{background:#9c83e5}.grammar-dot-plural{background:#57ad83}.grammar-dot-existential{background:#9c83e5}.grammar-part{appearance:none;cursor:pointer;text-align:left;font:inherit;transition:transform .15s ease,box-shadow .15s ease}.grammar-part:focus-visible{outline:3px solid #8d75d6;outline-offset:3px}.grammar-part[aria-pressed="true"]{box-shadow:0 0 0 2px #8d75d6;transform:translateY(-1px)}.grammar-part-explanation{display:none;margin-top:9px;padding:10px 12px;border:1px solid #ddd5f3;border-radius:10px;background:#f8f6ff;color:#4d426f}.grammar-part-explanation.is-open{display:block}.grammar-part-explanation p{margin:5px 0;font-size:12px;line-height:1.5}.grammar-part-explanation small{color:#776a9a;font-size:11px;line-height:1.45}</style>
+.grammar-part-auxiliary{background:#fff0df;border-color:#f4d4ad;color:#89541f}.grammar-part-article{background:#fceafa;border-color:#f0c9e8;color:#8b477c}.grammar-part-noun{background:#e8f1ff;border-color:#c9dcfa;color:#315b91}.grammar-part-singular{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-part-plural{background:#e4f5ee;border-color:#bfe5d3;color:#236b4b}.grammar-part-existential{background:#f2edff;border-color:#d8cdfa;color:#51408d}.grammar-dot-auxiliary{background:#d89b54}.grammar-dot-article{background:#d58ac7}.grammar-dot-noun{background:#6b9bd9}.grammar-dot-singular{background:#9c83e5}.grammar-dot-plural{background:#57ad83}.grammar-dot-existential{background:#9c83e5}.grammar-part{appearance:none;cursor:pointer;text-align:left;font:inherit;transition:transform .15s ease,box-shadow .15s ease}.grammar-part:focus-visible{outline:3px solid #8d75d6;outline-offset:3px}.grammar-part[aria-pressed="true"]{box-shadow:0 0 0 2px #8d75d6;transform:translateY(-1px)}.grammar-part-explanation{display:none;margin-top:9px;padding:10px 12px;border:1px solid #ddd5f3;border-radius:10px;background:#f8f6ff;color:#4d426f}.grammar-part-explanation.is-open{display:block}.grammar-part-explanation p{margin:5px 0;font-size:12px;line-height:1.5}.grammar-part-explanation small{color:#776a9a;font-size:11px;line-height:1.45}\n.grammar-unit-exam{margin:10px 0;padding:14px;border:1px solid #e7e0f7;border-radius:14px;background:linear-gradient(120deg,#f7f3ff,#f1f8ff)}.grammar-unit-exam p{margin:8px 0;color:#5e587b;font-size:13px}.grammar-unit-exam .grammar-choices{display:grid;gap:7px}.grammar-unit-exam .grammar-choice{width:100%;text-align:left}\n</style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
 
@@ -822,7 +822,7 @@ function openLesson(x){
   'Çoğul isimler':{q:'Two ___ (book).',opts:['book','books','bookes'],answer:1,why:'“Book” düzenli bir isimdir; çoğul yapmak için sonuna -s eklenir: “books”.'},
   'Olumsuz cümle':{q:'He ___ not work here.',opts:['do','does','is'],answer:1,why:'Geniş zamanda he / she / it ile olumsuzluk için “does not” kullanılır. Ana fiil yalın hâlde kalır: “does not work”.'}
  };
- const assessmentPools={
+ const assessmentPools=window.__derunGrammarAssessmentPools||(window.__derunGrammarAssessmentPools={});
  'Present simple':[
   ['She ___ English every day.',['study','studies','studying'],1,'She üçüncü tekil şahıs olduğu için fiil -s alır.'],
   ['They ___ football on Sundays.',['plays','play','playing'],1,'They ile fiilin yalın hâli kullanılır.'],
@@ -970,6 +970,23 @@ function openLesson(x){
   ['We don’t have ___ time.',['enough','too','many'],0,'Enough isimden önce kullanılır: enough time.'],
   ['The room is big ___ for all of us.',['too','enough','many'],1,'Enough sıfattan sonra kullanılır: big enough.']]
  });
+
+ // Ünite sonu sınavı: yalnızca konuya özel soru havuzlarını kullanır.
+ window.__derunRunUnitExam=function(level,host,masteryKey){
+  const pools=window.__derunGrammarAssessmentPools||{},topics=lessons.filter(item=>item[0]===level);
+  const covered=topics.filter(item=>Array.isArray(pools[item[1]])&&pools[item[1]].length>=5);
+  const allMastered=topics.length>0&&topics.every(item=>{try{return !!(JSON.parse(localStorage.getItem(masteryKey)||'{}')[item[1]]||{}).mastered}catch(e){return false}});
+  host.replaceChildren();const box=document.createElement('div');box.className='grammar-unit-exam';
+  const heading=document.createElement('strong');heading.textContent='Ünite sonu karma sınavı';
+  const info=document.createElement('p');info.textContent='Soru havuzu hazır: '+covered.length+'/'+topics.length+' konu. Sınav 10 farklı soru içerir.';
+  const status=document.createElement('p');status.setAttribute('aria-live','polite');
+  const start=document.createElement('button');start.type='button';start.className='grammar-menu-topic grammar-unit-start';start.textContent='10 soruluk sınavı başlat';start.disabled=covered.length===0||!allMastered;
+  status.textContent=!allMastered?'Önce bu ünitede tüm konuları başarıyla tamamla.':covered.length===0?'Bu ünite için soru havuzu henüz hazır değil.':'Hazırsın. Başarı eşiği 8/10.';
+  start.addEventListener('click',()=>{const bank=covered.flatMap(item=>pools[item[1]].map(q=>({topic:item[1],q}))).sort(()=>Math.random()-.5);if(bank.length<10){status.textContent='10 farklı soru henüz bulunmuyor.';return;}const chosen=bank.slice(0,10);let i=0,score=0;
+   const draw=()=>{box.querySelectorAll('.unit-q,.unit-options,.unit-feedback,.unit-next').forEach(el=>el.remove());const entry=chosen[i],q=entry.q,question=document.createElement('p');question.className='unit-q';question.textContent=(i+1)+'/10 · '+entry.topic+' — '+q[0];const options=document.createElement('div');options.className='unit-options grammar-choices';const feedback=document.createElement('p');feedback.className='unit-feedback grammar-feedback';
+    q[1].forEach((choice,n)=>{const b=document.createElement('button');b.type='button';b.className='grammar-choice';b.textContent=choice;b.addEventListener('click',()=>{options.querySelectorAll('button').forEach(x=>x.disabled=true);const good=n===q[2];if(good)score++;feedback.className='unit-feedback grammar-feedback '+(good?'correct':'incorrect');feedback.textContent=(good?'Doğru. ':'Doğru cevap: '+q[1][q[2]]+'. ')+q[3];const next=document.createElement('button');next.type='button';next.className='grammar-choice grammar-next unit-next';next.textContent=i===9?'Sonucu gör':'Sonraki soru';next.addEventListener('click',()=>{i++;if(i<10){draw();return;}question.textContent='Ünite sonucu: '+score+'/10';feedback.textContent=score>=8?'Ünite sınavını geçtin.':'Başarı eşiği 8/10. Konuları tekrar edip yeniden dene.';next.remove();if(score>=8){let data={};try{data=JSON.parse(localStorage.getItem(masteryKey)||'{}')||{}}catch(e){}data['__unit_'+level]={mastered:true,score,completedAt:Date.now()};try{localStorage.setItem(masteryKey,JSON.stringify(data))}catch(e){}status.textContent='Ünite '+level+' başarıyla tamamlandı.';}});box.append(next);});options.append(b);});box.append(question,options,feedback);};draw();
+  });box.append(heading,info,status,start);host.append(box);
+ };
  const item=questionBank[x[1]];
  const assessment=assessmentPools[x[1]]||null;
  let panel=document.getElementById('grammarLessonDetail');
@@ -1140,7 +1157,11 @@ function renderLessons(){
    topicButton.addEventListener('click',()=>openLesson(lesson));
    unitTopics.append(topicButton);
   });
-  unitBox.append(unitButton,unitProgress,nextHint,startNext,unitTopics);unitRoadmap.append(unitBox);
+  const examHost=document.createElement('div');examHost.className='grammar-unit-exam-host';
+  const pools=window.__derunGrammarAssessmentPools||{};const available=unitItems.filter(item=>Array.isArray(pools[item[1]])&&pools[item[1]].length>=5).length;
+  const examButton=document.createElement('button');examButton.type='button';examButton.className='grammar-menu-topic grammar-unit-start';examButton.textContent='Ünite sınavı · '+available+'/'+unitItems.length+' konu hazır';
+  examButton.addEventListener('click',()=>{if(window.__derunRunUnitExam)window.__derunRunUnitExam(level,examHost,unitMasteryKey);else examHost.textContent='Önce bir konu dersini açıp soru sistemini başlat.';});
+  unitBox.append(unitButton,unitProgress,nextHint,startNext,examButton,examHost,unitTopics);unitRoadmap.append(unitBox);
  });
  grammarMenuTopics.append(unitRoadmap);
  groups.forEach(group=>{
