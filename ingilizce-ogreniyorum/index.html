@@ -2105,7 +2105,27 @@ function bilingualGrammarFoundation(){
  return '<div class="card"><h3>Türkçe ve İngilizce yapıyı birlikte düşün</h3><p><b>Türkçe:</b> Eklemeli bir dildir. Kökün sonuna çekim ve yapım ekleri gelebilir: <i>kitap-lar-ımız-dan</i> = kitap + çoğul + iyelik + ayrılma hâli.</p><p><b>İngilizce:</b> Anlam ve dilbilgisi; kelime sırası, yardımcı fiiller, edatlar ve sınırlı sayıdaki eklerle kurulur: <i>book → books</i>, <i>work → worked</i>, <i>teach → teacher</i>.</p><p><b>Cümle sırası:</b> Türkçede temel sıra çoğunlukla özne–tümleç–fiil (SOV), İngilizcede özne–fiil–nesne (SVO) biçimindedir: “Ben kitabı okuyorum.” → “I am reading the book.”</p><p class="small muted">Not: Bunlar temel karşılaştırma örnekleridir. Her kelimenin kök/ek ayrımı ve her cümlenin yapısı bağlama göre ayrıca incelenmelidir; sistem emin olmadığı çözümlemeyi kesinmiş gibi sunmamalıdır.</p></div>';
 }
 
+function explainSwimUsage(raw){
+ const t=norm(raw).toLocaleLowerCase('tr-TR');
+ if(!(/\\bswim\\b/.test(t)||t.includes('yüzme'))||!/(kaç|how many|örnek|example|kullanıl|usage|anlam)/i.test(t))return null;
+ return '<p><b>Önce önemli bir düzeltme:</b> “Swim” kelimesinin tam olarak 17 kullanım yeri yoktur. Bir kelimenin kullanım sayısı sabit değildir; cümleye ve bağlama göre farklı görev ve anlamlarda kullanılabilir.</p>'+
+ '<div class="card"><h3>Swim kelimesinin temel kullanımları</h3>'+
+ '<p><b>1. Fiil – yüzmek</b><br><i>I swim every morning.</i> → Her sabah yüzerim.</p>'+
+ '<p><b>2. Hareket etmek / yüzerek geçmek</b><br><i>We swam across the river.</i> → Nehri yüzerek geçtik.</p>'+
+ '<p><b>3. İsim-fiil – yüzme</b><br><i>Swimming is good exercise.</i> → Yüzmek iyi bir egzersizdir.</p>'+
+ '<p><b>4. Başka bir ismi niteleyen -ing biçimi</b><br><i>Swimming pool</i> → Yüzme havuzu. Burada “swimming” havuzun ne amaçla kullanıldığını belirtir.</p>'+
+ '<p><b>5. Mecaz ve deyimsel kullanım</b><br><i>My head is swimming.</i> → Başım dönüyor / kafam karıştı.<br><i>He is swimming in money.</i> → Paraya boğulmuş durumda.<br><i>Swim against the tide.</i> → Akıntıya karşı yüzmek; genel eğilime karşı çıkmak.</p>'+
+ '</div><div class="card"><h3>Kelime ailesi ve fiil çekimi</h3>'+
+ '<p><b>swim – swam – swum</b> = yüzmek – yüzdü – yüzmüş/yüzmüş olmak</p>'+
+ '<p><b>swimming</b> = yüzme / yüzüyor (cümle yapısına göre)</p>'+
+ '<p><b>swimmer</b> = yüzücü · <b>swimwear</b> = mayo/yüzme kıyafeti</p>'+
+ '<p><b>Örnek:</b> She has swum here before. → Daha önce burada yüzdü.</p></div>'+
+ '<p><b>Dilbilgisi notu:</b> “Swim” düzensiz fiildir. Simple Present’ta he/she/it ile “swims”; Past Simple’da “swam”; Perfect yapılarda “swum” kullanılır.</p>'+
+ '<p class="small muted">Yani 17 ayrı sabit anlam ezberlemek yerine kelimenin türünü, çekimini ve bağlam içindeki görevini öğrenmeliyiz.</p>';
+}
 function explain(raw){
+ const swimAnswer=explainSwimUsage(raw);
+ if(swimAnswer)return swimAnswer;
  const chosen=mode.value==='auto'?detectDirection(raw):mode.value;
  const topic=matchTopic(raw),translated=translate(raw,chosen);
  let out='<p><b>Çalışma yönü:</b> '+(chosen==='tr-en'?'Türkçe → İngilizce':'İngilizce → Türkçe')+'</p>';
