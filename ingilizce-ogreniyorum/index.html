@@ -2263,7 +2263,6 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
  if(drawer&&drawer.parentElement!==body)body.appendChild(drawer);
  if(backdrop&&backdrop.parentElement!==body)body.appendChild(backdrop);
  const open=document.getElementById('openMenu'),close=document.getElementById('closeMenu');
- const backdrop=document.getElementById('drawerBackdrop');
  if(!drawer||!open||!close||!backdrop)return;
  function showMenu(){body.classList.add('drawer-open');open.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false');}
  function hideMenu(){body.classList.remove('drawer-open');open.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true');}
