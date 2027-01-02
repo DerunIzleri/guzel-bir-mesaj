@@ -22,10 +22,10 @@ const NOUNS={airplane:"uçak",scarf:"eşarp/atkı",bed:"yatak",table:"masa",desk
 const PREPS={on:"üzerinde (yüzeyle temas ederek)",over:"üstünde/üzerinde (üst tarafta; temas şart değil)",above:"üstünde (daha yukarıda)",under:"altında",in:"içinde",at:"-de/-da; belirli konumda",near:"yakınında",behind:"arkasında",beside:"yanında"};
 export function explainSentenceStructure(sentence){
  const s=String(sentence||"").trim().replace(/^["'“”]+|["'“”]+$/g,"").replace(/[.!?]+$/,"");
- const m=s.match(/^(There is|There are)\\s+(.+?)\\s+(on|over|above|under|in|at|near|behind|beside)\\s+(the|a|an|my|your|his|her|our|their)\\s+(.+)$/i);
+ const m=s.match(/^(There is|There are)\s+(.+?)\s+(on|over|above|under|in|at|near|behind|beside)\s+(the|a|an|my|your|his|her|our|their)\s+(.+)$/i);
  if(!m)return null;
  const aux=m[1],np=m[2].trim(),prep=m[3].toLowerCase(),det=m[4].toLowerCase(),place=m[5].trim();
- const words=np.split(/\\s+/),first=words[0].toLowerCase();
+ const words=np.split(/\s+/),first=words[0].toLowerCase();
  let detText="",adjs=[],noun=words[words.length-1].toLowerCase();
  if(ARTICLES.has(first)){detText=words.shift();noun=words[words.length-1]?.toLowerCase()||noun;}
  else noun=words[words.length-1].toLowerCase();
@@ -33,7 +33,7 @@ export function explainSentenceStructure(sentence){
  const nounTr=NOUNS[noun]||"isim";
  const adjectiveText=adjs.length?adjs.map(w=>w+" (sıfat; "+({red:"kırmızı",blue:"mavi",green:"yeşil",black:"siyah",white:"beyaz",big:"büyük",small:"küçük"}[w.toLowerCase()]||"ismi niteler")+")").join(", "):"";
  const placeTr=NOUNS[place.toLowerCase()]||place;
- return "Cümle: "+s+".\\nAnlamı: "+(aux.toLowerCase()==="there is"?"Belirtilen yerde "+np+" var.":"Belirtilen yerde "+np+" var.")+"\\n\\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\\n\\n1) There: Burada 'orada' diye çevrilmez; varlık bildiren yapının parçasıdır.\\n2) "+aux+": 'var' anlamını verir. There is tekil, there are çoğul isimlerle kullanılır.\\n3) "+np+": özne/varlığı bildirilen isim öbeği. "+(detText?detText+" = belirli/belirsiz artikel veya iyelik belirleyicisi. ":"")+(adjectiveText?adjectiveText+". ":"")+noun+" = "+nounTr+".\\n4) "+m[3]+" "+det+" "+place+": yer bildiren edat öbeği. "+prep+" = "+PREPS[prep]+". "+det+" "+place+" = "+det+" "+placeTr+".\\n\\nÖnemli: over ile on aynı değildir. 'over the bed' yatağın üst tarafında/üzerinde olmayı anlatır; 'on the bed' yatağın yüzeyine temas ederek üzerinde olmayı anlatır.";
+ return "Cümle: "+s+".\nAnlamı: "+(aux.toLowerCase()==="there is"?"Belirtilen yerde "+np+" var.":"Belirtilen yerde "+np+" var.")+"\n\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\n\n1) There: Burada 'orada' diye çevrilmez; varlık bildiren yapının parçasıdır.\n2) "+aux+": 'var' anlamını verir. There is tekil, there are çoğul isimlerle kullanılır.\n3) "+np+": özne/varlığı bildirilen isim öbeği. "+(detText?detText+" = belirli/belirsiz artikel veya iyelik belirleyicisi. ":"")+(adjectiveText?adjectiveText+". ":"")+noun+" = "+nounTr+".\n4) "+m[3]+" "+det+" "+place+": yer bildiren edat öbeği. "+prep+" = "+PREPS[prep]+". "+det+" "+place+" = "+det+" "+placeTr+".\n\nÖnemli: over ile on aynı değildir. 'over the bed' yatağın üst tarafında/üzerinde olmayı anlatır; 'on the bed' yatağın yüzeyine temas ederek üzerinde olmayı anlatır.";
 }
 
 const TR_WORDS={
@@ -45,7 +45,7 @@ const TR_WORDS={
  "gomlek":"shirt","elbise":"dress","ceket":"jacket","duvar":"wall","zemin":"floor"
 };
 const TR_ADJ={"kirmizi":"red","mavi":"blue","yesil":"green","siyah":"black","beyaz":"white","buyuk":"big","kucuk":"small","yeni":"new","eski":"old"};
-const trNorm=s=>String(s||"").toLocaleLowerCase("tr-TR").replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[’']/g,"").replace(/[^a-z0-9\\s]/g," ").replace(/\\s+/g," ").trim();
+const trNorm=s=>String(s||"").toLocaleLowerCase("tr-TR").replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[’']/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 function nounPhraseTR(raw){
  const w=trNorm(raw).split(" ").filter(Boolean); if(!w.length)return null;
  const last=w[w.length-1]; const plural=/(ler|lar)$/.test(last);
@@ -56,17 +56,14 @@ function nounPhraseTR(raw){
  return {noun,plural,adjectives};
 }
 export function translateTurkish(question){
- const q=trNorm(question);
- let m=q.match(/^(.+?) (?:nin|nun|nin|nın|nün|in|ın|un|ün) uzerinde (.+?) var$/);
- if(m){
-  const place=nounPhraseTR(m[1]),item=nounPhraseTR(m[2]);
-  if(!place||!item)return null;
-  const prep="on";
-  const det=item.plural?"some":"a";
-  const phrase=[det,...item.adjectives,item.noun].join(" ");
-  const verb=item.plural?"are":"is";
-  const en="There "+verb+" "+phrase+" "+prep+" the "+place.noun+".";
-  return "İngilizcesi: "+en+"\\nTürkçesi: "+q+".\\n\\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\\n• There is: Tekil bir şeyin varlığını bildirir.\\n• "+(item.adjectives.length?item.adjectives.join(", ")+" = sıfat(lar); ":"")+item.noun+" = isim.\\n• on the "+place.noun+" = "+m[1]+" üzerinde.\\n\\nNot: 'on' yüzeyle temas ederek üzerinde olmayı anlatır. Bir şeyin üst tarafında ama temas etmeden bulunması için bağlama göre 'over' kullanılabilir.\\n\\nAlıştırma: 'Masanın üzerinde mavi bir kalem var.' cümlesini İngilizceye çevir.";
- }
- return null;
+ let q=trNorm(question);
+ q=q.replace(/^(.*?)(?:\\s+)?(?:ingilizce(?:ye)?\\s+(?:nasil|ne)\\s+(?:yazilir|denir|soylenir)|ingilizceye\\s+cevir)\\s*$/,"$1").trim();
+ q=q.replace(/[.!?]+$/,"").trim();
+ const m=q.match(/^(.+?)\\s+(?:nin|nun|nin|nin|in|un|un|un)\\s+uzerinde\\s+(.+?)\\s+var$/);
+ if(!m)return null;
+ const place=nounPhraseTR(m[1]),item=nounPhraseTR(m[2]);
+ if(!place||!item)return null;
+ const phrase=[item.plural?"some":"a",...item.adjectives,item.noun].join(" ");
+ const en="There "+(item.plural?"are":"is")+" "+phrase+" on the "+place.noun+".";
+ return "İngilizcesi: "+en+"\\nTürkçesi: "+q+".\\n\\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\\n• There is: Tekil bir şeyin varlığını bildirir. There are: Çoğul şeylerin varlığını bildirir.\\n• "+(item.adjectives.length?item.adjectives.join(", ")+" = sıfat; ":"")+item.noun+" = isim.\\n• on the "+place.noun+" = yer bildiren edat öbeği.\\n\\nNot: on, yüzeyle temas ederek üzerinde olmayı anlatır.\\n\\nAlıştırma: Masanın üzerinde mavi bir kalem var. cümlesini İngilizceye çevir.";
 }
