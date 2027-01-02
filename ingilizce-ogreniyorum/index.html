@@ -695,6 +695,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
 .grammar-unit-details .grammar-menu-topic{width:100%;text-align:left}
 .grammar-unit-details .grammar-unit-start{display:block}
 .grammar-unit-details .grammar-unit-progress{margin-top:8px}
+
+.grammar-question-glossary{margin:-3px 0 12px;padding:10px 11px;border:1px solid #e3dcf4;border-radius:11px;background:#f6f3ff}
+.grammar-question-glossary>strong{display:block;margin-bottom:7px;color:#5c4a91;font-size:11px;letter-spacing:.02em}
+.grammar-glossary-terms{display:flex;flex-wrap:wrap;gap:6px}
+.grammar-glossary-term{display:inline-flex;align-items:baseline;gap:5px;padding:5px 8px;border-radius:8px;background:#fff;border:1px solid #e9e3f6;font-size:12px}
+.grammar-glossary-term b{color:#443477}.grammar-glossary-term small{color:#686078;font-size:11px}
 </style>
 <script>
 (function(){
@@ -1385,11 +1391,43 @@ function openLesson(x){
  const previous=mastery[x[1]]||{attempts:0,correct:0,mastered:false};
  let questionIndex=0,correctCount=0,answered=false,round=[];
  if(assessment){
+  // Soru havuzlarını güvenli, aynı dilbilgisi kalıbını koruyan bağlam değişimleriyle genişlet.
+  const contextSwaps=[
+   ['My brother','My sister'],['My sister','My brother'],['football','tennis'],['coffee','tea'],['books','magazines'],['a cat','a dog'],['three chairs','two tables'],['two windows','three doors'],['at home','at school'],['by bus','by train'],['the shop','the library'],['the garden','the kitchen'],['happy','tired'],['ready','busy'],['students','teachers'],['every day','every morning'],['on Sundays','on Saturdays'],['in my room','in the classroom'],['an apple','an orange'],['a car','a bike']
+  ];
+  const expanded=[];
+  assessment.forEach((v,i)=>{expanded.push({v,i,variant:0});contextSwaps.forEach(([from,to],j)=>{if(v[0].includes(from)){expanded.push({v:[v[0].replace(from,to),v[1],v[2],v[3]],i,variant:j+1});}});});
+  const historyKey='derun-question-history-v2-'+x[1];
+  let history=[];try{history=JSON.parse(localStorage.getItem(historyKey)||'[]');if(!Array.isArray(history))history=[];}catch(e){history=[];}
+  const unseen=expanded.filter(item=>!history.includes(item.i+':'+item.variant));
+  const source=unseen.length>=5?unseen:expanded;
+  round=source.slice().sort(()=>Math.random()-.5).slice(0,Math.min(5,source.length));
+  // Aynı tur diziliminin peş peşe gelmesini önle.
+  if(round.length>1&&round.map(v=>v.i+':'+v.variant).join('|')===history.slice(-round.length).join('|'))round.reverse();
+  const glossary={
+   'she':'o (kadın)','he':'o (erkek)','they':'onlar','we':'biz','you':'sen / siz','i':'ben','my':'benim','your':'senin / sizin','brother':'erkek kardeş','sister':'kız kardeş','parents':'ebeveynler','friend':'arkadaş','student':'öğrenci','students':'öğrenciler','teacher':'öğretmen','teachers':'öğretmenler','english':'İngilizce','every':'her','day':'gün','morning':'sabah','football':'futbol','tennis':'tenis','plays':'oynar','play':'oynamak / oynar','study':'ders çalışmak','studies':'ders çalışır','studying':'çalışıyor','work':'çalışmak / iş','works':'çalışır','go':'gitmek','goes':'gider','ready':'hazır','happy':'mutlu','tired':'yorgun','busy':'meşgul','coffee':'kahve','tea':'çay','shop':'mağaza','library':'kütüphane','open':'açmak / açık','opens':'açar','home':'ev','school':'okul','bus':'otobüs','train':'tren','book':'kitap','books':'kitaplar','magazines':'dergiler','cat':'kedi','dog':'köpek','garden':'bahçe','kitchen':'mutfak','chair':'sandalye','chairs':'sandalyeler','table':'masa','tables':'masalar','window':'pencere','windows':'pencereler','door':'kapı','doors':'kapılar','apple':'elma','orange':'portakal','car':'araba','bike':'bisiklet','eat':'yemek','eats':'yer','like':'sevmek','likes':'sever','not':'-me / -ma (olumsuzluk)','two':'iki','three':'üç','one':'bir','is':'-dır / olmak','are':'-dır / olmak','am':'-ım / olmak','there':'orada / varlık bildiren yapı','on':'-de / üzerinde','in':'içinde / -de','at':'-de / -da','by':'ile','to':'-e / -a','the':'belirli tanımlık','a':'bir','an':'bir','any':'hiç / herhangi','here':'burada','today':'bugün','sundays':'pazar günleri','saturdays':'cumartesi günleri','cold':'soğuk','weather':'hava','milk':'süt','desk':'sıra / çalışma masası','classroom':'sınıf','meat':'et','yesterday':'dün','has':'sahip / var','have':'sahip olmak','did':'geçmiş zaman yardımcı fiili','does':'geniş zaman yardımcı fiili','doesn':'does not yapısının parçası','not':'değil / olumsuzluk'
+  };
+  const getGlossary=sentence=>{
+   const found=[];const lower=sentence.toLocaleLowerCase('en');
+   Object.keys(glossary).sort((a,b)=>b.length-a.length).forEach(word=>{
+    if(found.length>=8)return;
+    const re=new RegExp('(^|[^a-z])'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\ if(assessment){
   round=assessment.map((v,i)=>({v,i})).sort(()=>Math.random()-.5);
+  const renderQuestion=()=>{')+'([^a-z]|$)','i');
+    if(re.test(lower)&&!found.some(item=>item[0]===word))found.push([word,glossary[word]]);
+   });
+   return found;
+  };
   const renderQuestion=()=>{
    answered=false;const current=round[questionIndex],v=current.v;
    progress.textContent='SORU '+(questionIndex+1)+' / '+round.length+' · DOĞRU '+correctCount;
    q.textContent=v[0];choices.replaceChildren();feedback.className='grammar-feedback';feedback.textContent='';
+   const terms=getGlossary(v[0]+' '+v[1].join(' '));
+   const vocab=make('div','grammar-question-glossary');
+   vocab.append(make('strong','','Kelime desteği · Vocabulary'));
+   if(terms.length){const list=make('div','grammar-glossary-terms');terms.forEach(([word,meaning])=>{const item=make('span','grammar-glossary-term');item.append(make('b','',word),make('small','',meaning));list.append(item);});vocab.append(list);}
+   else vocab.append(make('small','','Bu soruda sözlük karşılığı henüz eklenmedi.'));
+   q.after(vocab);
    v[1].forEach((option,index)=>{
     const btn=make('button','grammar-choice',option);btn.type='button';
     btn.addEventListener('click',()=>{
@@ -1401,6 +1439,7 @@ function openLesson(x){
       next.addEventListener('click',()=>{
        questionIndex++;
        if(questionIndex<round.length){renderQuestion();return;}
+       const used=round.map(item=>item.i+':'+item.variant);history=[...history,...used].slice(-40);try{localStorage.setItem(historyKey,JSON.stringify(history))}catch(e){}
        const passed=correctCount>=4,record={attempts:(previous.attempts||0)+1,correct:correctCount,lastScore:correctCount/round.length,mastered:!!previous.mastered||passed,lastReviewed:Date.now()};
        mastery[x[1]]=record;try{localStorage.setItem(masteryKey,JSON.stringify(mastery))}catch(e){};if(typeof renderLessons==='function')renderLessons();
        progress.textContent=passed?'KONU BAŞARILI · '+correctCount+'/5':'TEKRAR GEREKLİ · '+correctCount+'/5';
