@@ -797,6 +797,21 @@ open.addEventListener('click',show);
 close.addEventListener('click',()=>hide());
 backdrop.addEventListener('click',()=>hide());
 drawer.addEventListener('click',e=>{
+ const grammarToggle=e.target.closest('#grammarMenuToggle');
+ if(grammarToggle){
+  e.preventDefault();
+  const host=document.getElementById('grammarMenuTopics');
+  if(!host)return;
+  const opening=host.hidden;
+  if(opening){
+   if(typeof window.openGrammarMenu==='function')window.openGrammarMenu();
+   else host.innerHTML='<div style="padding:12px;color:#51419a">Gramer konu listesi yükleniyor…</div>';
+   host.hidden=false;host.style.setProperty('display','grid','important');
+  }else{host.hidden=true;host.style.setProperty('display','none','important');}
+  grammarToggle.setAttribute('aria-expanded',String(opening));
+  const mark=grammarToggle.querySelector('b');if(mark)mark.textContent=opening?'－':'＋';
+  return;
+ }
  const link=e.target.closest('.drawer-links a');
  if(!link)return;
  e.preventDefault();
@@ -2810,15 +2825,7 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
  window.openGrammarMenu=renderGrammarMenu;
  const toggle=document.getElementById('grammarMenuToggle');
  const host=document.getElementById('grammarMenuTopics');
- if(toggle&&host){
-  toggle.addEventListener('click',()=>{
-   const open=host.hidden;
-   if(open){renderGrammarMenu();host.hidden=false;host.style.setProperty('display','grid','important');}
-   else{host.hidden=true;host.style.setProperty('display','none','important');}
-   toggle.setAttribute('aria-expanded',String(open));
-   const mark=toggle.querySelector('b');if(mark)mark.textContent=open?'－':'＋';
-  });
- }
+ // Gramer menüsü, çalışan ana drawer dinleyicisinden yönetilir.
 })();
 </script>
 </body></html>
