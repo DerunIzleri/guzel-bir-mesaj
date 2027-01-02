@@ -237,6 +237,24 @@ body.show-page .home-return,body.show-layout .home-return{display:flex}
 .grammar-feedback{padding:10px 12px;border-radius:11px;background:#f5f2ff;color:#5e4ba8}
 .grammar-feedback.correct{background:#edf9f1;color:#26734a}
 .grammar-feedback.incorrect{background:#fff3f4;color:#a34c5a}
+
+/* Konu haritası: gramer kalıbını görsel parçalara ayırır */
+.grammar-visual-map{padding:15px;border:1px solid #ded8f2;border-radius:16px;background:radial-gradient(circle at 100% 0%,#e7f1ff 0,transparent 42%),linear-gradient(135deg,#f5f1ff,#fff)}
+.grammar-visual-heading{font-size:10px;letter-spacing:.12em;font-weight:900;color:#8069c5}
+.grammar-visual-caption{margin:5px 0 12px;color:#716b82;font-size:12px}
+.grammar-visual-track{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
+.grammar-visual-chip{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 100px;padding:10px 11px;border:1px solid #e3dcf6;border-radius:12px;background:#fff;box-shadow:0 4px 12px #33245f0b}
+.grammar-visual-index{font-size:9px;font-weight:850;color:#987fd5}
+.grammar-visual-chip strong{font-size:13px;line-height:1.35;color:#3e3279;overflow-wrap:anywhere}
+.grammar-visual-arrow{display:grid;place-items:center;align-self:center;color:#9077cf;font-size:23px;font-weight:800}
+@media(max-width:600px){.grammar-visual-track{gap:6px}.grammar-visual-chip{flex-basis:calc(50% - 8px)}.grammar-visual-arrow{font-size:18px}}
+/* Görünüm anahtarlarının seçilen yerleşimi gerçekten uygulaması */
+.grammar-layout-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;align-items:stretch!important}
+.grammar-layout-grid>*{width:auto!important;min-width:0!important}
+.grammar-layout-grid .grammar-practice{grid-column:1/-1!important}
+.grammar-layout-scroll{display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important}
+.grammar-layout-scroll>*{flex:0 0 84%!important;width:auto!important;scroll-snap-align:start!important}
+@media(max-width:600px){.grammar-layout-grid{grid-template-columns:1fr!important}.grammar-layout-grid .grammar-practice{grid-column:auto!important}.grammar-layout-scroll>*{flex-basis:88%!important}}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style></head><body><div id="appUpdateNotice" role="status" aria-live="polite">Uygulama güncellendi. Yeni sürüm yükleniyor…</div><div class="wrap">
@@ -767,6 +785,12 @@ function openLesson(x){
  top.append(identity,close);
  const intro=make('div','grammar-lesson-section');intro.append(make('h4','','Bu konu ne anlatıyor?'),make('p','',g.what));
  const formula=make('div','grammar-formula');formula.append(make('span','','CÜMLE KALIBI'),make('strong','',g.form));
+ const mapSection=make('div','grammar-visual-map');
+ mapSection.append(make('div','grammar-visual-heading','KONU HARİTASI'),make('p','grammar-visual-caption','Bu yapının parçalarını bir arada gör.'));
+ const mapParts=(g.form||x[2]).split(/\\s*(?:\\+|·|\\|)\\s*/).map(v=>v.trim()).filter(Boolean);
+ const mapTrack=make('div','grammar-visual-track');
+ mapParts.forEach((part,i)=>{const chip=make('div','grammar-visual-chip');chip.append(make('span','grammar-visual-index',String(i+1).padStart(2,'0')),make('strong','',part));mapTrack.append(chip);if(i<mapParts.length-1)mapTrack.append(make('span','grammar-visual-arrow','›'));});
+ mapSection.append(mapTrack);
  const exSection=make('div','grammar-lesson-section');exSection.append(make('h4','','Örneklerle öğren'));
  const examples=make('div','grammar-example-list');
  (g.examples||[]).forEach((pair,i)=>{const row=make('div','grammar-example'),num=make('span','grammar-example-number',String(i+1).padStart(2,'0')),copy=make('div',''),en=make('strong','',pair[0]),tr=make('p','',pair[1]);copy.append(en,tr);row.append(num,copy);examples.append(row);});
@@ -802,7 +826,7 @@ function openLesson(x){
  const gridBtn=make('button','active','Ders kartları');gridBtn.type='button';
  const scrollBtn=make('button','','Yatay görünüm');scrollBtn.type='button';
  const content=make('div','grammar-layout-grid');
- [intro,formula,exSection,tip,practice].forEach(el=>content.append(el));
+ [intro,formula,mapSection,exSection,tip,practice].forEach(el=>content.append(el));
  const setView=mode=>{content.className=mode==='grid'?'grammar-layout-grid':'grammar-layout-scroll';gridBtn.classList.toggle('active',mode==='grid');scrollBtn.classList.toggle('active',mode==='scroll');};
  gridBtn.addEventListener('click',()=>setView('grid'));scrollBtn.addEventListener('click',()=>setView('scroll'));
  viewBar.append(gridBtn,scrollBtn);
