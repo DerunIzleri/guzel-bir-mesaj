@@ -1,5 +1,5 @@
-const CACHE='ingilizce-ogreniyorum-v111';
-const FILES=['./','./manifest.webmanifest','./icons/app-icon.svg','./vocabulary-9000.json','./bilingual-dictionary.json','./short-stories.json'];
+const CACHE='ingilizce-ogreniyorum-v112';
+const FILES=['./','./index.html','./manifest.webmanifest','./icons/app-icon.svg','./vocabulary-9000.json','./bilingual-dictionary.json','./short-stories.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
