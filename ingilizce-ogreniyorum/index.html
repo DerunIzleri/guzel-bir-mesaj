@@ -350,6 +350,20 @@ body{background:#eaeaf4;color:#28243a}
 @media(max-width:380px){.academy-hub{padding:15px}.academy-grid{gap:8px}.academy-card{padding:11px;min-height:165px}.academy-card strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.academy-card{transition:none}}
 
+
+/* Hikâyeler ana ders akışından ayrıdır; ana sayfanın altında kapalı bir isteğe bağlı alan olarak görünür. */
+.home-stories{margin-top:16px;border:1px solid #e7e1f5;border-radius:18px;background:linear-gradient(120deg,#fff,#f8f5ff);box-shadow:0 8px 24px #392b720b;overflow:hidden}
+.home-stories summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:15px 17px;color:#45358d}
+.home-stories summary::-webkit-details-marker{display:none}
+.home-stories-icon{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#eeeaff,#fcecff);font-size:20px}
+.home-stories summary b,.home-stories summary small{display:block}
+.home-stories summary b{font-size:14px}
+.home-stories summary small{margin-top:2px;color:#85809e;font-size:11px}
+.home-stories-chevron{margin-left:auto;color:#7958cb;font-size:21px;transition:transform .2s}
+.home-stories[open] .home-stories-chevron{transform:rotate(45deg)}
+.home-stories-body{padding:0 17px 16px 69px;color:#777493;font-size:13px}
+.home-stories-body p{margin:0 0 11px}
+@media(max-width:420px){.home-stories-body{padding-left:17px}}
 </style>
 <style>/* Mobile spacing is handled by the Android window inset and the fixed app bar. */@media(max-width:600px){body{padding-top:80px!important}.home-screen{margin-top:0!important}.appbar{height:64px}}</style>
 <style>#appUpdateNotice{position:fixed;z-index:99999;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:12px 15px;border-radius:14px;background:#172b55;color:#fff;box-shadow:0 10px 35px #101b3b55;font:600 13px/1.45 system-ui;display:none}#appUpdateNotice.show{display:block}</style><style>
@@ -397,13 +411,14 @@ body{background:#eaeaf4;color:#28243a}
   <button class="academy-card academy-grammar" type="button" data-go="grammar"><span class="academy-icon">✍️</span><span class="academy-card-kicker">KURALLARI ANLA</span><strong>Gramer atölyesi</strong><small>A1–C2 konu anlatımları ve örnekler</small><span class="academy-open">Derse git <b>↗</b></span></button>
   <button class="academy-card academy-words" type="button" data-go="vocab"><span class="academy-icon">📚</span><span class="academy-card-kicker">KELİME HAZİNEN</span><strong>Kelime çalışması</strong><small>Kelime kartları ve sözlük</small><span class="academy-open">Kelimeleri öğren <b>↗</b></span></button>
   <button class="academy-card academy-speaking" type="button" data-go="speaking"><span class="academy-icon">🗣️</span><span class="academy-card-kicker">KONUŞMAYA BAŞLA</span><strong>Konuşma laboratuvarı</strong><small>Günlük ve mesleki diyaloglar</small><span class="academy-open">Pratik yap <b>↗</b></span></button>
-  <button class="academy-card academy-reading" type="button" data-go="stories"><span class="academy-icon">📖</span><span class="academy-card-kicker">OKU VE PEKİŞTİR</span><strong>Hikâyelerle İngilizce</strong><small>Seviyene uygun metinler ve sorular</small><span class="academy-open">Hikâyeleri aç <b>↗</b></span></button>
+  
  </div>
  <div class="academy-footer"><span>🎯</span><span><b>Öğrenme sırası:</b> Anla → Hatırla → Kullan → Tekrar et</span></div>
 </section>
 <section class="home-surprise"><div class="surprise-orbit">✦</div><div class="eyebrow">GÜNÜN KÜÇÜK SÜRPRİZİ</div><h2>Bir kelime, yeni bir kapı.</h2><p id="surpriseText">Bugün karşına çıkacak kelimeyi merak ediyor musun?</p><button class="btn surprise-button" id="revealSurprise" type="button">Sürprizi aç ✨</button></section>
 <section class="home-progress"><div class="home-progress-head"><div><span class="eyebrow">YOLCULUĞUN</span><h2>İlerlemen, sana özel.</h2></div><button class="btn ghost" type="button" data-go="progress">Tümünü gör ↗</button></div><div class="home-progress-grid"><div><b id="homeLevel">—</b><span>Seviyen</span></div><div><b id="homeDone">0</b><span>Tamamlanan çalışma</span></div><div><b id="homeStreak">0</b><span>Çalışma günü</span></div></div><div class="home-word-goal"><div class="home-word-head"><b>📚 9.000 kelime hedefi</b><strong id="homeWordCount">0 / 9.000</strong></div><div class="progress"><i id="homeWordBar"></i></div><p id="homeWordText">Kelime çalışmalarına başladığında ilerlemen burada görünecek.</p></div></section>
-<div class="home-bottom"><span class="home-dot"></span><span>Her gün biraz daha ileri. Kendi hızında, kendi yolunda.<br><small>Learn English · v1.0.0 · Developed by Derûn Izleri</small></span></div>
+<details class="home-stories"><summary><span class="home-stories-icon">📖</span><span><b>Hikâyelerle İngilizce</b><small>İsteğe bağlı okuma ve pekiştirme alanı</small></span><span class="home-stories-chevron">＋</span></summary><div class="home-stories-body"><p>Hikâyeler ana ders akışından ayrı tutulur. Hazır olduğunda seviyene uygun bir hikâye seçip kelime ve okuduğunu anlama çalışmaları yapabilirsin.</p><button class="btn ghost" type="button" data-go="stories">Hikâyelere git →</button></div></details>
+/<div class="home-bottom">/<span class="home-dot"></span><span>Her gün biraz daha ileri. Kendi hızında, kendi yolunda.<br><small>Learn English · v1.0.0 · Developed by Derûn Izleri</small></span></div>
 </main>
 
 <section class="section" id="subtitle">
