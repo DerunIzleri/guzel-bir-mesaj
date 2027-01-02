@@ -2371,7 +2371,7 @@ answer.addEventListener('click',e=>{
  const field=$('teacherPracticeAnswer'),feedback=$('teacherPracticeFeedback'),val=norm(field&&field.value);
  if(!val){feedback.className='feedback bad';feedback.textContent='Önce cevabını yaz.';return;}
  const direction=mode.value==='auto'?detectDirection(q.value):mode.value,expected=translate(norm(q.value),direction);
- const normalized=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’']/g,"").replace(/[.!?,;:]/g,'').replace(/\\s+/g,' ').trim();
+ const normalized=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"").replace(/[.!?,;:]/g,'').replace(/\s+/g,' ').trim();
  const alternatives=expected.result?expected.result.split(/\\s*\\/\\s*|\\s*;\\s*/).map(x=>normalized(x)).filter(Boolean):[];
  const accepted=!!expected.result&&alternatives.includes(normalized(val));
  feedback.className='feedback'+(accepted?'':' bad');
