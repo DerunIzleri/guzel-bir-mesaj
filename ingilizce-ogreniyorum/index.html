@@ -2707,19 +2707,94 @@ fetch('./short-stories.json').then(r=>{if(!r.ok)throw new Error('Hikâye paketi 
   });
   practice.append(vocabStatus,vocabCheck);host.append(practice);
 
-  const writing=el('div','card');writing.append(el('h3','','Kendi cümleni kur'),el('p','muted small','Seçtiğin kelimeyi anlamına uygun, en az dört kelimelik özgün bir İngilizce cümlede kullan.'));
-  const target=el('select','field');target.setAttribute('aria-label','Cümlede kullanılacak kelime');story.vocabulary.forEach(v=>{const o=el('option','',v.word+' — '+v.meaning);o.value=v.word;target.append(o);});writing.append(target);
-  const sentence=el('textarea','field');sentence.rows=3;sentence.style.marginTop='8px';sentence.placeholder='Write your own English sentence…';sentence.setAttribute('aria-label','İngilizce örnek cümlen');writing.append(sentence);
-  const writingFeedback=el('div','');writingFeedback.setAttribute('aria-live','polite');
-  const writingCheck=el('button','btn ghost','Cümlemi gözden geçir');writingCheck.type='button';writingCheck.style.marginTop='8px';writingCheck.addEventListener('click',()=>{
-   const value=sentence.value.trim(),word=target.value.toLocaleLowerCase('en-US'),text=value.toLocaleLowerCase('en-US'),hasWord=text.includes(word),count=value.split(/\s+/).filter(Boolean).length;
-   if(!value){writingFeedback.className='feedback bad';writingFeedback.textContent='Önce İngilizce bir cümle yaz.';return;}
-   writingFeedback.className='feedback'+(hasWord&&count>=4?'':' bad');
-   if(!hasWord)writingFeedback.textContent='Seçtiğin “'+target.value+'” ifadesi cümlende görünmüyor. Kelimeyi anlamına uygun biçimde ekleyip yeniden dene.';
-   else if(count<4)writingFeedback.textContent='Kelimeyi kullandın; ancak daha açıklayıcı, en az dört kelimelik bir cümle yazmayı dene.';
-   else writingFeedback.textContent='Güzel başlangıç: hedef kelime cümlende yer alıyor. Şimdi zaman uyumunu, özne-fiil ilişkisini ve kelimenin bağlama uygunluğunu kontrol et. Bu çevrimdışı kontrol dilbilgisini kesin olarak puanlamaz.';
-  });writing.append(writingCheck,writingFeedback);host.append(writing);
+  // Hikâye sonrası üç aşamalı üretim: hedef kelime, özgün cümle ve özet.
+  function basicWritingIssue(value){
+   if(!/^[A-Z]/.test(value))return 'Cümlenin ilk harfi büyük olmalı. Örneğin: “I…”, “She…” veya “The…”.';
+   if(!/[.!?]$/.test(value))return 'Tamamlanmış cümlenin sonuna nokta, soru işareti veya ünlem koy.';
+   if(/\bi\s+is\b/i.test(value))return '“I” öznesiyle “is” değil, “am” kullanılır: “I am…”.';
+   if(/\b(he|she|it)\s+are\b/i.test(value))return '“He / She / It” ile “are” değil, “is” kullanılır.';
+   if(/\b(we|they|you)\s+is\b/i.test(value))return '“We / They / You” ile “is” değil, “are” kullanılır.';
+   if(/\b(he|she|it)\s+have\b/i.test(value))return '“He / She / It” ile “has” kullanılır: “She has…”.';
+   if(/\b(i|we|they|you)\s+has\b/i.test(value))return '“I / We / They / You” ile “have” kullanılır.';
+   if(/\bdid\s+(went|saw|ate|bought|made|took|came|got|had|was|were|wrote|spoke|ran|gave|found)\b/i.test(value))return '“Did” sonrasında fiilin yalın hâli gelir: “Did you go?”, “Did you went?” değil.';
+   if(/\b(doesn't|does not|didn't|did not)\s+(likes|wants|needs|goes|does|has|plays|works|studies|watches|makes|takes|gets|knows|says|tries|uses|helps|eats|drinks|lives|comes|sees|buys|writes|speaks|runs|gives|finds)\b/i.test(value))return '“Doesn’t / didn’t” sonrasında ana fiil yalın hâlde olmalı: “doesn’t like”.';
+   if(/\b(can|could|should|would|must|may|might)\s+to\s+\w+/i.test(value))return '“Can, could, should, would, must” gibi kip fiillerinden sonra “to” kullanma: “I can help.”';
+   if(/\b(he|she|it)\s+don't\b/i.test(value))return '“He / She / It” ile “don’t” yerine “doesn’t” kullanılır.';
+   if(/\b(we|they|you)\s+was\b/i.test(value))return '“We / They / You” ile geçmiş zamanda “were” kullanılır.';
+   if(/\b(people|children|men|women)\s+is\b/i.test(value))return '“People, children, men, women” çoğul isimlerdir; “are” kullanılır.';
+   return '';
+  }
+  function addWritingFeedback(box,message,good){
+   const note=el('div','feedback'+(good?'':' bad'),message);box.replaceChildren(note);
+  }
+  const wordPractice=el('div','card');
+  wordPractice.append(el('h3','','1. Kelimeyi cümlede kullan'),el('p','muted small','Bir kelime seç. Anlamını düşün ve hikâyedekinden farklı, doğru bir İngilizce cümlede kullan.'));
+  const wordTarget=el('select','field');wordTarget.setAttribute('aria-label','Cümlede kullanılacak hikâye kelimesi');
+  story.vocabulary.forEach(v=>{const o=el('option','',v.word+' — '+v.meaning);o.value=v.word;wordTarget.append(o);});
+  const wordMeaning=el('p','notice small');wordMeaning.textContent='Seçtiğin kelimenin anlamını kullanarak yeni bir cümle kur.';
+  wordTarget.addEventListener('change',()=>{const v=story.vocabulary.find(x=>x.word===wordTarget.value);wordMeaning.textContent=v?'Anlamı: '+v.meaning+'. Bu kelimeyi yeni bir bağlamda kullan.':'Bir kelime seç.';});
+  const wordSentence=el('textarea','field');wordSentence.rows=2;wordSentence.style.marginTop='8px';wordSentence.placeholder='Write a sentence with the word…';wordSentence.setAttribute('aria-label','Hedef kelimeyle İngilizce cümle');
+  const wordFeedback=el('div','');wordFeedback.setAttribute('aria-live','polite');
+  const wordCheck=el('button','btn ghost','Kelime kullanımını kontrol et');wordCheck.type='button';wordCheck.style.marginTop='8px';
+  let wordRecorded=false;
+  wordCheck.addEventListener('click',()=>{
+   const value=wordSentence.value.trim(),targetWord=wordTarget.value.toLocaleLowerCase('en-US'),hasWord=value.toLocaleLowerCase('en-US').includes(targetWord),count=value.split(/\s+/).filter(Boolean).length;
+   let issue='';
+   if(!value)issue='Önce bir İngilizce cümle yaz.';
+   else if(!hasWord)issue='“'+wordTarget.value+'” ifadesi cümlende yok. Seçtiğin kelimeyi cümleye ekle.';
+   else if(count<4)issue='Cümlen çok kısa. En az dört kelimeyle düşünceni tamamla.';
+   else issue=basicWritingIssue(value);
+   if(issue){addWritingFeedback(wordFeedback,'Öğretmeninin notu: '+issue+' Düzeltip yeniden kontrol et.',false);return;}
+   addWritingFeedback(wordFeedback,'Kelime cümlende yer alıyor ve temel yazım kontrollerinden geçti. Şimdi cümlenin Türkçe anlamını düşün: kelimeyi doğru bağlamda kullandın mı? Bu çevrimdışı kontrol, cümlenin bütün anlamını otomatik olarak doğrulayamaz.',true);
+   if(!wordRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Kelimeyi cümlede kullanma',topic:'Hikâye: '+story.title+' · '+wordTarget.value,level:story.level});wordRecorded=true;}
+  });
+  wordPractice.append(wordTarget,wordMeaning,wordSentence,wordCheck,wordFeedback);host.append(wordPractice);
 
+  const writing=el('div','card');
+  writing.append(el('h3','','2. Kendi cümleni yaz'),el('p','muted small','Bu kez yalnızca örneği tekrar etme. Kendi hayatın, düşüncen veya günlük rutininden söz eden özgün bir cümle yaz. Seçtiğin kelimeyi kullan.'));
+  const target=el('select','field');target.setAttribute('aria-label','Kendi cümlende kullanılacak kelime');
+  story.vocabulary.forEach(v=>{const o=el('option','',v.word+' — '+v.meaning);o.value=v.word;target.append(o);});
+  const sentence=el('textarea','field');sentence.rows=3;sentence.style.marginTop='8px';sentence.placeholder='Write your own sentence about your life…';sentence.setAttribute('aria-label','Kendi İngilizce cümlen');
+  const writingFeedback=el('div','');writingFeedback.setAttribute('aria-live','polite');
+  const writingCheck=el('button','btn ghost','Öğretmenime kontrol ettir');writingCheck.type='button';writingCheck.style.marginTop='8px';
+  let sentenceRecorded=false;
+  writingCheck.addEventListener('click',()=>{
+   const value=sentence.value.trim(),hasWord=value.toLocaleLowerCase('en-US').includes(target.value.toLocaleLowerCase('en-US')),count=value.split(/\s+/).filter(Boolean).length;
+   let issue='';
+   if(!value)issue='Önce kendi İngilizce cümleni yaz.';
+   else if(!hasWord)issue='Seçtiğin “'+target.value+'” kelimesi cümlende görünmüyor. Kelimeyi anlamına uygun biçimde kullan.';
+   else if(count<5)issue='Kendi düşünceni biraz daha geliştir. En az beş kelimelik bir cümle yaz.';
+   else issue=basicWritingIssue(value);
+   if(issue){addWritingFeedback(writingFeedback,'Öğretmeninin notu: '+issue+' Düzeltip yeniden gönder.',false);return;}
+   addWritingFeedback(writingFeedback,'Güzel! Cümlen hedef kelimeyi içeriyor ve temel yazım kontrollerinden geçti. Şimdi kendine sor: Bu cümle gerçekten senin anlatmak istediğin şeyi söylüyor mu? Yerel öğretmen temel kalıpları denetler; her cümlenin anlamını ve tüm dilbilgisini kesin olarak değerlendiremez.',true);
+   if(!sentenceRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Özgün İngilizce cümle yazma',topic:'Hikâye: '+story.title+' · '+target.value,level:story.level});sentenceRecorded=true;}
+  });
+  writing.append(target,sentence,writingCheck,writingFeedback);host.append(writing);
+
+  const summaryBox=el('div','card');
+  const summaryMin=({A1:12,A2:20,B1:35,B2:50,C1:65,C2:80})[story.level]||20;
+  summaryBox.append(el('h3','','3. Hikâyeyi İngilizce özetle'),el('p','muted small','Hikâyeyi kendi cümlelerinle anlat. Metinden cümleleri kopyalama; kimden söz edildiğini, ne olduğunu ve sonucun ne olduğunu açıklamaya çalış.'));
+  summaryBox.append(el('div','notice small','Hedef: '+story.level+' seviyesi için en az '+summaryMin+' İngilizce kelime. Başlangıç için “The story is about…”, “First…”, “Then…” ve “Finally…” ifadelerinden yararlanabilirsin.'));
+  const summaryInput=el('textarea','field');summaryInput.rows=5;summaryInput.style.marginTop='10px';summaryInput.placeholder='The story is about… First… Then… Finally…';summaryInput.setAttribute('aria-label','Hikâyenin İngilizce özeti');
+  const summaryCount=el('p','small muted','0 kelime');summaryInput.addEventListener('input',()=>{summaryCount.textContent=summaryInput.value.trim()?summaryInput.value.trim().split(/\s+/).filter(Boolean).length+' kelime':'0 kelime';});
+  const summaryFeedback=el('div','');summaryFeedback.setAttribute('aria-live','polite');
+  const summaryCheck=el('button','btn ghost','Özetimi değerlendir');summaryCheck.type='button';summaryCheck.style.marginTop='8px';
+  let summaryRecorded=false;
+  summaryCheck.addEventListener('click',()=>{
+   const value=summaryInput.value.trim(),words=value.split(/\s+/).filter(Boolean),lower=value.toLocaleLowerCase('en-US');
+   if(!value){addWritingFeedback(summaryFeedback,'Önce hikâyeyi İngilizce anlatmayı dene. Tek bir cümleyle başlayabilirsin.',false);return;}
+   if(words.length<summaryMin){addWritingFeedback(summaryFeedback,'Biraz daha ayrıntı ekle. Şu anda '+words.length+' kelime yazdın; '+story.level+' seviyesi için hedef en az '+summaryMin+' kelime. “First…”, “Then…” ve “Finally…” ifadeleriyle olayları sırala.',false);return;}
+   const terms=story.vocabulary.filter(v=>lower.includes(v.word.toLocaleLowerCase('en-US'))).map(v=>v.word);
+   const issue=basicWritingIssue(value);
+   if(issue){addWritingFeedback(summaryFeedback,'Yazım önerisi: '+issue+' Özette birden fazla cümle kullanabilirsin; her cümlenin ilk harfini büyük yazıp uygun noktalama işaretiyle bitir.',false);return;}
+   if(terms.length<Math.min(2,story.vocabulary.length)){
+    const missing=story.vocabulary.filter(v=>!terms.includes(v.word)).slice(0,3).map(v=>v.word);
+    addWritingFeedback(summaryFeedback,'Özetin uzunluk hedefini karşıladı. Hikâyenin önemli ayrıntılarını biraz daha belirginleştir. Şu kelimelerden uygun olanları kendi cümlelerinle kullanmayı düşünebilirsin: '+missing.join(', ')+'. Bu bir içerik ipucudur; kelimeleri zorla eklemek zorunda değilsin.',false);return;
+   }
+   addWritingFeedback(summaryFeedback,'Özetin uzunluk hedefini karşıladı; temel yazım ve hikâyeden kelime kullanımı kontrollerinden geçti. Son kontrolü kendin yap: Ana karakteri, temel olayı ve hikâyenin sonucunu doğru anlattın mı? Bu çevrimdışı değerlendirme, özetinin anlamını bütünüyle doğrulayan bir yapay zekâ değerlendirmesi değildir.',true);
+   if(!summaryRecorded&&window.EnglishLearning){window.EnglishLearning.record({correct:true,skill:'Hikâyeyi İngilizce özetleme',topic:'Hikâye özeti: '+story.title,level:story.level});summaryRecorded=true;}
+  });
+  summaryBox.append(summaryInput,summaryCount,summaryCheck,summaryFeedback);host.append(summaryBox);
   const quiz=el('div','card');quiz.id='storyQuiz';quiz.append(el('h3','','Okuduğunu anlama'));story.questions.forEach((q,qi)=>{const box=el('div','question');box.append(el('b','',(qi+1)+'. '+q.q));const choices=el('div','choices');q.options.forEach((option,oi)=>{const label=el('label','choice');const radio=document.createElement('input');radio.type='radio';radio.name='story-'+story.id+'-'+qi;radio.value=String(oi);radio.checked=answers[qi]===oi;radio.addEventListener('change',()=>{answers[qi]=oi;});label.append(radio,el('span','',option));choices.append(label);});box.append(choices);if(answers[qi]!==undefined){const good=answers[qi]===q.answer;box.append(el('div','feedback'+(good?'':' bad'),(good?'Doğru. ':'Yanlış. Doğru cevap: '+q.options[q.answer]+'. ')+q.why));}quiz.append(box);});
   const status=el('p','feedback');status.id='storyStatus';quiz.append(status);const check=el('button','btn','Cevaplarımı kontrol et');check.type='button';check.addEventListener('click',()=>{const missing=story.questions.filter((q,i)=>answers[i]===undefined).length;if(missing){status.textContent=missing+' soruyu henüz cevaplamadın.';return;}const score=story.questions.filter((q,i)=>answers[i]===q.answer).length;status.textContent='Sonuç: '+score+'/'+story.questions.length+' doğru. '+(score===story.questions.length?'Harika!':'Açıklamaları incele ve tekrar dene.');renderFeedback();});quiz.append(check);host.append(quiz);
   const actions=el('div','lesson-actions');const prev=el('button','btn ghost','← Önceki');prev.type='button';prev.disabled=current===0;prev.addEventListener('click',()=>{current--;showTr=false;resetPractice();render();});const next=el('button','btn','Sonraki hikâye →');next.type='button';next.disabled=current===stories.length-1;next.addEventListener('click',()=>{current++;showTr=false;resetPractice();render();});actions.append(prev,next);host.append(actions);
