@@ -987,6 +987,131 @@ function openLesson(x){
     q[1].forEach((choice,n)=>{const b=document.createElement('button');b.type='button';b.className='grammar-choice';b.textContent=choice;b.addEventListener('click',()=>{options.querySelectorAll('button').forEach(x=>x.disabled=true);const good=n===q[2];if(good)score++;feedback.className='unit-feedback grammar-feedback '+(good?'correct':'incorrect');feedback.textContent=(good?'Doğru. ':'Doğru cevap: '+q[1][q[2]]+'. ')+q[3];const next=document.createElement('button');next.type='button';next.className='grammar-choice grammar-next unit-next';next.textContent=i===9?'Sonucu gör':'Sonraki soru';next.addEventListener('click',()=>{i++;if(i<10){draw();return;}question.textContent='Ünite sonucu: '+score+'/10';feedback.textContent=score>=8?'Ünite sınavını geçtin.':'Başarı eşiği 8/10. Konuları tekrar edip yeniden dene.';next.remove();if(score>=8){let data={};try{data=JSON.parse(localStorage.getItem(masteryKey)||'{}')||{}}catch(e){}data['__unit_'+level]={mastered:true,score,completedAt:Date.now()};try{localStorage.setItem(masteryKey,JSON.stringify(data))}catch(e){}status.textContent='Ünite '+level+' başarıyla tamamlandı.';}});box.append(next);});options.append(b);});box.append(question,options,feedback);};draw();
   });box.append(heading,info,status,start);host.append(box);
  };
+
+ // Eksik temel CEFR konu sınavları: her konuya özgü beş soru ve Türkçe açıklama.
+ Object.assign(assessmentPools,{
+ 'Yes/No soruları':[
+ ['___ you work here?',['Do','Does','Are'],0,'I/you/we/they ile geniş zaman sorusunda do kullanılır.'],
+ ['___ she at home?',['Do','Is','Does'],1,'Be fiili varsa is öznenin önüne gelir.'],
+ ['Did they ___ the email?',['sent','send','sending'],1,'Did sonrasında fiilin yalın hâli gelir.'],
+ ['___ he like coffee?',['Do','Does','Is'],1,'He ile geniş zaman sorusunda does kullanılır.'],
+ ['Are you ready? — ___',['Yes, I am.','Yes, I do.','Yes, I is.'],0,'Be fiiliyle sorulan soruya be fiiliyle cevap verilir.']],
+ 'Present perfect':[
+ ['I ___ finished the report.',['has','have','am'],1,'I ile have + V3 kullanılır.'],
+ ['She has ___ to London twice.',['been','go','went'],0,'Present perfect yapısında have/has ardından V3 gelir.'],
+ ['We have lived here ___ 2020.',['for','since','during'],1,'Başlangıç yılı belirtildiği için since kullanılır.'],
+ ['He hasn’t called me ___.',['yet','ever','already'],0,'Olumsuz present perfect cümlesinde yet genellikle sonda kullanılır.'],
+ ['Have you ever ___ sushi?',['eat','ate','eaten'],2,'Ever ile deneyim sorusunda eaten, eat fiilinin V3 biçimidir.']],
+ 'Past continuous':[
+ ['At 8 pm, I ___ dinner.',['was cooking','cooked','am cooking'],0,'Geçmişte belirli bir anda süren eylem was/were + V-ing ile kurulur.'],
+ ['They ___ when the lights went out.',['were studying','studied','are studying'],0,'They ile geçmişte devam eden eylem were studying olur.'],
+ ['She was ___ when I arrived.',['sleep','slept','sleeping'],2,'Was sonrasında fiilin -ing biçimi gelir.'],
+ ['While we ___, it started to rain.',['walked','were walking','are walking'],1,'While çoğunlukla devam eden arka plan eylemini past continuous ile verir.'],
+ ['I ___ TV when you called.',['watched','was watching','watch'],1,'Araya giren kısa geçmiş olay sırasında süren eylem past continuous olur.']],
+ 'Present perfect vs past simple':[
+ ['I ___ him yesterday.',['have seen','saw','see'],1,'Yesterday belirli ve bitmiş zaman olduğu için past simple kullanılır.'],
+ ['She ___ never ___ abroad.',['has / been','did / be','have / went'],0,'Deneyim anlatılırken has + V3 kullanılır.'],
+ ['We ___ this film last week.',['have watched','watched','watch'],1,'Last week bitmiş zaman ifadesidir; past simple gerekir.'],
+ ['They have worked here ___ five years.',['since','for','ago'],1,'Süre bildiren five years ile for kullanılır.'],
+ ['He ___ already ___ lunch.',['has / had','did / had','have / has'],0,'Already ile present perfect: has already had.']],
+ 'Modal verbs':[
+ ['You ___ wear a helmet; it is compulsory.',['must','might','could'],0,'Must güçlü zorunluluk bildirir.'],
+ ['She ___ speak three languages.',['can','must to','cans'],0,'Can yetenek bildirir ve ardından yalın fiil gelir.'],
+ ['It ___ rain later; I am not sure.',['must','might','should'],1,'Might kesin olmayan olasılık bildirir.'],
+ ['You ___ smoke here. It is forbidden.',['don’t have','mustn’t','should'],1,'Mustn’t yasak anlamı taşır.'],
+ ['You ___ see a doctor if it continues.',['should','can’t','mustn’t'],0,'Should tavsiye vermek için kullanılır.']],
+ 'First conditional':[
+ ['If it rains, we ___ at home.',['stay','will stay','would stay'],1,'Gerçekçi gelecek koşulunda if + present, will + yalın fiil kullanılır.'],
+ ['If you study, you ___ the exam.',['pass','passed','will pass'],2,'Sonuç cümlesinde will + fiilin yalın hâli kullanılır.'],
+ ['If she ___ early, she will call us.',['arrives','will arrive','arrived'],0,'If yan cümlesinde gelecek anlamı olsa da present simple kullanılır.'],
+ ['We will miss the bus if we ___ now.',['don’t leave','won’t leave','didn’t leave'],0,'If yan cümlesinde don’t leave kullanılır.'],
+ ['If I see Tom, I ___ him.',['tell','told','will tell'],2,'Olası gelecek sonucu will tell ile ifade edilir.']],
+ 'Gerund / infinitive':[
+ ['I enjoy ___ books.',['to read','reading','read'],1,'Enjoy fiilinden sonra gerund (-ing) gelir.'],
+ ['They decided ___ early.',['leaving','leave','to leave'],2,'Decide fiilinden sonra to + infinitive kullanılır.'],
+ ['She avoids ___ late.',['to arrive','arriving','arrive'],1,'Avoid fiilinden sonra gerund gelir.'],
+ ['We hope ___ you soon.',['seeing','see','to see'],2,'Hope fiilinden sonra to-infinitive kullanılır.'],
+ ['He finished ___ the task.',['doing','to do','do'],0,'Finish fiilinden sonra gerund kullanılır.']],
+ 'Relative clauses':[
+ ['The man ___ lives next door is a doctor.',['which','who','where'],1,'İnsanları tanımlarken who kullanılır.'],
+ ['This is the book ___ I bought.',['who','where','that'],2,'Nesneler için that/which kullanılabilir.'],
+ ['The café ___ we met is closed.',['where','who','whose'],0,'Yer bildiren isimden sonra where kullanılır.'],
+ ['The woman ___ car was stolen called the police.',['who','whose','which'],1,'Sahiplik bildiren relative pronoun whose olur.'],
+ ['A laptop is a device ___ stores data.',['who','that','where'],1,'Cihaz gibi cansız varlıklar için that kullanılabilir.']],
+ 'Passive voice':[
+ ['The window ___ yesterday.',['broke','was broken','has break'],1,'Past simple passive: was/were + V3.'],
+ ['English ___ in many countries.',['speaks','is spoken','is speaking'],1,'Genel gerçeklerde present simple passive kullanılır.'],
+ ['The emails ___ every morning.',['are checked','check','is checked'],0,'Çoğul özne emails ile are + V3 gerekir.'],
+ ['The bridge will ___ next year.',['build','be built','built'],1,'Future passive: will be + V3.'],
+ ['The report has ___ completed.',['been','be','being'],0,'Present perfect passive: has/have been + V3.']],
+ 'Second conditional':[
+ ['If I ___ rich, I would travel.',['am','were','will be'],1,'Gerçek dışı varsayımda if bölümünde were kullanılabilir.'],
+ ['If she had time, she ___ us.',['will help','helps','would help'],2,'Second conditional sonuç bölümünde would + yalın fiil kullanılır.'],
+ ['If we lived near the sea, we ___ swimming every day.',['would go','will go','went'],0,'Hayalî şimdiki durumun sonucu would go olur.'],
+ ['I would buy it if it ___ cheaper.',['is','were','will be'],1,'Second conditional if bölümünde past simple biçimi kullanılır.'],
+ ['If he studied more, he ___ better marks.',['gets','will get','would get'],2,'Varsayımsal sonuç would + fiil ile kurulur.']],
+ 'Third conditional':[
+ ['If I had left earlier, I ___ the train.',['would catch','would have caught','will catch'],1,'Geçmişte gerçekleşmemiş sonuç: would have + V3.'],
+ ['She would have passed if she ___ harder.',['studied','had studied','would study'],1,'Third conditional if bölümünde past perfect kullanılır.'],
+ ['If they had called, we ___ them.',['would help','would have helped','helped'],1,'Geçmiş koşulun hayalî sonucu would have helped olur.'],
+ ['He ___ the mistake if he had checked.',['would notice','would have noticed','will notice'],1,'Geçmişe dönük varsayımsal sonuç V3 ile kurulur.'],
+ ['If we ___ the map, we wouldn’t have got lost.',['had brought','bring','would bring'],0,'If bölümünde had + V3 gerekir.']],
+ 'Reported speech':[
+ ['“I am tired.” → She said she ___ tired.',['is','was','has'],1,'Geçmiş aktarım fiilinden sonra present genellikle past olur.'],
+ ['“I will call.” → He said he ___ call.',['would','will','can'],0,'Reported speech içinde will çoğunlukla would olur.'],
+ ['“We have finished.” → They said they ___ finished.',['have','had','were'],1,'Present perfect aktarımda past perfect biçimine kayabilir.'],
+ ['“I can swim.” → She said she ___ swim.',['can','could','will'],1,'Can geçmiş aktarımda could olur.'],
+ ['“I saw him.” → He said he ___ him.',['had seen','has seen','will see'],0,'Past simple aktarımda past perfect kullanılabilir.']],
+ 'Past perfect':[
+ ['The train ___ before we arrived.',['left','had left','has left'],1,'Daha önce gerçekleşen geçmiş olay past perfect ile anlatılır.'],
+ ['She was hungry because she ___ breakfast.',['didn’t eat','hadn’t eaten','hasn’t eaten'],1,'Geçmişteki başka olaydan önceki eksiklik hadn’t + V3 ile verilir.'],
+ ['By the time I called, they ___.',['had gone','go','have gone'],0,'By the time ile önce tamamlanmış olay had gone olur.'],
+ ['He ___ never seen snow before that trip.',['has','had','was'],1,'Geçmişteki bir referans noktasından önceki deneyim had + V3 olur.'],
+ ['After we ___ dinner, we watched a film.',['had finished','finish','have finished'],0,'Önce biten eylem past perfect ile ifade edilebilir.']],
+ 'Wish / if only':[
+ ['I wish I ___ more free time.',['have','had','will have'],1,'Şimdiki gerçek dışı dilekte wish + past simple kullanılır.'],
+ ['If only I ___ the answer!',['know','knew','will know'],1,'Şimdiki dilek veya pişmanlıkta knew kullanılır.'],
+ ['I wish I ___ so much money yesterday.',['didn’t spend','hadn’t spent','don’t spend'],1,'Geçmiş pişmanlıkta wish + past perfect kullanılır.'],
+ ['She wishes she ___ speak French.',['can','could','will'],1,'Yetenekle ilgili gerçek dışı dilekte could kullanılır.'],
+ ['I wish it ___ raining.',['stopped','would stop','stop'],1,'Değişmesini istediğimiz durumlarda wish + would kullanılabilir.']],
+ 'Inversion':[
+ ['Never ___ such a beautiful place.',['I have seen','have I seen','I saw'],1,'Never başa gelince yardımcı fiil özneden önce gelir.'],
+ ['Rarely ___ late for work.',['she is','is she','she was'],1,'Rarely ile devrik yapıda is özneden önce gelir.'],
+ ['Not only ___ clever, but she is also kind.',['she is','is she','does she'],1,'Not only başta kullanıldığında inversion gerekir.'],
+ ['Hardly had we arrived ___ it started to rain.',['than','when','then'],1,'Hardly ... when kalıbı kullanılır.'],
+ ['Only then ___ the truth.',['I understood','did I understand','I did understood'],1,'Only then başa gelince did + özne + yalın fiil kullanılır.']],
+ 'Mixed conditionals':[
+ ['If I had studied medicine, I ___ a doctor now.',['would be','will be','would have been'],0,'Geçmiş koşulun şimdiki sonucu: would + yalın fiil.'],
+ ['If she were more careful, she ___ that mistake yesterday.',['wouldn’t make','wouldn’t have made','won’t make'],1,'Şimdiki özellik geçmiş sonucu etkiler: would have + V3.'],
+ ['If we had left earlier, we ___ here now.',['would be','will be','would have been'],0,'Geçmiş koşulun mevcut sonucu would be ile kurulur.'],
+ ['He would feel better now if he ___ more last night.',['slept','had slept','would sleep'],1,'Geçmiş koşul için if + past perfect kullanılır.'],
+ ['If I weren’t afraid of heights, I ___ the mountain last year.',['would climb','would have climbed','will climb'],1,'Şimdiki genel özellik geçmişteki hayalî sonucu etkiliyor.']],
+ 'Cleft sentences':[
+ ['___ I need is a little more time.',['What','That','It'],0,'What-clause vurgulanan bilgiyi özne konumuna taşır.'],
+ ['It was John ___ broke the window.',['which','who','where'],1,'Kişiyi vurgulayan it-cleft yapısında who kullanılır.'],
+ ['What she wants ___ a quiet place.',['are','be','is'],2,'What-clause tekil bir bütün gibi ele alınır; is kullanılır.'],
+ ['It was yesterday ___ we met.',['when','who','which'],0,'Zaman vurgusunda when kullanılabilir.'],
+ ['The thing that matters is ___ you try.',['what','who','where'],0,'What, “ne olduğu/şey” anlamında içerik yan cümlesi başlatır.']],
+ 'Participle clauses':[
+ ['___ the report, she went home.',['Finishing','Having finished','To finish'],1,'Önce tamamlanan eylem having + V3 ile kısaltılabilir.'],
+ ['___ by the news, he said nothing.',['Shocking','Shocked','To shock'],1,'Etkilenen kişinin durumu için V3 sıfat-fiil kullanılır.'],
+ ['Walking down the street, I ___ an old friend.',['met','meeting','was meet'],0,'Walking yan yapısı ana cümledeki özneyle ilişkilidir; ana fiil met olur.'],
+ ['The documents ___ yesterday are on my desk.',['signing','signed','sign'],1,'Belgeleri niteleyen edilgen participle signed olur.'],
+ ['___ all the evidence, the jury reached a decision.',['Considering','Considered','To considering'],0,'Considering, “göz önüne alındığında” anlamında participle clause başlatır.']],
+ 'Advanced modality':[
+ ['He isn’t answering; he ___ have forgotten.',['must','should','can'],0,'Must have + V3 geçmişe ilişkin güçlü çıkarım bildirir.'],
+ ['She ___ have taken the wrong train; it is possible.',['might','mustn’t','would'],0,'Might have + V3 geçmiş olasılığı ifade eder.'],
+ ['He ___ have stolen it; he was abroad.',['can’t','must','should'],0,'Can’t have + V3 geçmişte imkânsız görülen durumu anlatır.'],
+ ['You ___ have told me earlier; now it is too late.',['should','might','can'],0,'Should have + V3 yapılması beklenip yapılmayan eylemi belirtir.'],
+ ['They ___ have arrived by now; the flight landed an hour ago.',['must','can’t','would'],0,'Must have arrived güçlü geçmiş çıkarımıdır.']],
+ 'Ellipsis and substitution':[
+ ['“I can swim.” “So ___ I.”',['do','can','am'],1,'So + yardımcı/modal fiil + özne kalıbı kullanılır.'],
+ ['I don’t like tea, but my sister ___.',['does','likes','is'],0,'Tekrarı önlemek için does, likes tea yerine geçer.'],
+ ['“Who wants coffee?” “I ___.”',['do','am','will'],2,'Will, bağlama göre will have coffee ifadesinin yerine geçebilir.'],
+ ['She said she would help, and she ___.',['did','has','does'],0,'Did, önceki eylemi tekrar etmeden yerine geçebilir.'],
+ ['I thought he was ready, but he wasn’t ___.',['so','it','one'],0,'Be so, önceki sıfat veya durumu tekrar etmeden karşılayabilir.']]
+ });
+
  const item=questionBank[x[1]];
  const assessment=assessmentPools[x[1]]||null;
  let panel=document.getElementById('grammarLessonDetail');
