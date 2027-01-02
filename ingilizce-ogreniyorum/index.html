@@ -1633,7 +1633,6 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
     });choices.append(btn);
    });
   };
-  renderQuestion();
  }else{
   progress.textContent='KONUYA ÖZEL SINAV HAZIRLANIYOR';
   q.textContent='Bu konu için yeterli sayıda doğrulanmış alıştırma henüz hazır değil.';
@@ -1641,6 +1640,7 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
   choices.replaceChildren();
  }
  practice.append(progress,q,choices,feedback);
+ if(assessment)renderQuestion();
  const viewBar=make('div','grammar-view-switch');
  viewBar.append(make('span','','Ders görünümü:'));
  const gridBtn=make('button','active','Ders kartları');gridBtn.type='button';
