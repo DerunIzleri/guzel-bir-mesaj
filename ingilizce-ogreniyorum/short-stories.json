@@ -1,6 +1,6 @@
 {
   "title": "İngilizce Kısa Hikâyeler",
-  "version": "6",
+  "version": "7",
   "stories": [
     {
       "id": "the-lost-key",
@@ -2476,6 +2476,635 @@
         "Ellipsis and substitution",
         "Advanced modality",
         "Comparatives"
+      ]
+    },
+    {
+      "id": "the-new-class-list",
+      "title": "The New Class List",
+      "level": "A1",
+      "minutes": 3,
+      "summary": "Yeni sınıf listesini hazırlayan öğretmen, isimleri ve sınıf eşyalarını düzenler.",
+      "paragraphs": [
+        {
+          "en": "Our teacher is preparing a new class list. The students are ready, and the room is quiet.",
+          "tr": "Öğretmenimiz yeni bir sınıf listesi hazırlıyor. Öğrenciler hazır ve sınıf sessiz."
+        },
+        {
+          "en": "There is a board near the door. There are three large posters on the wall.",
+          "tr": "Kapının yanında bir tahta var. Duvarda üç büyük poster var."
+        },
+        {
+          "en": "The teacher writes each name in the correct place. She checks the list and smiles.",
+          "tr": "Öğretmen her ismi doğru yere yazıyor. Listeyi kontrol ediyor ve gülümsüyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "class list",
+          "meaning": "sınıf listesi"
+        },
+        {
+          "word": "poster",
+          "meaning": "afiş"
+        },
+        {
+          "word": "correct",
+          "meaning": "doğru"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Cümle sırası",
+        "Articles: a / an / the",
+        "Çoğul isimler",
+        "Olumsuz cümle"
+      ]
+    },
+    {
+      "id": "the-library-question",
+      "title": "The Library Question",
+      "level": "A1",
+      "minutes": 3,
+      "summary": "Bir öğrenci kütüphanede doğru kitabı bulmak için soru sorar.",
+      "paragraphs": [
+        {
+          "en": "Leo is at the library. He is looking for a book about space.",
+          "tr": "Leo kütüphanede. Uzay hakkında bir kitap arıyor."
+        },
+        {
+          "en": "Is the book on the top shelf? No, it is not. Are the science books near the window? Yes, they are.",
+          "tr": "Kitap üst rafta mı? Hayır, değil. Fen kitapları pencerenin yanında mı? Evet, öyle."
+        },
+        {
+          "en": "The librarian points to a blue shelf. Leo finds the book and thanks her.",
+          "tr": "Kütüphaneci mavi bir rafı işaret ediyor. Leo kitabı buluyor ve ona teşekkür ediyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "shelf",
+          "meaning": "raf"
+        },
+        {
+          "word": "librarian",
+          "meaning": "kütüphaneci"
+        },
+        {
+          "word": "look for",
+          "meaning": "aramak"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Cümle sırası",
+        "To be: am / is / are",
+        "Yes/No soruları",
+        "Articles: a / an / the",
+        "Çoğul isimler"
+      ]
+    },
+    {
+      "id": "the-weekend-weather",
+      "title": "The Weekend Weather",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Değişen hava tahmini hafta sonu planlarını etkiler.",
+      "paragraphs": [
+        {
+          "en": "The weather is changing. It is raining now, but the sky may clear later.",
+          "tr": "Hava değişiyor. Şu anda yağmur yağıyor ama gökyüzü daha sonra açılabilir."
+        },
+        {
+          "en": "Nora has some free time, but she does not have any outdoor plans yet.",
+          "tr": "Nora'nın biraz boş zamanı var ama henüz dışarıda yapacağı bir planı yok."
+        },
+        {
+          "en": "She is going to visit the museum if the rain continues. If the sun comes out, she will walk by the river.",
+          "tr": "Yağmur devam ederse müzeyi ziyaret edecek. Güneş açarsa nehir kenarında yürüyecek."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "weather",
+          "meaning": "hava durumu"
+        },
+        {
+          "word": "clear up",
+          "meaning": "açılmak (hava)"
+        },
+        {
+          "word": "free time",
+          "meaning": "boş zaman"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Future: will / going to",
+        "Some / any",
+        "Countable / uncountable",
+        "Present continuous"
+      ]
+    },
+    {
+      "id": "the-best-seat",
+      "title": "The Best Seat",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Bir tiyatro salonunda en uygun koltuğu seçen iki arkadaş.",
+      "paragraphs": [
+        {
+          "en": "Two friends are choosing seats for a show. The front row is closer, but the middle seats are more comfortable.",
+          "tr": "İki arkadaş bir gösteri için koltuk seçiyor. Ön sıra daha yakın ama orta koltuklar daha rahat."
+        },
+        {
+          "en": "They compare three places. The middle seat has the best view, and it is the quietest part of the room.",
+          "tr": "Üç yeri karşılaştırıyorlar. Orta koltuk en iyi manzaraya sahip ve salonun en sessiz bölümü."
+        },
+        {
+          "en": "They choose it because they can see the stage clearly.",
+          "tr": "Sahneyi net görebildikleri için o koltuğu seçiyorlar."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "front row",
+          "meaning": "ön sıra"
+        },
+        {
+          "word": "comfortable",
+          "meaning": "rahat"
+        },
+        {
+          "word": "clearly",
+          "meaning": "net biçimde"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Comparatives",
+        "Superlatives",
+        "Future: will / going to",
+        "Some / any",
+        "Countable / uncountable"
+      ]
+    },
+    {
+      "id": "the-late-delivery",
+      "title": "The Late Delivery",
+      "level": "B1",
+      "minutes": 3,
+      "summary": "Bir teslimat gecikmesi sırasında ekip iki farklı zamanı karşılaştırır.",
+      "paragraphs": [
+        {
+          "en": "At six yesterday, the team was waiting for a delivery when the driver called.",
+          "tr": "Dün saat altıda ekip teslimatı bekliyordu; o sırada şoför aradı."
+        },
+        {
+          "en": "The package has arrived now, but it arrived later than the original schedule.",
+          "tr": "Paket şimdi geldi ama ilk programa göre daha geç ulaştı."
+        },
+        {
+          "en": "Mina checked the tracking page and found that the address had been entered incorrectly.",
+          "tr": "Mina takip sayfasını kontrol etti ve adresin yanlış girilmiş olduğunu fark etti."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "delivery",
+          "meaning": "teslimat"
+        },
+        {
+          "word": "tracking page",
+          "meaning": "takip sayfası"
+        },
+        {
+          "word": "original schedule",
+          "meaning": "ilk program"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Past continuous",
+        "Present perfect vs past simple"
+      ]
+    },
+    {
+      "id": "the-server-room",
+      "title": "The Server Room",
+      "level": "B1",
+      "minutes": 3,
+      "summary": "Teknik ekip, sunucu odasında yaşanan kesintinin zaman çizelgesini çıkarır.",
+      "paragraphs": [
+        {
+          "en": "The technician was checking the server when the warning appeared.",
+          "tr": "Teknisyen sunucuyu kontrol ederken uyarı belirdi."
+        },
+        {
+          "en": "The system has recovered, but the connection dropped twice yesterday.",
+          "tr": "Sistem düzeldi ancak bağlantı dün iki kez kesildi."
+        },
+        {
+          "en": "The team recorded the exact time because the report must separate current results from completed past events.",
+          "tr": "Ekip tam saati kaydetti çünkü rapor güncel sonuçları tamamlanmış geçmiş olaylardan ayırmalı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "technician",
+          "meaning": "teknisyen"
+        },
+        {
+          "word": "warning",
+          "meaning": "uyarı"
+        },
+        {
+          "word": "recover",
+          "meaning": "düzelmek"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Past continuous",
+        "Present perfect vs past simple",
+        "Present continuous"
+      ]
+    },
+    {
+      "id": "the-empty-calendar",
+      "title": "The Empty Calendar",
+      "level": "B2",
+      "minutes": 3,
+      "summary": "Boş bir takvim, iki arkadaşın geçmiş kararlarını yeniden düşünmesine neden olur.",
+      "paragraphs": [
+        {
+          "en": "If Dana had accepted the earlier offer, she would be working abroad now.",
+          "tr": "Dana önceki teklifi kabul etmiş olsaydı, şimdi yurt dışında çalışıyor olurdu."
+        },
+        {
+          "en": "If she had asked more questions, she might have avoided the misunderstanding.",
+          "tr": "Daha fazla soru sormuş olsaydı yanlış anlaşılmayı önleyebilirdi."
+        },
+        {
+          "en": "She wishes she had taken more time before deciding, but she is planning her next step carefully.",
+          "tr": "Karar vermeden önce daha fazla zaman ayırmış olmayı diliyor ama şimdi bir sonraki adımını dikkatle planlıyor."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "offer",
+          "meaning": "teklif"
+        },
+        {
+          "word": "misunderstanding",
+          "meaning": "yanlış anlaşılma"
+        },
+        {
+          "word": "carefully",
+          "meaning": "dikkatle"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Second conditional",
+        "Third conditional",
+        "Wish / if only"
+      ]
+    },
+    {
+      "id": "the-road-not-taken",
+      "title": "The Road Not Taken",
+      "level": "B2",
+      "minutes": 3,
+      "summary": "Geçmişteki bir kararın bugünkü sonuçları üzerine düşünme.",
+      "paragraphs": [
+        {
+          "en": "If I had chosen the other course, I would have learned a different skill.",
+          "tr": "Diğer kursu seçmiş olsaydım farklı bir beceri öğrenmiş olurdum."
+        },
+        {
+          "en": "If I were more confident now, I would apply for the position.",
+          "tr": "Şimdi daha özgüvenli olsaydım pozisyona başvururdum."
+        },
+        {
+          "en": "I wish I could see every possible outcome, but decisions always involve uncertainty.",
+          "tr": "Keşke her olası sonucu görebilsem ama kararlar her zaman belirsizlik içerir."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "course",
+          "meaning": "kurs"
+        },
+        {
+          "word": "position",
+          "meaning": "pozisyon"
+        },
+        {
+          "word": "uncertainty",
+          "meaning": "belirsizlik"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Second conditional",
+        "Third conditional",
+        "Wish / if only"
+      ]
+    },
+    {
+      "id": "the-unexpected-review",
+      "title": "The Unexpected Review",
+      "level": "C1",
+      "minutes": 3,
+      "summary": "Bir raporun beklenmedik değerlendirmesi, ekibi varsayımlarını sorgulamaya iter.",
+      "paragraphs": [
+        {
+          "en": "Rarely had the team received feedback that challenged so many assumptions.",
+          "tr": "Ekip, bu kadar çok varsayımı sorgulayan bir geri bildirimle nadiren karşılaşmıştı."
+        },
+        {
+          "en": "What the reviewers wanted was clearer evidence, not longer explanations.",
+          "tr": "Değerlendiricilerin istediği şey daha uzun açıklamalar değil, daha açık kanıtlardı."
+        },
+        {
+          "en": "Having reviewed the data, the team rewrote the conclusion and removed unsupported claims.",
+          "tr": "Verileri inceledikten sonra ekip sonucu yeniden yazdı ve desteklenmeyen iddiaları çıkardı."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "assumption",
+          "meaning": "varsayım"
+        },
+        {
+          "word": "evidence",
+          "meaning": "kanıt"
+        },
+        {
+          "word": "unsupported",
+          "meaning": "desteklenmeyen"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Inversion",
+        "Mixed conditionals",
+        "Cleft sentences",
+        "Participle clauses"
+      ]
+    },
+    {
+      "id": "the-revised-proposal",
+      "title": "The Revised Proposal",
+      "level": "C1",
+      "minutes": 3,
+      "summary": "Revize edilen teklif, geçmişteki eksik hazırlığın bugünkü etkisini gösterir.",
+      "paragraphs": [
+        {
+          "en": "Had the team checked the figures earlier, the proposal would be stronger today.",
+          "tr": "Ekip rakamları daha önce kontrol etmiş olsaydı teklif bugün daha güçlü olurdu."
+        },
+        {
+          "en": "What matters most is whether the evidence supports the recommendation.",
+          "tr": "En önemli olan, kanıtların öneriyi destekleyip desteklemediğidir."
+        },
+        {
+          "en": "Having identified the weak section, the editor replaced it with a concise explanation.",
+          "tr": "Zayıf bölümü belirledikten sonra editör onu kısa ve öz bir açıklamayla değiştirdi."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "proposal",
+          "meaning": "teklif"
+        },
+        {
+          "word": "figure",
+          "meaning": "rakam"
+        },
+        {
+          "word": "concise",
+          "meaning": "özlü"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Inversion",
+        "Mixed conditionals",
+        "Cleft sentences",
+        "Participle clauses"
+      ]
+    },
+    {
+      "id": "the-meeting-minutes",
+      "title": "The Meeting Minutes",
+      "level": "C2",
+      "minutes": 3,
+      "summary": "Bir toplantı tutanağında tekrarları azaltan ifadeler ve çıkarımlar kullanılır.",
+      "paragraphs": [
+        {
+          "en": "The director approved the plan, and the finance team did too.",
+          "tr": "Direktör planı onayladı, finans ekibi de öyle."
+        },
+        {
+          "en": "Some departments requested extra time; others did not.",
+          "tr": "Bazı departmanlar ek süre istedi, diğerleri istemedi."
+        },
+        {
+          "en": "The final note was brief, but it preserved every essential decision.",
+          "tr": "Son not kısaydı ama tüm temel kararları korudu."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "minutes",
+          "meaning": "toplantı tutanağı"
+        },
+        {
+          "word": "approve",
+          "meaning": "onaylamak"
+        },
+        {
+          "word": "essential",
+          "meaning": "temel"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Ellipsis and substitution"
+      ]
+    },
+    {
+      "id": "the-lab-observation",
+      "title": "The Lab Observation",
+      "level": "A2",
+      "minutes": 3,
+      "summary": "Bir öğrenci laboratuvardaki değişimi gözlemler ve not eder.",
+      "paragraphs": [
+        {
+          "en": "The students are working quietly. A small amount of water is in the glass, and there are two clean tubes beside it.",
+          "tr": "Öğrenciler sessizce çalışıyor. Bardakta az miktarda su var ve yanında iki temiz tüp bulunuyor."
+        },
+        {
+          "en": "One student adds some salt, but she does not add any sugar.",
+          "tr": "Bir öğrenci biraz tuz ekliyor ama hiç şeker eklemiyor."
+        },
+        {
+          "en": "They are going to record the result after the mixture changes.",
+          "tr": "Karışım değiştikten sonra sonucu kaydedecekler."
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "amount",
+          "meaning": "miktar"
+        },
+        {
+          "word": "tube",
+          "meaning": "tüp"
+        },
+        {
+          "word": "mixture",
+          "meaning": "karışım"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the story?",
+          "options": [
+            "The characters solve or learn something",
+            "The characters forget everything",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "why": "Hikâyede karakterler bir durumla karşılaşıyor ve bir karar vererek ya da öğrenerek ilerliyor."
+        }
+      ],
+      "topics": [
+        "Countable / uncountable",
+        "Some / any",
+        "Present continuous"
       ]
     }
   ]
