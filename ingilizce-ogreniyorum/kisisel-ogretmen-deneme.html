@@ -23,7 +23,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <p class="status" id="capability">Tarayıcı yetenekleri kontrol ediliyor…</p>
 <div class="actions"><button id="load">Ücretsiz öğretmeni yükle</button><button class="secondary" id="clear">Sohbeti temizle</button></div>
 <div class="progress" style="margin-top:12px"><i id="bar"></i></div><p class="status" id="loadStatus" aria-live="polite">Model henüz yüklenmedi.</p>
-<p class="hint">İlk yükleme yaklaşık 1 GB model verisi indirebilir ve cihazın belleğine/GPU'suna bağlı olarak uzun sürebilir. Model tarayıcıda çalışır; soru metinlerin bir AI sunucusuna gönderilmez. Bu deneme için internet ve WebGPU destekli tarayıcı gerekir.</p>
+<p class="hint">Yeni model yaklaşık 1,6 GB GPU belleği gerektirir; indirme boyutu ve süre bağlantına göre değişir. Telefonun belleği/GPU'su yetersizse yüklenmeyebilir. Model tarayıcıda çalışır; soru metinlerin bir AI sunucusuna gönderilmez. Bu deneme için internet ve WebGPU destekli tarayıcı gerekir.</p>
 </section>
 <section class="panel">
 <strong>2. Öğretmenine soru sor</strong>
@@ -38,7 +38,8 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <script type="module">
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
-const MODEL="Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
+const conversation=[];
 function status(t){$("loadStatus").textContent=t}
 function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
 $("capability").textContent=("gpu" in navigator&&navigator.gpu)?"Bu tarayıcı WebGPU sunuyor. Model yüklemeyi deneyebilirsin.":"Bu tarayıcıda WebGPU görünmüyor. Güncel Chrome kullan veya başka uyumlu cihazda dene.";
@@ -49,7 +50,7 @@ $("load").addEventListener("click",async()=>{
   status("Yapay zekâ motoru indiriliyor…");
   const webllm=await import("https://esm.run/@mlc-ai/web-llm");
   engine=await webllm.CreateMLCEngine(MODEL,{initProgressCallback:p=>{status(p.text||"Model yükleniyor…");$("bar").style.width=Math.round((p.progress||0)*100)+"%";}});
-  status("Öğretmenin hazır. Sorunu yazabilirsin.");$("bar").style.width="100%";$("send").disabled=false;
+  status("Daha güçlü 1.5B model hazır. Sorunu yazabilirsin.");$("bar").style.width="100%";$("send").disabled=false;
  }catch(e){engine=null;status("Yükleme tamamlanamadı: "+(e.message||e));$("load").disabled=false;}
  finally{busy=false;}
 });
@@ -57,15 +58,15 @@ $("send").addEventListener("click",async()=>{
  const q=$("question").value.trim();if(!q||!engine||busy)return;
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
  try{
-  const history=[{role:"system",content:"Sen sabırlı, dikkatli ve deneyimli bir İngilizce öğretmenisin. Öğrenciye Türkçe anlat. Seviyesi "+$("level").value+". Soruyu yanıtla; gramerse kuralı, olumlu/olumsuz/soru örneklerini ve sık yapılan hatayı açıkla. Kelimeyse anlam, kullanım ve doğal örnek ver. Sonunda tek bir kısa alıştırma sorusu sor. Öğrenci yanıt verirse hatasını nazikçe düzelt, nedenini açıkla ve gerekirse yeni örnek ver. Emin olmadığında bunu açıkça belirt. Gereksiz uzun konuşma."}];
-  const previous=[...$("chat").querySelectorAll(".msg")].slice(-9,-1);
-  for(const el of previous){const role=el.classList.contains("user")?"user":"assistant";if(el.textContent&&el.textContent!=="Öğretmenin düşünüyor…")history.push({role,content:el.textContent});}
-  history.push({role:"user",content:q});
-  const result=await engine.chat.completions.create({messages:history,temperature:0.65,max_tokens:420});
+  const system={role:"system",content:"Sen sabırlı, dikkatli ve deneyimli bir İngilizce öğretmenisin. Öğrenciye daima anlaşılır Türkçe anlat. Öğrencinin seviyesi "+$("level").value+". Soruyu doğrudan cevapla. Gramer sorularında: (1) kısa ve doğru kural, (2) Türkçe anlam, (3) en az iki doğal İngilizce örnek ve Türkçe çevirileri, (4) sık yapılan hata. Kelime sorularında doğal kullanım ve örnek cümle ver. Sonunda yalnızca bir kısa alıştırma sorusu sor. Öğrenci cevap verirse doğru/yanlış olduğunu açıkça belirt, hatanın nedenini açıkla ve doğru biçimi göster; ardından gerekirse yeni bir alıştırma ver. Kullanıcının sorusuyla ilgisiz cevap verme. 'Sıfır' gibi anlamsız veya tek kelimelik yanıtlar üretme. Emin değilsen bunu dürüstçe söyle. Kısa ama öğretici ol."};
+  conversation.push({role:"user",content:q});
+  const messages=[system,...conversation.slice(-8)];
+  const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
   out.textContent=result.choices?.[0]?.message?.content||"Yanıt üretilemedi.";
+  conversation.push({role:"assistant",content:out.textContent});
  }catch(e){out.textContent="Yanıt alınamadı: "+(e.message||e);}
  finally{busy=false;$("send").disabled=false;}
 });
 $("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("send").click();});
-$("clear").addEventListener("click",()=>{$("chat").replaceChildren();add("assistant","Sohbet temizlendi. Yeni bir soruyla başlayabiliriz.");});
+$("clear").addEventListener("click",()=>{conversation.length=0;$("chat").replaceChildren();add("assistant","Sohbet temizlendi. Yeni bir soruyla başlayabiliriz.");});
 </script></body></html>
