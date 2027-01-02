@@ -33,11 +33,11 @@ export function explainSentenceStructure(sentence){
  const nounTr=NOUNS[noun]||"isim";
  const adjectiveText=adjs.length?adjs.map(w=>w+" (sıfat; "+({red:"kırmızı",blue:"mavi",green:"yeşil",black:"siyah",white:"beyaz",big:"büyük",small:"küçük"}[w.toLowerCase()]||"ismi niteler")+")").join(", "):"";
  const placeTr=NOUNS[place.toLowerCase()]||place;
- return "Cümle: "+s+".\\nAnlamı: "+(aux.toLowerCase()==="there is"?"Yatağın üzerinde kırmızı bir eşarp var.":"Belirtilen yerde birden fazla şey var.")+"\\n\\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\\n\\n1) There: Burada 'orada' diye çevrilmez; varlık bildiren yapının parçasıdır.\\n2) "+aux+": 'var' anlamını verir. There is tekil, there are çoğul isimlerle kullanılır.\\n3) "+np+": özne/varlığı bildirilen isim öbeği. "+(detText?detText+" = belirli/belirsiz artikel veya iyelik belirleyicisi. ":"")+(adjectiveText?adjectiveText+". ":"")+noun+" = "+nounTr+".\\n4) "+m[3]+" "+det+" "+place+": yer bildiren edat öbeği. "+prep+" = "+PREPS[prep]+". "+det+" "+place+" = "+det+" "+placeTr+".\\n\\nÖnemli: over ile on aynı değildir. 'over the bed' yatağın üst tarafında/üzerinde olmayı anlatır; 'on the bed' yatağın yüzeyine temas ederek üzerinde olmayı anlatır.";
+ return "Cümle: "+s+".\\nAnlamı: "+(aux.toLowerCase()==="there is"?"Belirtilen yerde "+np+" var.":"Belirtilen yerde "+np+" var.")+"\\n\\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\\n\\n1) There: Burada 'orada' diye çevrilmez; varlık bildiren yapının parçasıdır.\\n2) "+aux+": 'var' anlamını verir. There is tekil, there are çoğul isimlerle kullanılır.\\n3) "+np+": özne/varlığı bildirilen isim öbeği. "+(detText?detText+" = belirli/belirsiz artikel veya iyelik belirleyicisi. ":"")+(adjectiveText?adjectiveText+". ":"")+noun+" = "+nounTr+".\\n4) "+m[3]+" "+det+" "+place+": yer bildiren edat öbeği. "+prep+" = "+PREPS[prep]+". "+det+" "+place+" = "+det+" "+placeTr+".\\n\\nÖnemli: over ile on aynı değildir. 'over the bed' yatağın üst tarafında/üzerinde olmayı anlatır; 'on the bed' yatağın yüzeyine temas ederek üzerinde olmayı anlatır.";
 }
 
 const TR_WORDS={
- "kazak":"sweater","kazagin":"sweater","kazakta":"sweater","kazagin uzerinde":"on the sweater",
+ "kazak":"sweater","kazagin":"sweater","kazag":"sweater","kazakta":"sweater","kazagin uzerinde":"on the sweater",
  "kurdele":"ribbon","kurdelanin":"ribbon","kirmizi":"red","mavi":"blue","yesil":"green","siyah":"black","beyaz":"white",
  "masa":"table","masanin":"table","yatak":"bed","yatagın":"bed","yatakta":"bed","sandalye":"chair","kapı":"door",
  "kalem":"pen","kitap":"book","telefon":"phone","canta":"bag","araba":"car","cicek":"flower","cicekler":"flowers",
