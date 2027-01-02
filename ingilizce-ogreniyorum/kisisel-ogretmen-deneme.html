@@ -21,7 +21,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <section class="panel">
 <strong>1. İsteğe bağlı yapay zekâ modeli</strong>
 <p class="status" id="capability">Tarayıcı yetenekleri kontrol ediliyor…</p>
-<div class="actions"><button id="load">Büyük modeli isteğe bağlı yükle</button><button class="secondary" id="clear">Sohbeti temizle</button></div>
+<div class="actions"><button id="load">Büyük modeli isteğe bağlı yükle</button><button class="secondary" id="stopModel" disabled>Büyük modeli kapat</button><button class="secondary" id="clear">Sohbeti temizle</button></div>
 <div class="progress" style="margin-top:12px"><i id="bar"></i></div><p class="status" id="loadStatus" aria-live="polite">Büyük model otomatik yüklenmez. Normal öğretmen kullanımı için indirme gerekmez.</p>
 <p class="hint">Bu model büyük miktarda depolama, RAM ve GPU kullanabilir. Telefonun kasmaması için kendiliğinden açılmaz. Yüklemek zorunda değilsin; hafif öğretmen aşağıda doğrudan çalışır.</p>
 </section>
@@ -36,7 +36,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
-import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge,explainWordUsage} from "./teacher-engine.js?v=20270102-12";
+import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge,explainWordUsage} from "./teacher-engine.js?v=20270102-13";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
@@ -70,12 +70,19 @@ async function startTeacher(){
    if(typeof p.progress==="number")$("bar").style.width=Math.round(p.progress*100)+"%";
   }});
   localStorage.setItem("derun_teacher_model_installed_v1","1");
-  status("Öğretmenin hazır. Model cihaz önbelleğinden kullanılabilir.");$("bar").style.width="100%";$("send").disabled=false;
-  $("load").textContent="Öğretmen hazır";
+  status("Büyük model hazır. Telefon yavaşlarsa kapat düğmesini kullan.");$("bar").style.width="100%";$("send").disabled=false;$("stopModel").disabled=false;
+  $("load").textContent="Büyük model hazır";
  }catch(e){engine=null;status("Yükleme tamamlanamadı: "+(e.message||e));$("load").disabled=false;}
  finally{busy=false;}
 }
 $("load").addEventListener("click",startTeacher);
+$("stopModel").addEventListener("click",async()=>{
+ if(!engine)return;
+ $("stopModel").disabled=true;
+ try{await engine.unload();status("Büyük model kapatıldı. Hafif öğretmen çalışmaya devam ediyor.");}
+ catch(e){status("Model kapatılırken uyarı: "+(e.message||e));}
+ finally{engine=null;$("send").disabled=false;$("load").disabled=false;$("load").textContent="Büyük modeli isteğe bağlı yükle";}
+});
 $("send").addEventListener("click",async()=>{
  const q=$("question").value.trim();if(!q||busy)return;
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
