@@ -25,6 +25,8 @@ Yalnızca Türkçe açıklama istemedikçe açıklamaları Türkçe yap; İngili
       instructions,
       input,
       store: false,
+      tools: [{ type: "web_search" }],
+      tool_choice: "auto",
       max_output_tokens: 1400
     })
   });
