@@ -684,8 +684,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
    document.querySelectorAll('.wrap>section.section').forEach(s=>s.classList.remove('active-page'));
    if(id==='home'||!id){body.classList.add('show-home');history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'});return;}
    if(id==='teacher'||id==='methods'||id==='progress'){body.classList.add('show-layout','show-'+id);}
-   else if(pageIds.includes(id)){const page=document.getElementById(id);if(page){page.classList.add('active-page');body.classList.add('show-page');}}
-   else{body.classList.add('show-home');return;}
+   else{
+     // Menü rotasını gerçek DOM kimliğine bağla; gramer ders sayfası eski camelCase kimliğini korur.
+     const pageId=id==='grammar-topic-page'?'grammarTopicPage':id;
+     const page=document.getElementById(pageId);
+     if(page&&page.classList.contains('section')){page.classList.add('active-page');body.classList.add('show-page');}
+     else{body.classList.add('show-home');return;}
+   }
    history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});
  }
  window.openAppPage=go;
