@@ -145,3 +145,28 @@ export function retrieveTeacherKnowledge(input){
  answer+="\n\nÖnemli fark: "+best.contrast;
  return {analysis,lesson:best,answer};
 }
+
+
+const WORD_USAGE={
+ swim:{
+  head:"SWIM — fiil ve isim olarak kullanımı",
+  role:"swim temel olarak fiildir; ayrıca isim olarak da kullanılır. “17 farklı kullanım” gibi sabit bir sayı vermek doğru değildir. Kullanım, cümledeki görevine ve bağlama göre değişir.",
+  senses:[
+   ["1. Fiil: yüzmek","I swim every morning.","Her sabah yüzerim.","Geniş zaman; alışkanlık."],
+   ["2. Şu anda yüzüyor olmak","She is swimming in the pool.","O, havuzda yüzüyor.","Şu anda devam eden eylem: am/is/are + swimming."],
+   ["3. Bir yere yüzerek gitmek","They swam across the river.","Nehri yüzerek geçtiler.","swim + yön/yer ifadesi; geçmiş zaman biçimi swam."],
+   ["4. İsim: yüzme","Swimming is good exercise.","Yüzmek iyi bir egzersizdir.","Swimming burada gerund; cümlenin öznesi."],
+   ["5. İsim: yüzme etkinliği/yarışı","We went for a swim.","Yüzmeye gittik.","a swim isimdir; bir yüzme seansını anlatır."]
+  ],
+  forms:"Temel biçimler: swim – swam – swum. -ing biçimi: swimming. Üçüncü tekil şahıs: swims.",
+  contrast:"I swim = Yüzerim (alışkanlık). I am swimming = Yüzüyorum (şu anda). I swam = Yüzdüm (geçmiş). I have swum = Yüzdüm / yüzmüş bulunuyorum (Present Perfect; bağlama göre).",
+  exercise:"Mini alıştırma: “Geçen pazar denizde yüzdüm.” cümlesini İngilizceye çevir."
+ }
+};
+export function explainWordUsage(word,mode="full"){
+ const key=String(word||"").trim().toLowerCase();
+ const d=WORD_USAGE[key];if(!d)return null;
+ if(mode==="examples")return d.head+"\n\nÖrnekler:\n"+d.senses.map(x=>"• "+x[1]+"\n  "+x[2]+"\n  ("+x[3]+")").join("\n\n");
+ if(mode==="translation")return d.head+"\n\nİngilizce örneklerin Türkçe karşılıkları:\n"+d.senses.map(x=>"• "+x[1]+"\n  "+x[2]).join("\n\n");
+ return d.head+"\n\n"+d.role+"\n\n"+d.senses.map(x=>x[0]+"\n"+x[1]+"\n"+x[2]+"\n"+x[3]).join("\n\n")+"\n\nFiil çekimleri: "+d.forms+"\n\nÖnemli fark: "+d.contrast+"\n\n"+d.exercise;
+}
