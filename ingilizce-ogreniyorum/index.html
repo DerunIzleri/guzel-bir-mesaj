@@ -933,6 +933,8 @@ const lesson=document.getElementById('finishLesson');if(lesson){let p=document.c
 })();
 </script><script>
 (function(){
+// Global giriş noktasını en başta kur: aşağıdaki başlatma adımlarından biri hata verse bile menü render fonksiyonuna erişebilir.
+window.openGrammarMenu=function(){if(typeof renderLessons!=='function')throw new Error('Gramer motoru başlatılamadı.');renderLessons();};
 const lessons=[
 ['A1','Cümle sırası','Özne + fiil + nesne: I read books.','İngilizcede temel cümle sırası genellikle özne, fiil ve nesnedir.'],
 ['A1','To be: am / is / are','I am ready. She is happy. They are here.','Kimlik, durum ve özellik belirtirken kullanılır.'],
@@ -2031,7 +2033,7 @@ function renderLessons(){
   levelBox.append(levelButton,topicList);grammarMenuTopics.append(levelBox);
  });}
 // Menü HTML'inden erişilebilen köprü: renderLessons IIFE içinde tanımlıdır.
-window.openGrammarMenu=function(){renderLessons();};
+// renderLessons global giriş noktasından çağrılır; burada ikinci kez tanımlanmaz.
 // Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
 grammarMenuToggle.addEventListener('click',()=>{
  const opening=grammarMenuTopics.hidden;
