@@ -57,13 +57,13 @@ function nounPhraseTR(raw){
 }
 export function translateTurkish(question){
  let q=trNorm(question);
- q=q.replace(/^(.*?)(?:\\s+)?(?:ingilizce(?:ye)?\\s+(?:nasil|ne)\\s+(?:yazilir|denir|soylenir)|ingilizceye\\s+cevir)\\s*$/,"$1").trim();
+ q=q.replace(/^(.*?)(?:\s+)?(?:ingilizce(?:ye)?\s+(?:nasil|ne)\s+(?:yazilir|denir|soylenir)|ingilizceye\s+cevir)\s*$/,"$1").trim();
  q=q.replace(/[.!?]+$/,"").trim();
- const m=q.match(/^(.+?)\\s+(?:nin|nun|nin|nin|in|un|un|un)\\s+uzerinde\\s+(.+?)\\s+var$/);
+ const m=q.match(/^(.+?)(?:nin|nun|nın|nün|in|ın|un|ün)\s+uzerinde\s+(.+?)\s+var$/);
  if(!m)return null;
  const place=nounPhraseTR(m[1]),item=nounPhraseTR(m[2]);
  if(!place||!item)return null;
  const phrase=[item.plural?"some":"a",...item.adjectives,item.noun].join(" ");
  const en="There "+(item.plural?"are":"is")+" "+phrase+" on the "+place.noun+".";
- return "İngilizcesi: "+en+"\\nTürkçesi: "+q+".\\n\\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\\n• There is: Tekil bir şeyin varlığını bildirir. There are: Çoğul şeylerin varlığını bildirir.\\n• "+(item.adjectives.length?item.adjectives.join(", ")+" = sıfat; ":"")+item.noun+" = isim.\\n• on the "+place.noun+" = yer bildiren edat öbeği.\\n\\nNot: on, yüzeyle temas ederek üzerinde olmayı anlatır.\\n\\nAlıştırma: Masanın üzerinde mavi bir kalem var. cümlesini İngilizceye çevir.";
+ return "İngilizcesi: "+en+"\nTürkçesi: "+q+".\n\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\n• There is: Tekil bir şeyin varlığını bildirir. There are: Çoğul şeylerin varlığını bildirir.\n• "+(item.adjectives.length?item.adjectives.join(", ")+" = sıfat; ":"")+item.noun+" = isim.\n• on the "+place.noun+" = yer bildiren edat öbeği.\n\nNot: on, yüzeyle temas ederek üzerinde olmayı anlatır.\n\nAlıştırma: Masanın üzerinde mavi bir kalem var. cümlesini İngilizceye çevir.";
 }
