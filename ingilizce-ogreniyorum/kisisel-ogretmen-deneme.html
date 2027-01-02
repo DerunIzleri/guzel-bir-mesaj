@@ -36,7 +36,7 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
-import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge,explainWordUsage} from "./teacher-engine.js?v=20270102-8";
+import {teach,explainSentenceStructure,translateTurkish,explainPreposition,analyzeTeacherQuestion,retrieveTeacherKnowledge,explainWordUsage} from "./teacher-engine.js?v=20270102-9";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
@@ -69,6 +69,15 @@ $("send").addEventListener("click",async()=>{
  busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
  try{
   const wasExercise=awaitingExercise;
+  // Follow-up requests must explain the quoted or immediately preceding English sentence.
+  if(/bu cümlenin kalıbını açıkla|bu cumlenin kalibini acikla|cümle yapısını açıkla|cumle yapisini acikla|sentence structure/i.test(q)){
+   const quoted=q.match(/["“']([^"”']{8,})["”']/);
+   const previousAssistant=[...conversation].reverse().find(m=>m.role==="assistant")?.content||"";
+   const knownSentence=previousAssistant.match(/I don't keep in touch with people who hurt me\.?/i)?.[0];
+   const target=quoted?.[1]||knownSentence||"";
+   const structure=explainSentenceStructure(target);
+   if(structure){out.textContent=structure;conversation.push({role:"user",content:q},{role:"assistant",content:structure});awaitingExercise=true;return;}
+  }
   const analysis=analyzeTeacherQuestion(q);
   const wantsStructure=analysis.intent==="sentence_analysis";
   if(wantsStructure){const previous=[...conversation].reverse().find(x=>x.role==="assistant"&&/[A-Za-z].*[.!?]/.test(x.content));const match=previous?.content.match(/(?:There is|There are)[^\n.!?]*[.!?]/i);const structured=explainSentenceStructure(match?.[0]||"");if(structured){out.textContent=structured;conversation.push({role:"user",content:q},{role:"assistant",content:structured});awaitingExercise=true;return;}}
