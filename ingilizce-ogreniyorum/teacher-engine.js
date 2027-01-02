@@ -92,3 +92,56 @@ export function explainPreposition(term){
  const d=data[key];if(!d)return null;
  return key.toUpperCase()+"\nTemel anlamı: "+d[0]+"\n\nÖrnekler:\n• "+d[1]+"\n  "+d[2]+"\n• "+d[3]+"\n  "+d[4]+"\n\nKarıştırma: under = altında; on = yüzeyin üzerinde ve temas var; above = daha yukarıda, temas şart değil.\n\nMini alıştırma: “Kedi masanın altında.” cümlesini İngilizce yaz.";
 }
+
+
+// Bilingual question analysis: normalize each language without flattening grammar.
+const trFold=s=>String(s||"").toLocaleLowerCase("tr-TR").normalize("NFC")
+ .replace(/[’']/g,"'")
+ .replace(/[^\p{L}\p{N}'\s-]/gu," ")
+ .replace(/\s+/g," ").trim();
+const enFold=s=>String(s||"").toLowerCase()
+ .replace(/[’']/g,"'")
+ .replace(/[^\p{L}\p{N}'\s-]/gu," ")
+ .replace(/\s+/g," ").trim();
+
+export function analyzeTeacherQuestion(input){
+ const raw=String(input||"").trim();
+ const tr=trFold(raw), en=enFold(raw);
+ const trMarks=/[çğıöşüİı]/i.test(raw) ||
+  /\b(nedir|ne demek|nasıl|nasil|neden|niçin|icin|için|arasındaki|farkı|farki|çevir|cevir|açıkla|acikla|kullanılır|kullanilir|örnek|ornek|cümle|cumle|hata|düzelt|duzelt)\b/i.test(tr);
+ const enMarks=/\b(what|why|how|when|where|explain|meaning|use|usage|difference|between|translate|correct|mistake|examples?|sentence|grammar|compare)\b/i.test(en) ||
+  /\b(do|does|did|is|are|am|was|were|have|has|had|can|could|will|would)\b/i.test(en);
+ const language=trMarks&&enMarks?"mixed":trMarks?"tr":enMarks?"en":"unknown";
+ let intent="general";
+ if(/\b(çevir|cevir|translate|translation|ingilizceye|türkçeye|turkceye)\b/i.test(tr+" "+en))intent="translation";
+ else if(/\b(fark|arasındaki|arasindaki|karşılaştır|karsilastir|difference|between|compare|comparison)\b/i.test(tr+" "+en))intent="comparison";
+ else if(/\b(hata|yanlış|yanlis|düzelt|duzelt|correct|mistake|error)\b/i.test(tr+" "+en))intent="correction";
+ else if(/\b(cümle yapısı|cumle yapisi|sentence structure|analyse|analyze|parse)\b/i.test(tr+" "+en))intent="sentence_analysis";
+ else if(/\b(örnek|ornek|examples?|give me)\b/i.test(tr+" "+en))intent="examples";
+ else if(/\b(nasıl kullanılır|nasil kullanilir|kullanımı|kullanimi|how to use|usage|used)\b/i.test(tr+" "+en))intent="usage";
+ else if(/\b(ne demek|anlamı|anlami|meaning|what does .* mean)\b/i.test(tr+" "+en))intent="meaning";
+ else if(/\b(gramer|dil bilgisi|grammar|tense|zaman)\b/i.test(tr+" "+en))intent="grammar";
+ return {language,intent,normalized:language==="en"?en:language==="tr"?tr:tr+" | "+en,original:raw};
+}
+
+export function retrieveTeacherKnowledge(input){
+ const analysis=analyzeTeacherQuestion(input);
+ const query=analysis.normalized;
+ let best=null,bestScore=0;
+ for(const item of LESSONS){
+  let score=0;
+  for(const pattern of item.patterns){
+   const p=analysis.language==="en"?enFold(pattern):trFold(pattern);
+   if(!p)continue;
+   if(query.includes(p))score+=p.split(/\s+/).length>2?5:3;
+  }
+  const topic=analysis.language==="en"?enFold(item.topic):trFold(item.topic);
+  if(topic&&query.includes(topic))score+=4;
+  if(score>bestScore){best=item;bestScore=score;}
+ }
+ if(!best)return {analysis,lesson:null,answer:null};
+ let answer=best.topic+"\n\nKural: "+best.rule+"\n\nÖrnekler:";
+ for(const [en,tr] of best.examples)answer+="\n• "+en+"\n  "+tr;
+ answer+="\n\nÖnemli fark: "+best.contrast;
+ return {analysis,lesson:best,answer};
+}
