@@ -30,14 +30,14 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <label for="level">İngilizce seviyen</label><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
 <label for="question">Sorun veya öğrenmek istediğin konu</label><textarea id="question" placeholder="Örnek: Have been ile had been arasındaki fark nedir?"></textarea>
 <div class="actions"><button id="send" disabled>Soruyu gönder</button></div>
-<p class="hint">Bilgi tabanı temel konularda yapılandırılmış örnekler sunar. Diğer sorularda yerel yapay zekâ destek olur; yanıtları gerektiğinde kontrol et.</p>
+<p class="hint">Türkçe cümlelerde önce kural tabanlı çeviri denenir. Tanınmayan ifadelerde yerel yapay zekâ yardımcı olur; doğrulanmamış cevapları kontrol et.</p>
 </section>
 <section class="panel"><strong>Öğrenme takibim</strong><p class="status" id="learningStats">Henüz alıştırma tamamlanmadı.</p><div class="actions"><button class="secondary" id="resetProgress">Öğrenme kayıtlarını sıfırla</button></div><p class="hint">Takip bilgileri yalnızca bu tarayıcıda saklanır; sunucuya gönderilmez.</p></section>
 <section class="panel"><strong>Sohbet</strong><div id="chat" class="chat"><div class="msg assistant">Merhaba! Önce ücretsiz yerel modeli yükle. Sonra bana Türkçe veya İngilizce soru sorabilirsin.</div></div></section>
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
-import {teach,explainSentenceStructure} from "./teacher-engine.js";
+import {teach,explainSentenceStructure,translateTurkish} from "./teacher-engine.js";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
@@ -72,6 +72,8 @@ $("send").addEventListener("click",async()=>{
   const wasExercise=awaitingExercise;
   const wantsStructure=/cümle(nin)? yapısını açıkla|cümle yapısı(nı)? açıkla|sentence structure/i.test(q);
   if(wantsStructure){const previous=[...conversation].reverse().find(x=>x.role==="assistant"&&/[A-Za-z].*[.!?]/.test(x.content));const match=previous?.content.match(/(?:There is|There are)[^\n.!?]*[.!?]/i);const structured=explainSentenceStructure(match?.[0]||"");if(structured){out.textContent=structured;conversation.push({role:"user",content:q},{role:"assistant",content:structured});awaitingExercise=true;return;}}
+  const translation=translateTurkish(q);
+  if(translation){out.textContent=translation;conversation.push({role:"user",content:q},{role:"assistant",content:translation});awaitingExercise=true;return;}
   const known=trustedLesson(q);
   if(known){out.textContent=known;conversation.push({role:"user",content:q},{role:"assistant",content:known});awaitingExercise=true;return;}
   const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını belirle. Asla birim veri veya yapmış gibi anlamsız dolgu açıklamalar yazma. Her kelimenin cümledeki dilbilgisel görevini doğru adlandır; emin değilsen uydurma. Cümle çözümlemesinde özne, yüklem, nesne, sıfat, isim, belirleyici ve edat öbeği ayrımını doğru yap. Önce doğru İngilizce karşılığı veya doğrudan cevabı ver; sonra Türkçe açıkla. Örnekleri çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Soru belirsizse açıklama iste. Tek bir kısa alıştırma ver. Öğrenci önceki alıştırmaya cevap verdiyse DOĞRU veya HENÜZ DEĞİL diye net değerlendir; doğru cümleyi ve hatanın nedenini açıkla, sonra yeni bir soru sor. İngilizce karşılığı atlama."};
