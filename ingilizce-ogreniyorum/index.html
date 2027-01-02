@@ -2071,61 +2071,75 @@ function translate(raw,direction){
  return {result:null,note:'Bu ifade için doğrulanmış tam cümle çevirisi çevrimdışı içerikte yok. Kelime kelime çeviri yapıp yanlış bir İngilizce cümle üretmek yerine cümleyi parçalara ayırarak çalışabiliriz.'};
 }
 
-// Kelime yapısı: yalnızca doğrulanmış/öğretilebilir çözümlemeler gösterilir.
-// Bir kelimenin farklı cümlelerde farklı görev alabileceği özellikle belirtilir.
-const wordStructure = {
- swim:{
-  root:'swim',rootMeaning:'yüzmek',part:'fiil (verb)',level:'A1',
-  forms:[['swim','V1 · yalın hâl'],['swims','V1 + -s · he/she/it'],['swimming','-ing · isim-fiil veya devam eden eylem'],['swam','V2 · geçmiş zaman'],['swum','V3 · past participle'],['swimmer','swim + -er · yüzücü']],
-  note:'Swim düzensiz fiildir: swim – swam – swum. “Swimming” tek başına isim-fiil olabilir; “I am swimming” cümlesinde ise Present Continuous yapısının parçasıdır.',
-  examples:['I swim every morning. → Her sabah yüzerim.','She is swimming now. → Şu anda yüzüyor.','He swam yesterday. → Dün yüzdü.','I have swum here before. → Daha önce burada yüzdüm.']
- },
- swimming:{
-  root:'swim',rootMeaning:'yüzmek',part:'-ing biçimi',level:'A1',
-  forms:[['swim','fiilin yalın hâli (V1)'],['swimming','swim + -ing'],['swimmer','swim + -er · yüzücü'],['swam','V2 · geçmiş zaman'],['swum','V3 · past participle']],
-  note:'“Swimming” bağlama göre “yüzme” (Swimming is fun), “yüzüyor” yapısının parçası (She is swimming) veya bir isimden önce gelen niteleyici olabilir (swimming pool).',
-  examples:['Swimming is good exercise. → Yüzmek iyi bir egzersizdir.','She is swimming. → O yüzüyor.','A swimming pool → Bir yüzme havuzu.']
- },
- swimmer:{
-  root:'swim',rootMeaning:'yüzmek',part:'isim (noun)',level:'A2',
-  forms:[['swim','kök fiil · yüzmek'],['swimmer','swim + -er · yüzücü'],['swimming','swim + -ing · yüzme']],
-  note:'-er eki bazı fiillere “o işi yapan kişi” anlamında isim türetir: teach → teacher, work → worker, swim → swimmer.',
-  examples:['The swimmer is fast. → Yüzücü hızlıdır.']
+// Genel çift dilli çözümleme: sözlük, çekim ve cümle ipuçlarını birlikte kullanır.
+function teacherEntry(word){
+ const w=String(word||'').toLocaleLowerCase('en-US').replace(/^[^a-z']+|[^a-z']+$/g,'');
+ return (window.BilingualDictionary||[]).find(e=>e.word.toLocaleLowerCase('en-US')===w)||null;
+}
+function resolveEnglishForm(word){
+ const w=String(word||'').toLocaleLowerCase('en-US').replace(/^[^a-z']+|[^a-z']+$/g,'');
+ const direct=teacherEntry(w);if(direct)return {entry:direct,rule:'Sözlükte kayıtlı biçim.'};
+ const irregular={am:'be',is:'be',are:'be',was:'be',were:'be',been:'be',being:'be',has:'have',had:'have',does:'do',did:'do',done:'do',went:'go',gone:'go',saw:'see',seen:'see',wrote:'write',written:'write',ate:'eat',eaten:'eat',took:'take',taken:'take',made:'make',got:'get',gave:'give',given:'give',came:'come',ran:'run',bought:'buy',brought:'bring',thought:'think',spoke:'speak',spoken:'speak',drank:'drink',drunk:'drink',swam:'swim',swum:'swim'};
+ if(irregular[w]){const e=teacherEntry(irregular[w]);if(e)return {entry:e,rule:'Düzensiz biçim: '+w+' → '+irregular[w]+'.'};}
+ const c=[];
+ if(w.endsWith('ies')&&w.length>3)c.push(w.slice(0,-3)+'y');
+ if(w.endsWith('ing')&&w.length>5){const b=w.slice(0,-3);c.push(b,b+'e');if(b.length>2&&b.at(-1)===b.at(-2))c.push(b.slice(0,-1));}
+ if(w.endsWith('ied')&&w.length>4)c.push(w.slice(0,-3)+'y');
+ if(w.endsWith('ed')&&w.length>3){const b=w.slice(0,-2);c.push(b,b+'e');if(b.length>2&&b.at(-1)===b.at(-2))c.push(b.slice(0,-1));}
+ if(w.endsWith('es')&&w.length>3)c.push(w.slice(0,-2),w.slice(0,-1));
+ if(w.endsWith('s')&&w.length>2)c.push(w.slice(0,-1));
+ for(const base of [...new Set(c)]){const e=teacherEntry(base);if(e)return {entry:e,rule:'Olası çekimli biçim: '+base+' → '+w+'.'};}
+ return null;
+}
+function turkishSuffixAnalysis(word){
+ const w=String(word||'').toLocaleLowerCase('tr-TR').replace(/[^a-zçğıöşüâîû]/gi,'');
+ const suffixes=['lerimizden','larımızdan','lerimiz','larımız','lerinden','larından','leriniz','larınız','lerden','lardan','lerin','ların','leri','ları','imiz','ımız','umuz','ümüz','siniz','sınız','sunuz','sünüz','den','dan','ten','tan','nin','nın','nun','nün','lik','lık','luk','lük','ci','cı','cu','cü','siz','sız','suz','süz','li','lı','lu','lü','ler','lar','im','ım','um','üm','in','ın','un','ün','e','a','i','ı','u','ü'];
+ for(const x of suffixes)if(w.length>x.length+2&&w.endsWith(x))return {root:w.slice(0,-x.length),suffix:x};
+ return null;
+}
+function languageAnalysisHtml(raw,direction){
+ const text=norm(raw),isEnglish=direction==='en-tr'||/^[A-Za-z0-9\s.,!?'"()-]+$/.test(text);
+ const tokens=text.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[A-Za-zÇĞİÖŞÜçğıöşü]+/g)||[];
+ let out='<div class="card"><h3>Dil ve kelime yapısı analizi</h3>';
+ if(tokens.length===1&&isEnglish){
+  const r=resolveEnglishForm(tokens[0]),e=r&&r.entry;
+  if(e){
+   out+='<p><b>Kelime:</b> '+escapeTeacher(tokens[0])+' · <b>Temel biçim:</b> '+escapeTeacher(e.word)+'</p><p><b>Tür:</b> '+escapeTeacher(e.partOfSpeech)+' · <b>Seviye:</b> '+escapeTeacher(e.level)+'</p><p><b>Anlam:</b> '+escapeTeacher((e.meanings||[]).join('; '))+'</p><p><b>Biçim bilgisi:</b> '+escapeTeacher(r.rule)+'</p>';
+   if(e.usage)out+='<p><b>Kullanım:</b> '+escapeTeacher(e.usage)+'</p>';
+   if(e.exampleEn)out+='<p><i>'+escapeTeacher(e.exampleEn)+'</i><br>'+escapeTeacher(e.exampleTr||'')+'</p>';
+   const family=(window.BilingualDictionaryFamilies||[]).find(f=>f.members.some(m=>m.toLowerCase()===e.word.toLowerCase()));
+   if(family)out+='<p><b>Kelime ailesi:</b> '+escapeTeacher(family.members.join(' · '))+'<br>'+escapeTeacher(family.note)+'</p>';
+  }else out+='<p>Bu kelime doğrulanmış İngilizce sözlükte bulunamadı. Kök/ek ayrımı için yeterli veri olmadan kesin çözümleme yapmayacağım.</p>';
+ }else if(tokens.length===1){
+  const tr=turkishSuffixAnalysis(tokens[0]);
+  out+='<p><b>Türkçe biçim incelemesi:</b> '+(tr?escapeTeacher(tr.root+' + '+tr.suffix)+' (olası ek ayrımı; bağlamla doğrulanmalı).':'Güvenilir kök/ek ayrımı yapılamadı.')+'</p>';
+ }else{
+  const found=tokens.map(w=>({w,r:resolveEnglishForm(w)})).filter(x=>x.r);
+  out+='<p><b>Tanımlanabilen kelimeler:</b> '+(found.length?found.map(x=>escapeTeacher(x.w)+' → '+escapeTeacher((x.r.entry.meanings||[]).join('/'))+' ('+escapeTeacher(x.r.entry.partOfSpeech)+')').join('; '):'Doğrulanmış sözlük eşleşmesi bulunamadı.')+'</p>';
+  if(isEnglish){
+   const low=' '+text.toLowerCase()+' ',notes=[];
+   if(/\b(am|is|are|was|were)\s+\w+ing\b/.test(low))notes.push('be + fiil-ing: continuous (devam eden eylem) yapısı.');
+   if(/\b(has|have|had)\s+\w+(ed|en|wn|ne|te|ght)\b/.test(low))notes.push('have/has/had + V3: perfect yapı olasılığı.');
+   if(/\b(did|does|do)\s+(not\s+)?\w+\b/.test(low))notes.push('do/does/did yardımcı fiilinden sonra ana fiil yalın biçimde kullanılır.');
+   if(/\b(he|she|it)\s+\w+\b/.test(low)&&!/\b(is|was|has|does|can|will|must|should)\b/.test(low))notes.push('He/She/It öznesinde Simple Present ana fiili genellikle -s/-es alır.');
+   if(/\b(a|an)\s+\w+/.test(low))notes.push('a/an seçimi sonraki kelimenin ilk sesine bağlıdır.');
+   if(!notes.length)notes.push('İngilizcede temel cümle sırası çoğunlukla özne + fiil + nesnedir; kesin görev çözümlemesi bağlam gerektirir.');
+   out+='<p><b>İngilizce dilbilgisi ipuçları:</b></p><ul>'+notes.map(n=>'<li>'+escapeTeacher(n)+'</li>').join('')+'</ul>';
+  }else{
+   const parts=tokens.map(t=>turkishSuffixAnalysis(t)).filter(Boolean);
+   out+='<p><b>Türkçe biçim ipuçları:</b> '+(parts.length?parts.map(x=>escapeTeacher(x.root+' + '+x.suffix)).join('; '):'Ek ayrımı için yeterli güvenilir veri bulunamadı.')+'</p>';
+   out+='<p>Türkçede ekler çoğul, iyelik, hâl, zaman ve kişi gibi görevler taşıyabilir. İşlevleri cümledeki görevlerine göre belirlenir.</p>';
+  }
+  out+='<p><b>İki dilin cümle düzeni:</b> İngilizcede temel sıra genellikle Özne–Fiil–Nesne (SVO), Türkçede Özne–Nesne–Fiil (SOV) biçimindedir. Bu genel eğilimdir; istisnalar ve vurgu yapıları vardır.</p>';
  }
-};
-function wordStructureHtml(raw){
- const key=norm(raw).toLocaleLowerCase('en-US').replace(/[.!?]+$/,'');
- const item=wordStructure[key];
- if(item){
-  return '<div class="card"><h3>Kelime yapısı ve kelime ailesi</h3><p><b>Kök:</b> '+escapeTeacher(item.root)+' — '+escapeTeacher(item.rootMeaning)+'</p><p><b>Tür / görev:</b> '+escapeTeacher(item.part)+' · '+item.level+'</p><div class="tablewrap"><table><thead><tr><th>Biçim</th><th>Yapı / görev</th></tr></thead><tbody>'+item.forms.map(x=>'<tr><td><b>'+escapeTeacher(x[0])+'</b></td><td>'+escapeTeacher(x[1])+'</td></tr>').join('')+'</tbody></table></div><p>'+escapeTeacher(item.note)+'</p><b>Örnekler</b><ul>'+item.examples.map(x=>'<li>'+escapeTeacher(x)+'</li>').join('')+'</ul></div>';
- }
- return '';
+ out+='<p class="small muted">Çevrimdışı çözümleyici doğrulanmış sözlük kayıtlarını ve sınırlı dilbilgisi kurallarını kullanır. Emin olmadığı anlamı veya kökü kesinmiş gibi sunmaz.</p></div>';
+ return out;
 }
 function bilingualGrammarFoundation(){
  return '<div class="card"><h3>Türkçe ve İngilizce yapıyı birlikte düşün</h3><p><b>Türkçe:</b> Eklemeli bir dildir. Kökün sonuna çekim ve yapım ekleri gelebilir: <i>kitap-lar-ımız-dan</i> = kitap + çoğul + iyelik + ayrılma hâli.</p><p><b>İngilizce:</b> Anlam ve dilbilgisi; kelime sırası, yardımcı fiiller, edatlar ve sınırlı sayıdaki eklerle kurulur: <i>book → books</i>, <i>work → worked</i>, <i>teach → teacher</i>.</p><p><b>Cümle sırası:</b> Türkçede temel sıra çoğunlukla özne–tümleç–fiil (SOV), İngilizcede özne–fiil–nesne (SVO) biçimindedir: “Ben kitabı okuyorum.” → “I am reading the book.”</p><p class="small muted">Not: Bunlar temel karşılaştırma örnekleridir. Her kelimenin kök/ek ayrımı ve her cümlenin yapısı bağlama göre ayrıca incelenmelidir; sistem emin olmadığı çözümlemeyi kesinmiş gibi sunmamalıdır.</p></div>';
 }
 
-function explainSwimUsage(raw){
- const t=norm(raw).toLocaleLowerCase('tr-TR');
- if(!(/\bswim\b/.test(t)||t.includes('yüzme'))||!/(kaç|how many|örnek|example|kullanıl|usage|anlam)/i.test(t))return null;
- return '<p><b>Önce önemli bir düzeltme:</b> “Swim” kelimesinin tam olarak 17 kullanım yeri yoktur. Bir kelimenin kullanım sayısı sabit değildir; cümleye ve bağlama göre farklı görev ve anlamlarda kullanılabilir.</p>'+
- '<div class="card"><h3>Swim kelimesinin temel kullanımları</h3>'+
- '<p><b>1. Fiil – yüzmek</b><br><i>I swim every morning.</i> → Her sabah yüzerim.</p>'+
- '<p><b>2. Hareket etmek / yüzerek geçmek</b><br><i>We swam across the river.</i> → Nehri yüzerek geçtik.</p>'+
- '<p><b>3. İsim-fiil – yüzme</b><br><i>Swimming is good exercise.</i> → Yüzmek iyi bir egzersizdir.</p>'+
- '<p><b>4. Başka bir ismi niteleyen -ing biçimi</b><br><i>Swimming pool</i> → Yüzme havuzu. Burada “swimming” havuzun ne amaçla kullanıldığını belirtir.</p>'+
- '<p><b>5. Mecaz ve deyimsel kullanım</b><br><i>My head is swimming.</i> → Başım dönüyor / kafam karıştı.<br><i>He is swimming in money.</i> → Paraya boğulmuş durumda.<br><i>Swim against the tide.</i> → Akıntıya karşı yüzmek; genel eğilime karşı çıkmak.</p>'+
- '</div><div class="card"><h3>Kelime ailesi ve fiil çekimi</h3>'+
- '<p><b>swim – swam – swum</b> = yüzmek – yüzdü – yüzmüş/yüzmüş olmak</p>'+
- '<p><b>swimming</b> = yüzme / yüzüyor (cümle yapısına göre)</p>'+
- '<p><b>swimmer</b> = yüzücü · <b>swimwear</b> = mayo/yüzme kıyafeti</p>'+
- '<p><b>Örnek:</b> She has swum here before. → Daha önce burada yüzdü.</p></div>'+
- '<p><b>Dilbilgisi notu:</b> “Swim” düzensiz fiildir. Simple Present’ta he/she/it ile “swims”; Past Simple’da “swam”; Perfect yapılarda “swum” kullanılır.</p>'+
- '<p class="small muted">Yani 17 ayrı sabit anlam ezberlemek yerine kelimenin türünü, çekimini ve bağlam içindeki görevini öğrenmeliyiz.</p>';
-}
 function explain(raw){
- const swimAnswer=explainSwimUsage(raw);
- if(swimAnswer)return swimAnswer;
  const chosen=mode.value==='auto'?detectDirection(raw):mode.value;
  const topic=matchTopic(raw),translated=translate(raw,chosen);
  let out='<p><b>Çalışma yönü:</b> '+(chosen==='tr-en'?'Türkçe → İngilizce':'İngilizce → Türkçe')+'</p>';
@@ -2135,11 +2149,7 @@ function explain(raw){
  if(topic){
   out+='<div class="card"><h3>'+topic.name+' · '+topic.level+'</h3><p>'+topic.explain+'</p><p><b>Yapı:</b> '+topic.forms+'</p><p><b>Örnekler:</b></p><ul>'+topic.examples.map(x=>'<li>'+escapeTeacher(x)+'</li>').join('')+'</ul><p><b>Sık yapılan hata:</b> '+topic.mistake+'</p></div>';
  }else{
-  const key=norm(raw).toLowerCase(),entry=dictionary[key];
-  const structure=wordStructureHtml(raw);
-  if(structure)out+=structure;
-  else if(entry)out+='<p><b>Kelime notu:</b> '+escapeTeacher(raw)+' kelimesi '+escapeTeacher(entry[0])+' anlamına gelebilir. Kelimenin isim/fiil/sıfat görevi, aldığı ekler ve cümledeki yeri anlamı değiştirebilir.</p>';
-  else out+='<p><b>Dilbilgisi notu:</b> Cümle çevirisinde yalnızca kelime anlamı değil; özne, fiil zamanı, yardımcı fiil, edat, kelime sırası ve kelimelerin aldığı ekler birlikte değerlendirilmelidir.</p>';
+  out+=languageAnalysisHtml(raw,chosen);
   out+=bilingualGrammarFoundation();
  }
  out+='<p><b>Seviyene uygun çalışma:</b> '+levelAdvice(level)+'</p>';
