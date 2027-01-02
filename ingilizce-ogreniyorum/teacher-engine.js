@@ -78,3 +78,17 @@ export function translateTurkish(question){
  const en="There "+(item.plural?"are":"is")+" "+phrase+" on the "+place.noun+".";
  return "İngilizcesi: "+en+"\nTürkçesi: "+q+".\n\nCümle yapısı: There is/are + isim öbeği + yer bildiren edat öbeği.\n• There is: Tekil bir şeyin varlığını bildirir. There are: Çoğul şeylerin varlığını bildirir.\n• "+(item.adjectives.length?item.adjectives.join(", ")+" = sıfat; ":"")+item.noun+" = isim.\n• on the "+place.noun+" = yer bildiren edat öbeği.\n\nNot: on, yüzeyle temas ederek üzerinde olmayı anlatır.\n\nAlıştırma: Masanın üzerinde mavi bir kalem var. cümlesini İngilizceye çevir.";
 }
+
+
+export function explainPreposition(term){
+ const key=String(term||"").trim().toLowerCase().replace(/[?.!]+$/,"");
+ const data={
+  under:["altında; bir şeyin daha aşağısında veya altında konumlanmayı anlatır.","The cat is under the table.","Kedi masanın altında.","The shoes are under the bed.","Ayakkabılar yatağın altında."],
+  on:["üzerinde; bir yüzeye temas ederek konumlanmayı anlatır.","The book is on the table.","Kitap masanın üzerinde.","The picture is on the wall.","Resim duvarda."],
+  in:["içinde; kapalı veya sınırları olan bir alanın içini anlatır.","The keys are in the bag.","Anahtarlar çantanın içinde.","She is in the room.","O odada."],
+  above:["daha yukarısında; genellikle temas olmadan üst konumu anlatır.","The clock is above the door.","Saat kapının yukarısında.","The plane is above the clouds.","Uçak bulutların üzerinde."],
+  over:["üstünde/üzerinden; konuma, örtmeye veya hareketin üzerinden geçmesine göre anlam kazanır.","A lamp hangs over the table.","Masanın üzerinde bir lamba asılı.","The plane flew over the city.","Uçak şehrin üzerinden uçtu."]
+ };
+ const d=data[key];if(!d)return null;
+ return key.toUpperCase()+"\nTemel anlamı: "+d[0]+"\n\nÖrnekler:\n• "+d[1]+"\n  "+d[2]+"\n• "+d[3]+"\n  "+d[4]+"\n\nKarıştırma: under = altında; on = yüzeyin üzerinde ve temas var; above = daha yukarıda, temas şart değil.\n\nMini alıştırma: “Kedi masanın altında.” cümlesini İngilizce yaz.";
+}
