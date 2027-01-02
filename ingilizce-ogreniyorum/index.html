@@ -820,7 +820,52 @@ function openLesson(x){
   'Çoğul isimler':{q:'Two ___ (book).',opts:['book','books','bookes'],answer:1,why:'“Book” düzenli bir isimdir; çoğul yapmak için sonuna -s eklenir: “books”.'},
   'Olumsuz cümle':{q:'He ___ not work here.',opts:['do','does','is'],answer:1,why:'Geniş zamanda he / she / it ile olumsuzluk için “does not” kullanılır. Ana fiil yalın hâlde kalır: “does not work”.'}
  };
- const item=questionBank[x[1]]||{q:'“'+x[2]+'” kalıbını doğru tamamlayan seçeneği belirle:',opts:['Do','Does','Are'],answer:0,why:'Bu alıştırma temel soru kalıbını hatırlatır. “You” öznesiyle geniş zamanda “Do” kullanılır.'};
+ const assessmentPools={
+ 'Present simple':[
+  ['She ___ English every day.',['study','studies','studying'],1,'She üçüncü tekil şahıs olduğu için fiil -s alır.'],
+  ['They ___ football on Sundays.',['plays','play','playing'],1,'They ile fiilin yalın hâli kullanılır.'],
+  ['My brother ___ to work by bus.',['go','goes','going'],1,'He / she / it ile go → goes olur.'],
+  ['I ___ coffee in the morning.',['drinks','drink','drinking'],1,'I öznesiyle fiile -s eklenmez.'],
+  ['The shop ___ at nine.',['open','opens','opening'],1,'The shop tekil üçüncü şahıs kabul edilir: opens.']],
+ 'To be: am / is / are':[
+  ['I ___ ready.',['am','is','are'],0,'I ile am kullanılır.'],
+  ['My parents ___ at home.',['am','is','are'],2,'Parents çoğuldur; are kullanılır.'],
+  ['The weather ___ cold today.',['am','is','are'],1,'The weather tekil öznedir; is kullanılır.'],
+  ['You ___ very kind.',['am','is','are'],2,'You öznesiyle are kullanılır.'],
+  ['We ___ students.',['am','is','are'],2,'We çoğul birinci şahıstır; are kullanılır.']],
+ 'There is / There are':[
+  ['There ___ a cat in the garden.',['is','are','am'],0,'A cat tekildir; there is kullanılır.'],
+  ['There ___ three chairs here.',['is','are','be'],1,'Three chairs çoğuldur; there are kullanılır.'],
+  ['___ there any milk?',['Is','Are','Am'],0,'Milk sayılamayan tekil isim gibi kullanılır: Is there.'],
+  ['There ___ two windows in my room.',['is','are','was'],1,'Two windows çoğuldur; are gerekir.'],
+  ['There ___ an apple on the table.',['are','is','am'],1,'An apple tekildir; there is kullanılır.']],
+ 'Cümle sırası':[
+  ['Choose the correct sentence:',['I books read.','I read books.','Books I read.'],1,'Temel olumlu sıra Subject + Verb + Object şeklindedir.'],
+  ['Choose the correct sentence:',['She likes music.','Likes she music.','Music likes she.'],0,'Özne fiilden önce, nesne fiilden sonra gelir.'],
+  ['Choose the correct sentence:',['They football play.','Play football they.','They play football.'],2,'Doğru sıra They (özne) + play (fiil) + football (nesne).'],
+  ['Choose the correct sentence:',['We live in Adana.','Live we Adana in.','In Adana we live?'],0,'Özne + fiil + yer tamlayıcısı sırası kullanılır.'],
+  ['Choose the correct sentence:',['He a car drives.','He drives a car.','A car he drives.'],1,'He + drives + a car doğru temel cümle sırasıdır.']],
+ 'Articles: a / an / the':[
+  ['I eat ___ apple.',['a','an','the'],1,'Apple sesli sesle başlar; belirsiz tekil isimden önce an gelir.'],
+  ['She is ___ teacher.',['a','an','the'],0,'Teacher sessiz sesle başlar; a kullanılır.'],
+  ['Please close ___ door.',['a','an','the'],2,'Konuşanların hangi kapıdan söz ettiğini bildiği durumda the kullanılır.'],
+  ['He has ___ orange.',['a','an','the'],1,'Orange sesli sesle başlar; an kullanılır.'],
+  ['I saw ___ dog. ___ dog was friendly.',['a / The','an / A','the / A'],0,'İlk söz edişte a, aynı köpeğe ikinci kez değinirken the kullanılır.']],
+ 'Çoğul isimler':[
+  ['Two ___ (book).',['book','books','bookes'],1,'Düzenli book ismi çoğulda books olur.'],
+  ['Three ___ (box).',['boxs','boxes','box'],1,'-x ile biten isimlere çoğulda -es eklenir.'],
+  ['One child, two ___.',['childs','children','childes'],1,'Child düzensiz çoğuldur: children.'],
+  ['One city, two ___.',['citys','cities','cityes'],1,'Sessiz harf + y ile biten isimlerde y → ies olur.'],
+  ['One person, two ___.',['persons','people','peoples'],1,'People, person kelimesinin yaygın düzensiz çoğuludur.']],
+ 'Olumsuz cümle':[
+  ['He ___ not work here.',['do','does','is'],1,'He ile geniş zamanda does not + yalın fiil kullanılır.'],
+  ['They ___ like tea.',['does not','do not','is not'],1,'They ile do not kullanılır.'],
+  ['She does not ___ meat.',['eats','eat','eating'],1,'Does not sonrasında ana fiil yalın hâlde olur.'],
+  ['I ___ not tired.',['am','do','does'],0,'Be fiiliyle olumsuzluk: I am not.'],
+  ['We did not ___ yesterday.',['worked','work','working'],1,'Did not sonrasında fiilin yalın hâli kullanılır.']]
+ };
+ const item=questionBank[x[1]];
+ const assessment=assessmentPools[x[1]]||null;
  let panel=document.getElementById('grammarLessonDetail');
  if(!panel){panel=document.createElement('section');panel.id='grammarLessonDetail';}
  panel.className='grammar-lesson';
@@ -892,29 +937,51 @@ function openLesson(x){
  exSection.append(examples);
  const tip=make('div','grammar-teacher-tip');tip.append(make('strong','','Öğretmeninden ipucu · Teacher tip'),make('p','',g.tip),make('p','grammar-english-note',lessonEnglish[x[1]]||'Check the subject, verb form and sentence meaning before choosing your answer.'));
  const practice=make('div','grammar-practice');practice.append(make('h4','','Şimdi sıra sende'));
- const progress=make('div','grammar-practice-progress','ADIM 1 · CEVABINI SEÇ');
- const q=make('p','grammar-question',item.q),choices=make('div','grammar-choices'),feedback=make('div','grammar-feedback');
+ const progress=make('div','grammar-practice-progress');
+ const q=make('p','grammar-question'),choices=make('div','grammar-choices'),feedback=make('div','grammar-feedback');
  feedback.setAttribute('aria-live','polite');
- let attempts=0,completed=false;
- item.opts.forEach((value,index)=>{
-  const btn=make('button','grammar-choice',value);btn.type='button';
-  btn.addEventListener('click',()=>{
-   if(completed)return;
-   attempts++;
-   if(index===item.answer){
-    completed=true;feedback.className='grammar-feedback correct';
-    feedback.textContent='✓ Harika, doğru cevap! '+item.why+' Konuyu öğrendin; bir sonraki derse geçebilirsin.';
-    progress.textContent='TAMAMLANDI · '+attempts+'. DENEME';
-    choices.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add('is-correct');});
-   }else{
-    feedback.className='grammar-feedback incorrect';
-    feedback.textContent='Henüz değil. İpucu: '+g.tip+' Bir de özneye bak: “'+item.q.replace('___','…')+'” cümlesinde hangi özne var? Tekrar dene.';
-    progress.textContent='TEKRAR DENE · '+attempts+'. DENEME';
-    btn.disabled=true;btn.classList.add('is-mistake');
-   }
-  });
-  choices.append(btn);
- });
+ const masteryKey='derun-grammar-mastery-v1';
+ let mastery={};try{mastery=JSON.parse(localStorage.getItem(masteryKey)||'{}')||{}}catch(e){mastery={}}
+ const previous=mastery[x[1]]||{attempts:0,correct:0,mastered:false};
+ let questionIndex=0,correctCount=0,answered=false,round=[];
+ if(assessment){
+  round=assessment.map((v,i)=>({v,i})).sort(()=>Math.random()-.5);
+  const renderQuestion=()=>{
+   answered=false;const current=round[questionIndex],v=current.v;
+   progress.textContent='SORU '+(questionIndex+1)+' / '+round.length+' · DOĞRU '+correctCount;
+   q.textContent=v[0];choices.replaceChildren();feedback.className='grammar-feedback';feedback.textContent='';
+   v[1].forEach((option,index)=>{
+    const btn=make('button','grammar-choice',option);btn.type='button';
+    btn.addEventListener('click',()=>{
+     if(answered)return;
+     if(index===v[2]){
+      answered=true;correctCount++;feedback.className='grammar-feedback correct';feedback.textContent='✓ Doğru. '+v[3];
+      choices.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add('is-correct')});
+      const next=make('button','grammar-choice grammar-next',questionIndex===round.length-1?'Sonucu gör':'Sonraki soru');next.type='button';
+      next.addEventListener('click',()=>{
+       questionIndex++;
+       if(questionIndex<round.length){renderQuestion();return;}
+       const passed=correctCount>=4,record={attempts:(previous.attempts||0)+1,correct:correctCount,lastScore:correctCount/round.length,mastered:!!previous.mastered||passed,lastReviewed:Date.now()};
+       mastery[x[1]]=record;try{localStorage.setItem(masteryKey,JSON.stringify(mastery))}catch(e){}
+       progress.textContent=passed?'KONU BAŞARILI · '+correctCount+'/5':'TEKRAR GEREKLİ · '+correctCount+'/5';
+       feedback.className='grammar-feedback '+(passed?'correct':'incorrect');
+       feedback.textContent=passed?'Tebrikler! Bu denemede en az 4/5 yaptın. Konu başarıyla tamamlandı. Daha kalıcı öğrenme için ileride tekrar et.':'Bu turda '+correctCount+'/5 doğru yaptın. Konu henüz tamamlanmadı. Açıklamaları tekrar inceleyip yeni turda yeniden dene.';
+       choices.replaceChildren();const retry=make('button','grammar-choice grammar-next', 'Yeni soru turu');retry.type='button';retry.addEventListener('click',()=>openLesson(x));choices.append(retry);
+      });choices.append(next);
+     }else{
+      feedback.className='grammar-feedback incorrect';feedback.textContent='Henüz değil. '+v[3]+' Doğru seçeneği bulmak için tekrar düşün.';
+      btn.disabled=true;btn.classList.add('is-mistake');
+     }
+    });choices.append(btn);
+   });
+  };
+  renderQuestion();
+ }else{
+  progress.textContent='KONUYA ÖZEL SINAV HAZIRLANIYOR';
+  q.textContent='Bu konu için yeterli sayıda doğrulanmış alıştırma henüz hazır değil.';
+  feedback.className='grammar-feedback';feedback.textContent='Bu nedenle konu tamamlandı olarak işaretlenmeyecek. Önce konuya özel, farklı becerileri ölçen sorular eklenecek.';
+  choices.replaceChildren();
+ }
  practice.append(progress,q,choices,feedback);
  const viewBar=make('div','grammar-view-switch');
  viewBar.append(make('span','','Ders görünümü:'));
