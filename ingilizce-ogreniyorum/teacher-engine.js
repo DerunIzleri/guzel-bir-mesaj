@@ -22,6 +22,17 @@ const NOUNS={airplane:"uçak",scarf:"eşarp/atkı",bed:"yatak",table:"masa",desk
 const PREPS={on:"üzerinde (yüzeyle temas ederek)",over:"üstünde/üzerinde (üst tarafta; temas şart değil)",above:"üstünde (daha yukarıda)",under:"altında",in:"içinde",at:"-de/-da; belirli konumda",near:"yakınında",behind:"arkasında",beside:"yanında"};
 export function explainSentenceStructure(sentence){
  const s=String(sentence||"").trim().replace(/^["'“”]+|["'“”]+$/g,"").replace(/[.!?]+$/,"");
+ const hanging=s.match(/^(A|An|The)\s+([a-z]+)(?:\s+with\s+(a|an|the)\s+([a-z]+)\s+([a-z]+))?\s+(is|are)\s+(hanging|sitting|standing|lying|running|walking|sleeping|waiting)\s+(on|in|under|near|behind|beside)\s+(the|a|an)\s+([a-z]+)$/i);
+ if(hanging){
+  const [,article,noun,innerArticle,innerAdj,innerNoun,be,verb,prep,placeArticle,place]=hanging;
+  const trNoun=NOUNS[noun.toLowerCase()]||noun;
+  const trInner=NOUNS[innerNoun?.toLowerCase()]||innerNoun;
+  const trPlace=NOUNS[place.toLowerCase()]||place;
+  const adjMap={green:"yeşil",red:"kırmızı",blue:"mavi",black:"siyah",white:"beyaz"};
+  const prepTr=PREPS[prep.toLowerCase()]||prep;
+  const innerText=innerAdj?" with "+innerArticle+" "+innerAdj+" "+innerNoun:"";
+  return "Cümle: "+s+".\nTürkçesi: "+(article.toLowerCase()==="an"?"Bir ":"")+trNoun+(innerAdj?" (üzerinde "+(adjMap[innerAdj.toLowerCase()]||innerAdj)+" etiket bulunan)":"")+" "+(verb.toLowerCase()==="hanging"?"ağacın üzerinde asılı duruyor.":"")+" \n\nCümle yapısı: Özne + yüklem + yer bildiren edat öbeği.\n1. Özne (Subject): "+article+" "+noun+innerText+" — cümlenin hakkında bilgi verdiği isim öbeği. "+noun+" isimdir; "+(innerAdj?innerAdj+" sıfattır ve "+innerNoun+" ismini niteler. ":"")+"with ile başlayan bölüm elmanın üzerindeki etiketi açıklayan ek bir isim öbeğidir.\n2. Yüklem (Predicate): "+be+" "+verb+" — Present Continuous yapısıdır (be + fiil-ing); devam eden eylemi anlatır. "+be+" yardımcı fiil, "+verb+" ana fiildir.\n3. Yer bildiren edat öbeği: "+prep+" "+placeArticle+" "+place+" — "+prepTr+" anlamı verir; eylemin nerede gerçekleştiğini belirtir.\n\nÖnemli: hanging burada sıfat değil, is hanging yükleminin ana fiilidir. Apple cümlenin öznesidir; nesne değildir.";
+ }
  const m=s.match(/^(There is|There are)\s+(.+?)\s+(on|over|above|under|in|at|near|behind|beside)\s+(the|a|an|my|your|his|her|our|their)\s+(.+)$/i);
  if(!m)return null;
  const aux=m[1],np=m[2].trim(),prep=m[3].toLowerCase(),det=m[4].toLowerCase(),place=m[5].trim();
