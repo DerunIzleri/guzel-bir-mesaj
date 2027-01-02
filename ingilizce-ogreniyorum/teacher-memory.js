@@ -4,7 +4,7 @@
   const DB_NAME = "derun-english-teacher-memory";
   const STORE = "answers";
   const MAX_ITEMS = 300;
-  const normalize = value => String(value || "").trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ");
+  const normalize = value => String(value || "").trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ");
   let dbPromise;
   function openDB() {
     if (dbPromise) return dbPromise;
