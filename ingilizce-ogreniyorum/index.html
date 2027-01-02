@@ -1310,6 +1310,67 @@ function openLesson(x){
  ['The logs were incomplete. ___, the cause remained unclear.',['As a result','For example','Similarly'],0,'As a result, önceki durumun sonucunu bağlar.']]
  });
 
+
+ // A1 özgün ek soru havuzu: her konuya beş yeni, konuya özel soru.
+ Object.assign(assessmentPools,{
+ 'Present simple':[
+  ['Tom ___ TV after dinner.',['watch','watches','watching'],1,'Tom üçüncü tekil şahıstır. “Watch” fiili -es alır: “Tom watches TV.”'],
+  ['We ___ our homework in the evening.',['do','does','doing'],0,'We öznesiyle fiilin yalın hâli kullanılır: “We do”.'],
+  ['Anna ___ near the school.',['live','lives','living'],1,'Anna tekil üçüncü şahıstır; “live” fiili “lives” olur.'],
+  ['My friends ___ to music every day.',['listens','listen','listening'],1,'My friends çoğuldur; fiile -s eklenmez.'],
+  ['Water ___ at 100°C.',['boil','boils','boiling'],1,'Genel gerçeklerde geniş zaman kullanılır. “Water” tekil kabul edilir: “boils.”']
+ ],
+ 'To be: am / is / are':[
+  ['My sister ___ a doctor.',['am','is','are'],1,'“My sister” tekil üçüncü şahıstır; “is” kullanılır.'],
+  ['The children ___ in the garden.',['am','is','are'],2,'“The children” çoğuldur; “are” gerekir.'],
+  ['I ___ from Türkiye.',['am','is','are'],0,'“I” öznesiyle daima “am” kullanılır.'],
+  ['This book ___ very interesting.',['are','am','is'],2,'“This book” tekil öznedir; “is” kullanılır.'],
+  ['You and I ___ good friends.',['is','are','am'],1,'“You and I” çoğul anlam taşır; “are” kullanılır.']
+ ],
+ 'There is / There are':[
+  ['There ___ a computer on the desk.',['is','are','be'],0,'“A computer” tekildir; “there is” kullanılır.'],
+  ['There ___ five students in the class.',['is','are','am'],1,'“Five students” çoğuldur; “there are” gerekir.'],
+  ['___ there a bank near here?',['Are','Is','Am'],1,'“A bank” tekil olduğu için soru “Is there…?” olur.'],
+  ['There ___ any eggs in the fridge.',['isn’t','aren’t','am not'],1,'“Eggs” çoğuldur; olumsuz yapıda “there aren’t” kullanılır.'],
+  ['There ___ some water in the bottle.',['are','is','be'],1,'“Water” sayılamayan isimdir ve tekil fiil alır: “there is”.']
+ ],
+ 'Cümle sırası':[
+  ['Choose the correct sentence:',['She every day studies.','She studies every day.','Studies she every day.'],1,'Temel sıra özne + fiil + tamamlayıcıdır.'],
+  ['Choose the correct question:',['Where you live?','Where do you live?','Where does you live?'],1,'“You” ile geniş zaman sorusunda “do” yardımcı fiili kullanılır.'],
+  ['Choose the correct sentence:',['They are at school.','At school they are?','Are at school they.'],0,'Olumlu cümlede özne yardımcı fiilden önce gelir: They are…'],
+  ['Put the words in the correct order: “often / I / read”',['Often read I.','I often read.','Read often I.'],1,'Sıklık zarfı ana fiilden önce gelir: “I often read.”'],
+  ['Choose the correct negative sentence:',['He not likes tea.','He doesn’t like tea.','He doesn’t likes tea.'],1,'Doesn’t sonrasında ana fiil yalın hâlde kullanılır: “like”.']
+ ],
+ 'Articles: a / an / the':[
+  ['She is ___ engineer.',['a','an','the'],1,'“Engineer” sesli sesle başladığı için “an” kullanılır.'],
+  ['I saw ___ dog in the street.',['a','an','are'],0,'İlk kez söz edilen tekil sayılabilir isimden önce “a” gelir.'],
+  ['Please close ___ door.',['a','an','the'],2,'Hangi kapıdan söz edildiği belliyse “the” kullanılır.'],
+  ['He eats ___ orange every morning.',['a','an','the'],1,'“Orange” sesli sesle başladığı için “an” gelir.'],
+  ['She has ___ university degree.',['a','an','the'],0,'“University” /juː/ sesiyle, yani ünsüz sesle başlar; “a” kullanılır.']
+ ],
+ 'Çoğul isimler':[
+  ['One bus, two ___.',['buss','buses','bus'],1,'“Bus” -s, -sh, -ch, -x gibi seslerle bittiği için -es alır.'],
+  ['One baby, three ___.',['babys','babies','babyes'],1,'Ünsüz + y ile biten isimlerde y, -ies olur.'],
+  ['One child, two ___.',['childs','children','childes'],1,'“Child” düzensiz çoğuldur: “children”.'],
+  ['One box, four ___.',['boxs','boxes','boxies'],1,'“Box” kelimesinin çoğulu “boxes” olur.'],
+  ['One man, two ___.',['mans','men','manes'],1,'“Man” düzensiz çoğuldur: “men”.']
+ ],
+ 'Olumsuz cümle':[
+  ['I ___ like cold coffee.',['doesn’t','don’t','am not'],1,'I öznesiyle geniş zamanda “don’t” kullanılır.'],
+  ['She ___ play tennis.',['don’t','doesn’t','isn’t'],1,'She ile “doesn’t” kullanılır; ana fiil yalın kalır.'],
+  ['They ___ at home yesterday.',['wasn’t','weren’t','isn’t'],1,'They ile geçmiş zamanda “weren’t” kullanılır.'],
+  ['He is ___ tired.',['not','don’t','does'],0,'“To be” fiilinin olumsuzu “is not / isn’t” şeklindedir.'],
+  ['We ___ have a car.',['doesn’t','aren’t','don’t'],2,'We öznesiyle geniş zamanda “don’t have” kullanılır.']
+ ],
+ 'Kişi zamirleri':[
+  ['Sarah is my friend. ___ is very kind.',['He','She','They'],1,'Sarah kadın adı olarak kullanılmıştır; kişi zamiri “she” olur.'],
+  ['My brother and I are students. ___ study English.',['We','They','He'],0,'Konuşan kişi gruba dâhil olduğu için “we” kullanılır.'],
+  ['I can see Ali. I can see ___.',['he','him','his'],1,'Fiilden sonra nesne zamiri gerekir: “him”.'],
+  ['This is my dog. ___ is very small.',['It','They','We'],0,'Hayvan veya nesne için tekil zamir olarak “it” kullanılabilir.'],
+  ['These are my parents. I love ___.',['they','them','their'],1,'“Love” fiilinin nesnesi gerektiği için “them” kullanılır.']
+ ]
+ });
+
  const item=questionBank[x[1]];
  const assessment=assessmentPools[x[1]]||null;
  let panel=document.getElementById('grammarLessonDetail');
