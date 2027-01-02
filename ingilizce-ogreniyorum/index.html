@@ -2361,7 +2361,7 @@ function explain(raw){
   out+=bilingualGrammarFoundation();
  }
  out+='<p><b>Seviyene uygun çalışma:</b> '+levelAdvice(level)+'</p>';
- out+='<div class="card"><b>Şimdi öğretmen kontrolü:</b><p>'+(chosen==='tr-en'?'Bu Türkçe ifadeyi İngilizce bir cümlede kullan.':'Bu İngilizce ifadeyi kendi Türkçe cümlenle açıkla; varsa ikinci anlamını da belirt.')+'</p><textarea id="teacherPracticeAnswer" class="field" rows="2" placeholder="'+(chosen==='tr-en'?'İngilizce cevabını yaz…':'Türkçe açıklamanı yaz…')+'"></textarea><button type="button" class="btn ghost" id="checkTeacherPractice" style="margin-top:8px">Cevabımı kontrol et</button><div id="teacherPracticeFeedback" aria-live="polite"></div></div>';
+ out+='<div class="card"><b>Şimdi öğretmen kontrolü:</b><p>'+(translated.result?(chosen==='tr-en'?'Yukarıdaki Türkçe ifadenin İngilizce karşılığını yaz.':'Yukarıdaki İngilizce ifadenin Türkçe karşılığını yaz.'):(chosen==='tr-en'?'Bu ifadeyi İngilizce bir cümlede kullan.':'Bu ifadeyi Türkçe bir cümlede açıkla.'))+'</p><textarea id="teacherPracticeAnswer" class="field" rows="2" placeholder="'+(chosen==='tr-en'?'İngilizce cevabını yaz…':'Türkçe cevabını yaz…')+'"></textarea><button type="button" class="btn ghost" id="checkTeacherPractice" style="margin-top:8px">Cevabımı kontrol et</button><div id="teacherPracticeFeedback" aria-live="polite"></div></div>';
  out+='<p class="small muted">Not: Bu çevrimdışı öğretmen, kayıtlı sözlük ve konu açıklamalarını kullanır. Kapsam dışı serbest cümlelerde kesin çeviri veya otomatik doğruluk iddiasında bulunmaz.</p>';
  return out;
 }
@@ -2371,11 +2371,20 @@ answer.addEventListener('click',e=>{
  const field=$('teacherPracticeAnswer'),feedback=$('teacherPracticeFeedback'),val=norm(field&&field.value);
  if(!val){feedback.className='feedback bad';feedback.textContent='Önce cevabını yaz.';return;}
  const direction=mode.value==='auto'?detectDirection(q.value):mode.value,expected=translate(norm(q.value),direction);
- const normalized=s=>s.toLocaleLowerCase('tr-TR').replace(/[.!?,]/g,'').trim();
- const accepted=expected.result&&normalized(val)===normalized(expected.result);
+ const normalized=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’']/g,"").replace(/[.!?,;:]/g,'').replace(/\\s+/g,' ').trim();
+ const alternatives=expected.result?expected.result.split(/\\s*\\/\\s*|\\s*;\\s*/).map(x=>normalized(x)).filter(Boolean):[];
+ const accepted=!!expected.result&&alternatives.includes(normalized(val));
  feedback.className='feedback'+(accepted?'':' bad');
- feedback.textContent=accepted?'Doğru! Karşılığı doğru yazdın. Şimdi aynı ifadeyi yeni bir cümlede kullanmayı dene.':'Cevabını aldım. Bu çevrimdışı sürüm serbest cümleleri her zaman güvenilir biçimde puanlayamaz. '+(expected.result?'Beklenen temel karşılık: '+expected.result+'. ':'')+'Açıklamayı inceleyip cevabını yeniden düzenle.';
- if(window.EnglishLearning)window.EnglishLearning.record({correct:!!accepted,skill:'Çift yönlü çeviri',topic:norm(q.value).slice(0,80)});
+ if(accepted){
+  feedback.innerHTML='<b>DOĞRU!</b> Anlamı doğru yazdın. Bu soruyu tamamladın. İstersen yeni bir örnekle pekiştir.';
+  field.disabled=true;
+  $('checkTeacherPractice').disabled=true;
+ }else if(expected.result){
+  feedback.innerHTML='<b>HENÜZ DEĞİL.</b> Cevabını yeniden dene. <br><span class="small">İpucu: Yukarıdaki açıklamadaki temel karşılığı ve kelime sırasını kontrol et. Büyük/küçük harf ve noktalama önemli değil.</span>';
+ }else{
+  feedback.textContent='Bu serbest cümleyi çevrimdışı sistem güvenilir biçimde puanlayamıyor. Yanlış değerlendirmemek için doğru/yanlış demiyorum. Cümleni ve hedef yapıyı birlikte inceleyebiliriz.';
+ }
+ if(window.EnglishLearning&&expected.result)window.EnglishLearning.record({correct:!!accepted,skill:'Çift yönlü çeviri',topic:norm(q.value).slice(0,80)});
 });
 
 })();
