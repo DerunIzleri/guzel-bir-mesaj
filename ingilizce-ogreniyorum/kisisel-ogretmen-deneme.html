@@ -71,7 +71,7 @@ $("send").addEventListener("click",async()=>{
   const wasExercise=awaitingExercise;
   const wantsStructure=/cümle(nin)? yapısını açıkla|cümle yapısı(nı)? açıkla|sentence structure/i.test(q);
   if(wantsStructure){const previous=[...conversation].reverse().find(x=>x.role==="assistant"&&/[A-Za-z].*[.!?]/.test(x.content));const match=previous?.content.match(/(?:There is|There are)[^\n.!?]*[.!?]/i);const structured=explainSentenceStructure(match?.[0]||"");if(structured){out.textContent=structured;conversation.push({role:"user",content:q},{role:"assistant",content:structured});awaitingExercise=true;return;}}
-  const prepMatch=q.match(/^\s*(under|on|in|above|over)[\s?!.]*$/i);
+  const prepMatch=q.match(/^\s*(under|on|in|above|over)(?:\s+(?:kelimesi\s+)?(?:nerelerde|nerede|nasıl|ne\s+demek|ne\s+anlama\s+gelir|hangi\s+durumlarda)\b.*)?\s*[?.!]*$/i);
   const prepAnswer=prepMatch?explainPreposition(prepMatch[1]):null;
   if(prepAnswer){out.textContent=prepAnswer;conversation.push({role:"user",content:q},{role:"assistant",content:prepAnswer});awaitingExercise=true;return;}
   const translation=translateTurkish(q);
