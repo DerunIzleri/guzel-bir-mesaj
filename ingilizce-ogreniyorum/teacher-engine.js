@@ -21,6 +21,25 @@ const ADJECTIVES=new Set(["red","blue","green","black","white","big","small","ol
 const NOUNS={airplane:"uçak",scarf:"eşarp/atkı",bed:"yatak",table:"masa",desk:"çalışma masası",book:"kitap",pen:"kalem",phone:"telefon",bag:"çanta",cat:"kedi",dog:"köpek",car:"araba",apple:"elma"};
 const PREPS={on:"üzerinde (yüzeyle temas ederek)",over:"üstünde/üzerinde (üst tarafta; temas şart değil)",above:"üstünde (daha yukarıda)",under:"altında",in:"içinde",at:"-de/-da; belirli konumda",near:"yakınında",behind:"arkasında",beside:"yanında"};
 export function explainSentenceStructure(sentence){
+ const raw=String(sentence||"").trim().replace(/^["'“”]+|["'“”]+$/g,"").replace(/[.!?]+$/,"");
+ if(/^I do not keep in touch with people who hurt me$/i.test(raw)){
+  return `Cümle: I don't keep in touch with people who hurt me.
+Türkçesi: Kalbimi kıranlarla / beni incitenlerle görüşmüyorum.
+
+Cümle kalıbı: Özne + do not + fiil öbeği + edat öbeği + who ile başlayan ilgi cümleciği.
+
+1. I — özne (Subject): ben.
+2. do not (don't) — geniş zamanda olumsuzluk kurar. Ana fiilden önce gelir.
+3. keep in touch — birlikte kullanılan fiil kalıbıdır; “iletişimde kalmak / görüşmek” demektir. Keep tek başına “tutmak” diye çevrilmez.
+4. with people — “insanlarla” anlamındaki edat öbeği.
+5. who hurt me — people kelimesini açıklayan ilgi cümleciği: “beni inciten / kalbimi kıran”. Who burada people yerine geçer. Hurt fiilinin geçmiş biçimi de hurt'tür.
+
+Neden “who are always criticizing me” değil? Çünkü Türkçe cümlede sürekli eleştirmekten söz edilmiyor. “Kalbimi kıran” anlamını “who hurt me” karşılar.
+
+Kalıp: I don't + fiil öbeği + with people who + fiil + me.
+Örnek: I don't spend time with people who disrespect me. — Bana saygısızlık edenlerle vakit geçirmem.`;
+ }
+
  const s=String(sentence||"").trim().replace(/^["'“”]+|["'“”]+$/g,"").replace(/[.!?]+$/,"");
  const hanging=s.match(/^(A|An|The)\s+([a-z]+)(?:\s+with\s+(a|an|the)\s+([a-z]+)\s+([a-z]+))?\s+(is|are)\s+(hanging|sitting|standing|lying|running|walking|sleeping|waiting)\s+(on|in|under|near|behind|beside)\s+(the|a|an)\s+([a-z]+)$/i);
  if(hanging){
@@ -68,6 +87,22 @@ function nounPhraseTR(raw){
 }
 export function translateTurkish(question){
  let q=trNorm(question);
+ if(/^(kalbimi kiranlarla gorusmuyorum|kalbimi kiran insanlarla gorusmuyorum|kalbimi kiran kisilerle gorusmuyorum)$/.test(q)){
+  return `Türkçe cümle: Kalbimi kıranlarla görüşmüyorum.
+İngilizcesi: I don't keep in touch with people who hurt me.
+
+Anlamlı parçalar:
+• Kalbimi kıranlarla → with people who hurt me (beni inciten kişilerle)
+• görüşmüyorum → I don't keep in touch (iletişimde kalmıyorum / görüşmüyorum)
+
+İngilizce cümleyi kuralım:
+I (özne) + don't keep in touch (olumsuz fiil öbeği) + with people (kişilerle) + who hurt me (beni inciten).
+
+Dikkat: “keep in touch” bir kalıptır; kelime kelime çevrilmez. “who hurt me” bölümü people kelimesini açıklar. Türkçedeki “kalbimi kıran” ifadesi burada doğal İngilizceyle “people who hurt me” şeklinde aktarılır.
+
+Mini alıştırma: “Bana yalan söyleyenlerle görüşmüyorum.” cümlesini İngilizceye çevir.`;
+ }
+
  // Video-based phrase chunking method: translate meaning groups, then rebuild English word order.
  if(/^(arka planda bir ev goruyorum|arkaplanda bir ev goruyorum|arka planda ev goruyorum|arkaplanda ev goruyorum)$/.test(q)){
   return "Türkçe cümle: Arka planda bir ev görüyorum.\\nİngilizcesi: I see a house in the background.\\n\\n1. Anlamlı parçalara ayıralım:\\n• Arka planda → in the background (yer bildiren öbek)\\n• bir ev → a house (isim öbeği; a belirsiz artikel, house isim)\\n• görüyorum → I see (İngilizcede özne I ayrıca söylenir; see fiili şimdiki/genel anlatımda kullanılır)\\n\\n2. İngilizce cümleyi kuralım:\\nI (özne) + see (fiil) + a house (nesne) + in the background (yer öbeği).\\n\\nDikkat: Türkçede “arka planda” başta gelebilir; İngilizcede bu cümlede doğal sıra “I see a house” ve ardından “in the background” şeklindedir. Parçaları kelime kelime değil, anlam grupları olarak öğren.\\n\\nMini alıştırma: “Ön planda bir kadın görüyorum.” cümlesini İngilizceye çevir.";
