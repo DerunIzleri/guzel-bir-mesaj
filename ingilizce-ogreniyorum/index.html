@@ -1116,11 +1116,17 @@ function renderLessons(){
  ['A1','A2','B1','B2','C1','C2'].forEach((level,unitIndex)=>{
   const unitItems=lessons.filter(x=>x[0]===level);
   const done=unitItems.filter(x=>unitMastery[x[1]]&&unitMastery[x[1]].mastered).length;
+  const nextLesson=unitItems.find(x=>!(unitMastery[x[1]]&&unitMastery[x[1]].mastered))||null;
   const unitBox=document.createElement('div');unitBox.className='grammar-sublevel';
   const unitButton=document.createElement('button');unitButton.type='button';unitButton.className='grammar-sublevel-button';unitButton.setAttribute('aria-expanded','false');
   const unitLabel=document.createElement('span');unitLabel.textContent=unitNames[level]||level;
-  const unitCount=document.createElement('small');unitCount.textContent=done+' / '+unitItems.length+' konu tamamlandı';
+  const unitCount=document.createElement('small');unitCount.textContent=done+' / '+unitItems.length+' konu tamamlandı · '+(unitItems.length?Math.round(done/unitItems.length*100):0)+'%';
   const unitMark=document.createElement('b');unitMark.textContent='＋';unitButton.append(unitLabel,unitCount,unitMark);
+  const unitProgress=document.createElement('div');unitProgress.className='grammar-unit-progress';unitProgress.setAttribute('role','progressbar');unitProgress.setAttribute('aria-valuemin','0');unitProgress.setAttribute('aria-valuemax','100');unitProgress.setAttribute('aria-valuenow',String(unitItems.length?Math.round(done/unitItems.length*100):0));
+  const unitProgressFill=document.createElement('span');unitProgressFill.style.width=(unitItems.length?Math.round(done/unitItems.length*100):0)+'%';unitProgress.append(unitProgressFill);
+  const nextHint=document.createElement('p');nextHint.className='grammar-unit-next';nextHint.textContent=nextLesson?'Önerilen sıradaki konu: '+nextLesson[1]:'Bu ünitedeki tüm konular tamamlandı.';
+  const startNext=document.createElement('button');startNext.type='button';startNext.className='grammar-menu-topic grammar-unit-start';startNext.textContent=nextLesson?'Sıradaki konuya başla →':'Ünite tamamlandı ✓';startNext.disabled=!nextLesson;
+  if(nextLesson)startNext.addEventListener('click',()=>openLesson(nextLesson));
   const unitTopics=document.createElement('div');unitTopics.className='grammar-topic-list';unitTopics.hidden=true;unitTopics.style.setProperty('display','none','important');
   unitButton.addEventListener('click',()=>{const opening=unitTopics.hidden;unitTopics.hidden=!opening;unitTopics.style.setProperty('display',opening?'grid':'none','important');unitButton.setAttribute('aria-expanded',String(opening));unitMark.textContent=opening?'－':'＋';});
   unitItems.forEach((lesson,lessonIndex)=>{
@@ -1132,7 +1138,7 @@ function renderLessons(){
    topicButton.addEventListener('click',()=>openLesson(lesson));
    unitTopics.append(topicButton);
   });
-  unitBox.append(unitButton,unitTopics);unitRoadmap.append(unitBox);
+  unitBox.append(unitButton,unitProgress,nextHint,startNext,unitTopics);unitRoadmap.append(unitBox);
  });
  grammarMenuTopics.append(unitRoadmap);
  groups.forEach(group=>{
