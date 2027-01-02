@@ -1876,10 +1876,31 @@ Object.entries(additionalAssessmentPools).forEach(([topic,questions])=>{assessme
  practice.append(progress,q,choices,feedback);
  if(assessment)renderQuestion();
  const guide=make('div','guided-lesson');
- const guideHead=make('div','guided-lesson-head'),guideTitle=make('strong','','Dersi adım adım öğren'),guideStatus=make('span','guided-lesson-status','1 / 5');
+ const guideHead=make('div','guided-lesson-head'),guideTitle=make('strong','','Dersi adım adım öğren'),guideStatus=make('span','guided-lesson-status','1 / 6');
  const guideTrack=make('div','guided-lesson-track');
- const stageNames=['Tanı','Kuralı öğren','Örnekleri incele','Önemli noktayı hatırla','Kendini dene'];
- const stages=[make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),make('section','guided-lesson-stage')];
+ const writingStage=make('section','grammar-lesson-section grammar-writing-stage');
+ writingStage.append(make('h4','','Kendi cümleni kur · Make your own sentence'));
+ writingStage.append(make('p','','Şimdi bu konuyu kendi hayatından bir örnekle kullan. Önce Türkçe düşün, sonra İngilizce cümle kur. Örnek cümleyi kopyalamak yerine kendi bilginle yeni bir cümle yaz.'));
+ const writingPrompt=make('div','grammar-writing-prompt');
+ writingPrompt.append(make('strong','','Görev · Your task'),make('p','',x[3]||'Bu konuyu kullanarak anlamlı bir İngilizce cümle yaz.'));
+ const writingModel=make('details','grammar-writing-model');
+ const writingSummary=make('summary','','Örnek cümleyi görmek için dokun');
+ const writingExample=make('p','english',(g.examples&&g.examples[0]&&g.examples[0][0])||x[2]||'');
+ const writingTranslation=make('p','translation',(g.examples&&g.examples[0]&&g.examples[0][1])||'');
+ writingModel.append(writingSummary,writingExample,writingTranslation);
+ const writingInput=make('textarea','field');writingInput.rows=3;writingInput.placeholder='Write your own English sentence…';writingInput.setAttribute('aria-label','Kendi İngilizce cümleni yaz');
+ const writingCheck=make('button','btn','Cümlemi gözden geçir');writingCheck.type='button';
+ const writingFeedback=make('div','grammar-feedback');writingFeedback.setAttribute('aria-live','polite');
+ writingCheck.addEventListener('click',()=>{
+  const value=writingInput.value.trim(),words=value.split(/\\s+/).filter(Boolean);
+  if(!value){writingFeedback.className='grammar-feedback incorrect';writingFeedback.textContent='Önce kendi İngilizce cümleni yaz. İstersen örneği açıp kalıbı incele.';return;}
+  const startsUpper=/^[A-Z]/.test(value),endsPunctuation/[.!?]$/.test(value),enoughWords=words.length>=3;
+  writingFeedback.className='grammar-feedback '+(startsUpper&&endsPunctuation&&enoughWords?'correct':'incorrect');
+  writingFeedback.textContent=(startsUpper&&endsPunctuation&&enoughWords?'Güzel, cümleni oluşturdun. ':'Cümleni biraz daha düzenle. ')+(startsUpper?'Büyük harfle başlıyor. ':'Cümleye büyük harfle başla. ')+(enoughWords?'En az üç kelime var. ':'En az üç kelimelik bir cümle kur. ')+(endsPunctuation?'Sonunda noktalama işareti var.':'Sonuna uygun bir noktalama işareti ekle.')+' Bu kontrol yalnızca yazım biçimini inceler; dilbilgisi ve anlam doğruluğunu otomatik olarak onaylamaz. Kendi cümleni örnek ve kural ile karşılaştır.';
+ });
+ writingStage.append(writingPrompt,writingModel,writingInput,writingCheck,writingFeedback);
+ const stageNames=['Tanı','Kuralı öğren','Örnekleri incele','Önemli noktayı hatırla','Kendini dene','Kendi cümleni kur'];
+ const stages=[make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),make('section','guided-lesson-stage'),writingStage];
  stages[0].append(intro);stages[1].append(formula,mapSection);stages[2].append(exSection);stages[3].append(tip);stages[4].append(practice);
  const stageContent=make('div','guided-lesson-content');
  stages.forEach((stage,i)=>{stage.prepend(make('div','guided-stage-label',String(i+1).padStart(2,'0')+' · '+stageNames[i]));stage.hidden=i!==0;stageContent.append(stage);const dot=make('span','guided-lesson-dot',String(i+1));dot.title=stageNames[i];dot.setAttribute('aria-label',stageNames[i]);guideTrack.append(dot);});
