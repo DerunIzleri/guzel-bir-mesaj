@@ -1068,7 +1068,7 @@ function openLesson(x){
        questionIndex++;
        if(questionIndex<round.length){renderQuestion();return;}
        const passed=correctCount>=4,record={attempts:(previous.attempts||0)+1,correct:correctCount,lastScore:correctCount/round.length,mastered:!!previous.mastered||passed,lastReviewed:Date.now()};
-       mastery[x[1]]=record;try{localStorage.setItem(masteryKey,JSON.stringify(mastery))}catch(e){}
+       mastery[x[1]]=record;try{localStorage.setItem(masteryKey,JSON.stringify(mastery))}catch(e){};if(typeof renderLessons==='function')renderLessons();
        progress.textContent=passed?'KONU BAŞARILI · '+correctCount+'/5':'TEKRAR GEREKLİ · '+correctCount+'/5';
        feedback.className='grammar-feedback '+(passed?'correct':'incorrect');
        feedback.textContent=passed?'Tebrikler! Bu denemede en az 4/5 yaptın. Konu başarıyla tamamlandı. Daha kalıcı öğrenme için ileride tekrar et.':'Bu turda '+correctCount+'/5 doğru yaptın. Konu henüz tamamlanmadı. Açıklamaları tekrar inceleyip yeni turda yeniden dene.';
