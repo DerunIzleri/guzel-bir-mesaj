@@ -1724,6 +1724,21 @@ function renderLessons(){
 }
 // Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
 grammarMenuToggle.addEventListener('click',()=>{const opening=grammarMenuTopics.hidden;grammarMenuTopics.hidden=!opening;grammarMenuToggle.setAttribute('aria-expanded',String(opening));grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';});
+/* Mobilde seviye/ünite düğmeleri için tek, merkezi dokunma yöneticisi. */
+grammarMenuTopics.addEventListener('click',event=>{
+ const button=event.target.closest('button.grammar-level-button,button.grammar-sublevel-button');
+ if(!button||!grammarMenuTopics.contains(button))return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const panel=button.nextElementSibling;
+ if(!panel)return;
+ const opening=panel.hidden||getComputedStyle(panel).display==='none';
+ panel.hidden=!opening;
+ panel.style.setProperty('display',opening?(panel.classList.contains('grammar-topic-list')?'grid':'block'):'none','important');
+ button.setAttribute('aria-expanded',String(opening));
+ const mark=button.querySelector('b');
+ if(mark)mark.textContent=opening?'－':'＋';
+},true);
+
 document.getElementById('grammarLevel').addEventListener('change',renderLessons);
 document.getElementById('grammarTopic').addEventListener('input',renderLessons);
 renderLessons();
