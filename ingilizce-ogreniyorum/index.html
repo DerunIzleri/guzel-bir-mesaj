@@ -1312,7 +1312,7 @@ function openLesson(x){
 
 
  // A1 özgün ek soru havuzu: her konuya beş yeni, konuya özel soru.
- Object.assign(assessmentPools,{
+ const a1ExtraPools={
  'Present simple':[
   ['Tom ___ TV after dinner.',['watch','watches','watching'],1,'Tom üçüncü tekil şahıstır. “Watch” fiili -es alır: “Tom watches TV.”'],
   ['We ___ our homework in the evening.',['do','does','doing'],0,'We öznesiyle fiilin yalın hâli kullanılır: “We do”.'],
@@ -1369,7 +1369,10 @@ function openLesson(x){
   ['This is my dog. ___ is very small.',['It','They','We'],0,'Hayvan veya nesne için tekil zamir olarak “it” kullanılabilir.'],
   ['These are my parents. I love ___.',['they','them','their'],1,'“Love” fiilinin nesnesi gerektiği için “them” kullanılır.']
  ]
- });
+ };
+ Object.keys(a1ExtraPools).forEach(topic=>{assessmentPools[topic]=[...(assessmentPools[topic]||[]),...a1ExtraPools[topic]];});
+
+
 
  const item=questionBank[x[1]];
  const assessment=assessmentPools[x[1]]||null;
