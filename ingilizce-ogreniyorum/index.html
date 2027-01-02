@@ -645,10 +645,32 @@ $('finishLesson').addEventListener('click',()=>{let checked=[...document.querySe
 <script>
 (function(){
 const root=document.body,drawer=document.getElementById('appDrawer'),backdrop=document.getElementById('drawerBackdrop'),open=document.getElementById('openMenu'),close=document.getElementById('closeMenu');
-function show(){root.classList.add('drawer-open');open.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false');close.focus()}
-function hide(){root.classList.remove('drawer-open');open.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true');open.focus()}
-open.addEventListener('click',show);close.addEventListener('click',hide);backdrop.addEventListener('click',hide);
-drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',hide));
+function show(){
+ if(root.classList.contains('drawer-open'))return;
+ root.classList.add('drawer-open');
+ open.setAttribute('aria-expanded','true');
+ drawer.setAttribute('aria-hidden','false');
+ close.focus();
+}
+function hide(restoreFocus=true){
+ if(!root.classList.contains('drawer-open'))return;
+ root.classList.remove('drawer-open');
+ open.setAttribute('aria-expanded','false');
+ drawer.setAttribute('aria-hidden','true');
+ if(restoreFocus)open.focus();
+}
+open.type='button';
+open.addEventListener('click',show);
+close.addEventListener('click',()=>hide());
+backdrop.addEventListener('click',()=>hide());
+drawer.addEventListener('click',e=>{
+ const link=e.target.closest('.drawer-links a');
+ if(!link)return;
+ e.preventDefault();
+ const id=link.getAttribute('href').slice(1);
+ if(typeof window.openAppPage==='function')window.openAppPage(id);
+ hide(false);
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('drawer-open'))hide()});
 })();
 </script>
@@ -667,7 +689,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
    history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});
  }
  window.openAppPage=go;
- document.querySelectorAll('.drawer-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);go(id);document.getElementById('closeMenu').click();}));
+ // Drawer links are handled once by the drawer controller above.
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();go('home');});
  document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.closest('.drawer-links')||a.classList.contains('brand'))return;a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(id){e.preventDefault();go(id);}})});
