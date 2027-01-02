@@ -93,13 +93,13 @@ $("send").addEventListener("click",async()=>{
    return answer.trim();
   };
   out.textContent=await generate();
-  const hasForeignScript=/[\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af]/.test(out.textContent);
+  const hasForeignScript=/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(out.textContent);
   const asksFive=/please/i.test(q)&&/just/i.test(q)&&/yet/i.test(q)&&/still/i.test(q)&&/already/i.test(q);
-  const missingRequested=asksFive&&["please","just","yet","still","already"].some(word=>!new RegExp("\\\\b"+word+"\\\\b","i").test(out.textContent));
+  const missingRequested=asksFive&&["please","just","yet","still","already"].some(word=>!new RegExp("\\b"+word+"\\b","i").test(out.textContent));
   if(hasForeignScript||missingRequested||!out.textContent){
    out.textContent=await generate(" Önceki taslağın kalite kontrolünden geçmedi. Baştan yaz. Eksik kelime bırakma ve yabancı alfabe kullanma.");
   }
-  if(/[\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af]/.test(out.textContent)||!out.textContent){
+  if(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(out.textContent)||!out.textContent){
    out.textContent="Bu yanıtı güvenilir biçimde oluşturamadım. Yanlış bilgi vermemek için yeniden sormanı isteyeceğim.";
   }
   conversation.push({role:"assistant",content:out.textContent});
