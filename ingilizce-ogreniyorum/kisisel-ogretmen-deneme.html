@@ -30,30 +30,18 @@ label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%
 <label for="level">İngilizce seviyen</label><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
 <label for="question">Sorun veya öğrenmek istediğin konu</label><textarea id="question" placeholder="Örnek: Have been ile had been arasındaki fark nedir?"></textarea>
 <div class="actions"><button id="send" disabled>Soruyu gönder</button></div>
-<p class="hint">Küçük yerel modellerin açıklamaları bazen hatalı veya eksik olabilir. Önemli dilbilgisi noktalarını örneklerle kontrol et.</p>
+<p class="hint">Bilgi tabanı temel konularda yapılandırılmış örnekler sunar. Diğer sorularda yerel yapay zekâ destek olur; yanıtları gerektiğinde kontrol et.</p>
 </section>
 <section class="panel"><strong>Sohbet</strong><div id="chat" class="chat"><div class="msg assistant">Merhaba! Önce ücretsiz yerel modeli yükle. Sonra bana Türkçe veya İngilizce soru sorabilirsin.</div></div></section>
 <p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
 </main>
 <script type="module">
+import {teach} from "./teacher-engine.js";
 const $=id=>document.getElementById(id);
 let engine=null,busy=false;
 const MODEL="Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
 const conversation=[];
-function normalizeTR(s){return s.toLocaleLowerCase("tr-TR").replace(/[’']/g,"").replace(/\\s+/g," ").trim();}
-function trustedLesson(q){
- const s=normalizeTR(q);
- if(/masa(nın)? üzerine (bir )?kalem koymak/.test(s)||/masa(nın)? üzerine kalem koymak/.test(s)){
-  return "Doğal İngilizce karşılığı:\n\n• To put a pen on the table. = Masanın üzerine bir kalem koymak.\n• Put a pen on the table. = Masanın üzerine bir kalem koy. (emir)\n\nKalıp: put + nesne + on + yüzey/yer.\n\nÖrnek: I put a pen on the table. = Masanın üzerine bir kalem koydum.\n\nNot: 'on the table' kalemin masanın üzerinde olduğunu; 'put ... on the table' ise kalemi masanın üzerine koyma hareketini anlatır.\n\nMini alıştırma: 'Kitabı masanın üzerine koy.' cümlesini İngilizceye çevir.";
- }
- if(/elbise(nin)? üzerinde|elbise(nin)? üzerine/.test(s)){
-  return "İngilizcede temel karşılık 'on the dress' şeklindedir.\n\n• The stain is on the dress. = Leke elbisenin üzerinde.\n• Put the badge on the dress. = Rozeti elbisenin üzerine koy.\n\nFark: 'on the dress' konumu (elbisenin üstünde); 'put ... on the dress' bir şeyi elbisenin üzerine koyma hareketidir. Hareketi özellikle vurgulamak istersen 'onto the dress' de kullanılabilir.\n\nMini alıştırma: 'Düğme elbisenin üzerinde.' cümlesini İngilizceye çevir.";
- }
- if(/masa(nın)? üzerinde/.test(s)){
-  return "'Masanın üzerinde' = 'on the table'.\n\n• The book is on the table. = Kitap masanın üzerinde.\n• There is a cup on the table. = Masanın üzerinde bir fincan var.\n\n'On' burada bir yüzeyle temas ederek üzerinde bulunmayı anlatır.\n\nMini alıştırma: 'Telefon masanın üzerinde.' cümlesini İngilizceye çevir.";
- }
- return null;
-}
+function trustedLesson(q){return teach(q,$("level").value);}
 function status(t){$("loadStatus").textContent=t}
 function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
 $("capability").textContent=("gpu" in navigator&&navigator.gpu)?"Bu tarayıcı WebGPU sunuyor. Model yüklemeyi deneyebilirsin.":"Bu tarayıcıda WebGPU görünmüyor. Güncel Chrome kullan veya başka uyumlu cihazda dene.";
@@ -74,7 +62,7 @@ $("send").addEventListener("click",async()=>{
  try{
   const known=trustedLesson(q);
   if(known){out.textContent=known;conversation.push({role:"assistant",content:known});return;}
-  const system={role:"system",content:"Sen sabırlı, dikkatli ve deneyimli bir İngilizce öğretmenisin. Öğrenciye daima anlaşılır Türkçe anlat. Öğrencinin seviyesi "+$("level").value+". Her soruda önce sorulan ifadenin doğru İngilizce karşılığını mutlaka yaz; yalnızca Türkçe açıklama verme. İngilizce örneklerin hemen yanına Türkçe çevirilerini ekle. Türkçe soruyu yanlış anladıysan tahmin yürütme, kısa bir açıklama sorusu sor. Gramer sorularında: (1) kısa ve doğru kural, (2) Türkçe anlam, (3) en az iki doğal İngilizce örnek ve Türkçe çevirileri, (4) sık yapılan hata. Kelime sorularında doğal kullanım ve örnek cümle ver. Sonunda yalnızca bir kısa alıştırma sorusu sor. Öğrenci cevap verirse doğru/yanlış olduğunu açıkça belirt, hatanın nedenini açıkla ve doğru biçimi göster; ardından gerekirse yeni bir alıştırma ver. Kullanıcının sorusuyla ilgisiz cevap verme. 'Sıfır' gibi anlamsız veya tek kelimelik yanıtlar üretme. Emin değilsen bunu dürüstçe söyle. Kısa ama öğretici ol."};
+  const system={role:"system",content:"Sen deneyimli İngilizce öğretmenisin. Seviye: "+$("level").value+". Sorunun gerçek amacını önce belirle. Daima önce doğru İngilizce karşılığı veya doğrudan cevabı ver; ardından Türkçe açıklama yap. Örnekleri Türkçe çevirileriyle sun. Gramerde biçim, anlam, kullanım ve yaygın hatayı açıkla. Öğrencinin cevabını değerlendirirken hatanın tam yerini göster. Soru belirsizse tahmin etme, açıklama iste. Tek bir kısa alıştırma ver. Türkçe cümleler yazıp İngilizce karşılığı atlama. Uydurma veya ilgisiz cevap verme."};
   conversation.push({role:"user",content:q});
   const messages=[system,...conversation.slice(-8)];
   const result=await engine.chat.completions.create({messages,temperature:0.35,max_tokens:600});
