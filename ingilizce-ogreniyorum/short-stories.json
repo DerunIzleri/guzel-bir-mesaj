@@ -75,6 +75,12 @@
           "answer": 2,
           "why": "Anahtarın yerini küçük erkek kardeşi gösteriyor."
         }
+      ],
+      "topics": [
+        "To be: am / is / are",
+        "Present simple",
+        "There is / There are",
+        "Prepositions of place"
       ]
     },
     {
@@ -158,6 +164,12 @@
           "answer": 2,
           "why": "Hikâye, küçük bir iyiliğin insanlar arasında güçlü bir bağ oluşturabileceğini vurguluyor."
         }
+      ],
+      "topics": [
+        "Present simple",
+        "Past simple",
+        "Comparatives",
+        "Gerund / infinitive"
       ]
     },
     {
@@ -241,6 +253,12 @@
           "answer": 0,
           "why": "Beklenmedik soruna dürüst ve sakin biçimde karşılık verdi."
         }
+      ],
+      "topics": [
+        "Past simple",
+        "Past continuous",
+        "Past simple vs present perfect",
+        "First conditional"
       ]
     },
     {
@@ -332,6 +350,12 @@
           "answer": 2,
           "why": "Mahalle bahçesi, insanları dinlemenin somut ve anlamlı değişim başlatabileceğini gösteriyor."
         }
+      ],
+      "topics": [
+        "Relative clauses",
+        "Passive voice",
+        "Present perfect",
+        "Reported speech"
       ]
     },
     {
@@ -423,6 +447,12 @@
           "answer": 1,
           "why": "Hikâye, tarihî hafızayı korurken hangi deneyimlerin kaydedildiğini ve hangilerinin dışarıda kaldığını sorgulamanın önemini anlatıyor."
         }
+      ],
+      "topics": [
+        "Past perfect",
+        "Passive voice",
+        "Relative clauses",
+        "Discourse cohesion and reference"
       ]
     },
     {
@@ -518,6 +548,12 @@
           "answer": 1,
           "why": "Metin, ölçülebilen sonuçları önemli olan her şeyle eş tutma hatasını eleştiriyor."
         }
+      ],
+      "topics": [
+        "Modal verbs",
+        "First conditional",
+        "Complex passive structures",
+        "Cause and effect"
       ]
     },
     {
@@ -597,6 +633,12 @@
           "answer": 2,
           "why": "Adamın sözünü ettiği kafeye eve dönerken uğramaya karar veriyor."
         }
+      ],
+      "topics": [
+        "There is / There are",
+        "Prepositions of place",
+        "Imperatives",
+        "Can / could"
       ]
     },
     {
@@ -680,6 +722,12 @@
           "answer": 2,
           "why": "Hataları dikkatle incelemenin öğrenmeye yardımcı olabileceğini fark etti."
         }
+      ],
+      "topics": [
+        "Past simple",
+        "Present perfect",
+        "Gerund / infinitive",
+        "Modal verbs"
       ]
     },
     {
@@ -763,6 +811,12 @@
           "answer": 0,
           "why": "Son paragraf, kalıcı çevresel iyileşmenin sürekli iş birliği gerektirdiğini vurguluyor."
         }
+      ],
+      "topics": [
+        "Future: will / going to",
+        "First conditional",
+        "Passive voice",
+        "Present perfect"
       ]
     },
     {
@@ -856,6 +910,11 @@
           "answer": 1,
           "why": "Sam ve Emma birlikte oynuyor; Sam yeni bir arkadaş ediniyor."
         }
+      ],
+      "topics": [
+        "Past simple",
+        "Present simple",
+        "To be: am / is / are"
       ]
     },
     {
@@ -965,6 +1024,12 @@
           "answer": 2,
           "why": "Yazı hem olumlu gelişmeleri hem de yerinden edilme gibi maliyetleri kanıta dayalı biçimde ele aldı."
         }
+      ],
+      "topics": [
+        "Past perfect",
+        "Reported speech",
+        "Relative clauses",
+        "Present perfect"
       ]
     },
     {
@@ -1078,6 +1143,12 @@
           "answer": 0,
           "why": "Metin, eniyilemenin meşruiyetini etkilenen kişilerin ölçütleri ve sonuçları sorgulayabilmesine bağlıyor."
         }
+      ],
+      "topics": [
+        "Modal verbs",
+        "Comparatives",
+        "Cause and effect",
+        "Advanced collocation and idiomatic precision"
       ]
     }
   ]
