@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55419a">
+<title>Derûn · Kişisel Öğretmenim (Deneme)</title>
+<style>
+:root{--bg:#f0eef8;--paper:#fff;--ink:#28243a;--muted:#706b82;--purple:#55419a;--line:#e3def0;--soft:#eee9fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:16px}.top{background:linear-gradient(130deg,#30245f,#6750b4);color:white;padding:22px;border-radius:20px}.top h1{margin:0 0 5px;font-size:25px}.top p{margin:0;color:#eee9ff}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:14px}
+.status{font-size:14px;color:var(--muted);margin:8px 0}.progress{height:8px;background:#eeeaf5;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#8068d2;transition:width .2s}
+button,textarea,select{font:inherit}button{border:0;border-radius:11px;padding:11px 15px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eee9fb;color:#493681}button:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:700;margin:10px 0 5px}select,textarea{width:100%;border:1px solid #d9d2e9;border-radius:11px;background:#fff;padding:11px;color:var(--ink)}textarea{min-height:92px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chat{display:grid;gap:10px;margin-top:14px}.msg{padding:12px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.user{background:#eee9fb;margin-left:24px}.assistant{background:#f6f5fa;margin-right:24px}.hint{font-size:13px;color:var(--muted)}a{color:inherit}
+@media(max-width:480px){main{padding:10px}.top{padding:18px}.panel{padding:13px}.actions button{flex:1}}
+</style>
+</head>
+<body><main>
+<header class="top"><h1>🦉 Kişisel Öğretmenim</h1><p>Türkçe anlatan, İngilizce pratik yaptıran yerel yapay zekâ denemesi.</p></header>
+<section class="panel">
+<strong>1. Cihazını ve modeli hazırla</strong>
+<p class="status" id="capability">Tarayıcı yetenekleri kontrol ediliyor…</p>
+<div class="actions"><button id="load">Ücretsiz öğretmeni yükle</button><button class="secondary" id="clear">Sohbeti temizle</button></div>
+<div class="progress" style="margin-top:12px"><i id="bar"></i></div><p class="status" id="loadStatus" aria-live="polite">Model henüz yüklenmedi.</p>
+<p class="hint">İlk yükleme yaklaşık 1 GB model verisi indirebilir ve cihazın belleğine/GPU'suna bağlı olarak uzun sürebilir. Model tarayıcıda çalışır; soru metinlerin bir AI sunucusuna gönderilmez. Bu deneme için internet ve WebGPU destekli tarayıcı gerekir.</p>
+</section>
+<section class="panel">
+<strong>2. Öğretmenine soru sor</strong>
+<label for="level">İngilizce seviyen</label><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+<label for="question">Sorun veya öğrenmek istediğin konu</label><textarea id="question" placeholder="Örnek: Have been ile had been arasındaki fark nedir?"></textarea>
+<div class="actions"><button id="send" disabled>Soruyu gönder</button></div>
+<p class="hint">Küçük yerel modellerin açıklamaları bazen hatalı veya eksik olabilir. Önemli dilbilgisi noktalarını örneklerle kontrol et.</p>
+</section>
+<section class="panel"><strong>Sohbet</strong><div id="chat" class="chat"><div class="msg assistant">Merhaba! Önce ücretsiz yerel modeli yükle. Sonra bana Türkçe veya İngilizce soru sorabilirsin.</div></div></section>
+<p class="hint" style="text-align:center;margin:18px"><a href="./index.html">← İngilizce öğrenme uygulamasına dön</a></p>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+let engine=null,busy=false;
+const MODEL="Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+function status(t){$("loadStatus").textContent=t}
+function add(role,text){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").append(el);el.scrollIntoView({block:"nearest",behavior:"smooth"});return el}
+$("capability").textContent=("gpu" in navigator&&navigator.gpu)?"Bu tarayıcı WebGPU sunuyor. Model yüklemeyi deneyebilirsin.":"Bu tarayıcıda WebGPU görünmüyor. Güncel Chrome kullan veya başka uyumlu cihazda dene.";
+$("load").addEventListener("click",async()=>{
+ if(engine||busy)return;busy=true;$("load").disabled=true;
+ try{
+  if(!navigator.gpu)throw new Error("WebGPU desteklenmiyor. Android'de güncel Chrome ile tekrar dene.");
+  status("Yapay zekâ motoru indiriliyor…");
+  const webllm=await import("https://esm.run/@mlc-ai/web-llm");
+  engine=await webllm.CreateMLCEngine(MODEL,{initProgressCallback:p=>{status(p.text||"Model yükleniyor…");$("bar").style.width=Math.round((p.progress||0)*100)+"%";}});
+  status("Öğretmenin hazır. Sorunu yazabilirsin.");$("bar").style.width="100%";$("send").disabled=false;
+ }catch(e){engine=null;status("Yükleme tamamlanamadı: "+(e.message||e));$("load").disabled=false;}
+ finally{busy=false;}
+});
+$("send").addEventListener("click",async()=>{
+ const q=$("question").value.trim();if(!q||!engine||busy)return;
+ busy=true;$("send").disabled=true;$("question").value="";add("user",q);const out=add("assistant","Öğretmenin düşünüyor…");
+ try{
+  const history=[{role:"system",content:"Sen sabırlı, dikkatli ve deneyimli bir İngilizce öğretmenisin. Öğrenciye Türkçe anlat. Seviyesi "+$("level").value+". Soruyu yanıtla; gramerse kuralı, olumlu/olumsuz/soru örneklerini ve sık yapılan hatayı açıkla. Kelimeyse anlam, kullanım ve doğal örnek ver. Sonunda tek bir kısa alıştırma sorusu sor. Öğrenci yanıt verirse hatasını nazikçe düzelt, nedenini açıkla ve gerekirse yeni örnek ver. Emin olmadığında bunu açıkça belirt. Gereksiz uzun konuşma."}];
+  const previous=[...$("chat").querySelectorAll(".msg")].slice(-9,-1);
+  for(const el of previous){const role=el.classList.contains("user")?"user":"assistant";if(el.textContent&&el.textContent!=="Öğretmenin düşünüyor…")history.push({role,content:el.textContent});}
+  history.push({role:"user",content:q});
+  const result=await engine.chat.completions.create({messages:history,temperature:0.65,max_tokens:420});
+  out.textContent=result.choices?.[0]?.message?.content||"Yanıt üretilemedi.";
+ }catch(e){out.textContent="Yanıt alınamadı: "+(e.message||e);}
+ finally{busy=false;$("send").disabled=false;}
+});
+$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("send").click();});
+$("clear").addEventListener("click",()=>{$("chat").replaceChildren();add("assistant","Sohbet temizlendi. Yeni bir soruyla başlayabiliriz.");});
+</script></body></html>
