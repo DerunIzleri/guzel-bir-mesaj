@@ -1658,7 +1658,7 @@ const grammarMenuTopics=document.getElementById('grammarMenuTopics');
 const grammarMenuToggle=document.getElementById('grammarMenuToggle');
 function renderLessons(){
  const q=document.getElementById('grammarTopic').value.toLocaleLowerCase('tr');
- const groups=[{name:'A Seviyesi',levels:['A1','A2']},{name:'B Seviyesi',levels:['B1','B2']},{name:'C Seviyesi',levels:['C1','C2']}];
+ const levels=['A1','A2','B1','B2','C1','C2'];
  grammarMenuTopics.replaceChildren();
  // Ünite yol haritası: CEFR seviyeleri öğrenme üniteleri olarak sıralanır.
  const unitMasteryKey='derun-grammar-mastery-v1';
@@ -1706,49 +1706,51 @@ function renderLessons(){
   unitBox.append(unitButton,unitDetails);roadmapContent.append(unitBox);
  });
  grammarMenuTopics.append(unitRoadmap);
- groups.forEach(group=>{
-  const groupBox=document.createElement('div');groupBox.className='grammar-level-group';
-  const groupButton=document.createElement('button');groupButton.type='button';groupButton.className='grammar-level-button';groupButton.setAttribute('aria-expanded','false');
-  const groupName=document.createElement('span');groupName.textContent=group.name;
-  const groupMeta=document.createElement('small');groupMeta.textContent=group.levels.join(' · ');
-  const groupMark=document.createElement('b');groupMark.textContent='＋';groupButton.append(groupName,groupMeta,groupMark);
-  const levelsBox=document.createElement('div');levelsBox.className='grammar-sublevels';levelsBox.hidden=true;levelsBox.style.setProperty('display','none','important');
-  groupButton.addEventListener('click',()=>{const opening=levelsBox.hidden;levelsBox.hidden=!opening;levelsBox.style.setProperty('display',opening?'block':'none','important');groupButton.setAttribute('aria-expanded',String(opening));groupMark.textContent=opening?'－':'＋';});
-  group.levels.forEach(level=>{
-   const items=lessons.filter(x=>x[0]===level&&(!q||(x[1]+' '+x[2]+' '+x[3]).toLocaleLowerCase('tr').includes(q)));
-   if(!items.length)return;
-   const levelBox=document.createElement('div');levelBox.className='grammar-sublevel';
-   const levelButton=document.createElement('button');levelButton.type='button';levelButton.className='grammar-sublevel-button';levelButton.setAttribute('aria-expanded','false');
-   const levelName=document.createElement('span');levelName.textContent=level;
-   const levelCount=document.createElement('small');levelCount.textContent=items.length+' konu';
-   const levelMark=document.createElement('b');levelMark.textContent='＋';levelButton.append(levelName,levelCount,levelMark);
-   const topicList=document.createElement('div');topicList.className='grammar-topic-list';topicList.hidden=true;topicList.style.setProperty('display','none','important');
-   levelButton.addEventListener('click',()=>{const opening=topicList.hidden;topicList.hidden=!opening;topicList.style.setProperty('display',opening?'grid':'none','important');levelButton.setAttribute('aria-expanded',String(opening));levelMark.textContent=opening?'－':'＋';});
-   items.forEach(x=>{
-    const topic=document.createElement('button');topic.type='button';topic.className='grammar-menu-topic';
-    const topicEnglish={
-     'Cümle sırası':'Word order','To be: am / is / are':'The verb to be: am / is / are','Olumsuz cümle':'Negative sentences','Yes/No soruları':'Yes/No questions','Present simple':'Simple present tense','Articles: a / an / the':'Articles: a / an / the','Çoğul isimler':'Plural nouns','There is / There are':'There is / There are',
-     'Present continuous':'Present continuous tense','Past simple':'Simple past tense','Future: will / going to':'Future forms: will / going to','Countable / uncountable':'Countable and uncountable nouns','Some / any':'Some and any','Comparatives':'Comparative adjectives','Superlatives':'Superlative adjectives','Present perfect':'Present perfect tense','Past continuous':'Past continuous tense','Present perfect vs past simple':'Present perfect vs. simple past','Modal verbs':'Modal verbs','First conditional':'First conditional','Gerund / infinitive':'Gerunds and infinitives','Relative clauses':'Relative clauses','Passive voice':'Passive voice','Second conditional':'Second conditional','Third conditional':'Third conditional','Reported speech':'Reported speech','Past perfect':'Past perfect tense','Wish / if only':'Wish and if only','Inversion':'Inversion','Mixed conditionals':'Mixed conditionals','Cleft sentences':'Cleft sentences','Participle clauses':'Participle clauses','Advanced modality':'Advanced modality','Ellipsis and substitution':'Ellipsis and substitution',
-     'Bilgisayar parçaları':'Computer components','Teknik talimatlar':'Technical instructions','Ağ bağlantısı anlatımı':'Describing network connections','Sorun bildirme':'Reporting technical problems','Yapılması gereken işlemler':'Required actions','Teknik süreçler':'Technical processes','Edilgen teknik anlatım':'Passive voice in technical English','Koşullu sorun giderme':'Conditional troubleshooting','Kayıt ve raporlama':'Logs and reporting','Kök neden analizi':'Root cause analysis'
-     ,'Kişi zamirleri':'Personal pronouns','İyelik sıfatları':'Possessive adjectives','Wh- soru kelimeleri':'Wh- question words','Yer edatları':'Prepositions of place','Can / can’t':'Can and cannot','Sıklık zarfları':'Adverbs of frequency','Object pronouns':'Object pronouns','Possessive pronouns':'Possessive pronouns','Must / have to / should':'Obligation and advice','Too / enough':'Too and enough','Second conditional':'Second conditional','Used to / be used to':'Used to and be used to','Question tags':'Question tags','Indirect questions':'Indirect questions','Phrasal verbs':'Phrasal verbs','Third conditional':'Third conditional','Gerund ve infinitive anlam farkları':'Gerund and infinitive meaning','Relative clauses: defining / non-defining':'Defining and non-defining relative clauses','Noun clauses':'Noun clauses','Linkers and discourse markers':'Linkers and discourse markers','Advanced inversion':'Advanced inversion','Subjunctive and formal mandative forms':'Subjunctive and mandative forms','Advanced hedging':'Hedging and cautious language','Nominalisation':'Nominalisation','Complex passive structures':'Complex passive structures','Advanced collocation and idiomatic precision':'Advanced collocation and idiomatic precision','Pragmatics: implication and register':'Pragmatics and register','Rhetorical emphasis and information structure':'Rhetorical emphasis and information structure','Discourse cohesion and reference':'Discourse cohesion and reference'
-    };
-    const name=document.createElement('span');name.textContent=x[1];
-    const translation=document.createElement('small');translation.className='grammar-topic-english';translation.textContent=topicEnglish[x[1]]||'English grammar topic';
-    topic.append(name,translation);
-    topic.addEventListener('click',()=>{
-     const page=document.getElementById('grammarTopicPage');const content=document.getElementById('grammarTopicContent');if(!page||!content){console.error('Gramer ders sayfası bulunamadı.');return;}
-     content.replaceChildren();const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer menüsüne dön';
-     back.addEventListener('click',()=>{window.openAppPage('home');grammarMenuTopics.hidden=false;grammarMenuToggle.setAttribute('aria-expanded','true');grammarMenuToggle.querySelector('b').textContent='－';document.getElementById('openMenu').click();});
-     content.append(back,openLesson(x));document.body.classList.remove('show-home','show-layout','show-teacher','show-methods','show-progress');
-     document.querySelectorAll('.wrap>section.section').forEach(section=>section.classList.remove('active-page'));page.classList.add('active-page');document.body.classList.add('show-page');
-     history.replaceState(null,'','#grammar-topic-page');window.scrollTo({top:0,behavior:'smooth'});document.getElementById('closeMenu').click();
-    });topicList.append(topic);
-   });
-   levelBox.append(levelButton,topicList);levelsBox.append(levelBox);
+ levels.forEach(level=>{
+  const items=lessons.filter(x=>x[0]===level&&(!q||(x[1]+' '+x[2]+' '+x[3]).toLocaleLowerCase('tr').includes(q)));
+  if(!items.length)return;
+  const levelBox=document.createElement('div');levelBox.className='grammar-level-group';
+  const levelButton=document.createElement('button');levelButton.type='button';levelButton.className='grammar-level-button';levelButton.setAttribute('aria-expanded','false');
+  const levelName=document.createElement('span');levelName.textContent=level+' · '+({A1:'Başlangıç',A2:'Temel',B1:'Orta',B2:'Orta üstü',C1:'İleri',C2:'Ustalık'}[level]||'');
+  const levelCount=document.createElement('small');levelCount.textContent=items.length+' konu';
+  const levelMark=document.createElement('b');levelMark.textContent='＋';levelButton.append(levelName,levelCount,levelMark);
+  const topicList=document.createElement('div');topicList.className='grammar-topic-list';topicList.hidden=true;
+  levelButton.addEventListener('click',()=>{
+   const opening=topicList.hidden;topicList.hidden=!opening;
+   levelButton.setAttribute('aria-expanded',String(opening));levelMark.textContent=opening?'－':'＋';
   });
-  groupBox.append(groupButton,levelsBox);grammarMenuTopics.append(groupBox);
- });
-}
+  items.forEach(x=>{
+   const topic=document.createElement('button');topic.type='button';topic.className='grammar-menu-topic';
+   const topicEnglish={
+    'Cümle sırası':'Word order','To be: am / is / are':'The verb to be: am / is / are','Olumsuz cümle':'Negative sentences','Yes/No soruları':'Yes/No questions','Present simple':'Simple present tense','Articles: a / an / the':'Articles: a / an / the','Çoğul isimler':'Plural nouns','There is / There are':'There is / There are',
+    'Present continuous':'Present continuous tense','Past simple':'Simple past tense','Future: will / going to':'Future forms: will / going to','Countable / uncountable':'Countable and uncountable nouns','Some / any':'Some and any','Comparatives':'Comparative adjectives','Superlatives':'Superlative adjectives','Present perfect':'Present perfect tense','Past continuous':'Past continuous tense','Present perfect vs past simple':'Present perfect vs. simple past','Modal verbs':'Modal verbs','First conditional':'First conditional','Gerund / infinitive':'Gerunds and infinitives','Relative clauses':'Relative clauses','Passive voice':'Passive voice','Second conditional':'Second conditional','Third conditional':'Third conditional','Reported speech':'Reported speech','Past perfect':'Past perfect tense','Wish / if only':'Wish and if only','Inversion':'Inversion','Mixed conditionals':'Mixed conditionals','Cleft sentences':'Cleft sentences','Participle clauses':'Participle clauses','Advanced modality':'Advanced modality','Ellipsis and substitution':'Ellipsis and substitution',
+    'Bilgisayar parçaları':'Computer components','Teknik talimatlar':'Technical instructions','Ağ bağlantısı anlatımı':'Describing network connections','Sorun bildirme':'Reporting technical problems','Yapılması gereken işlemler':'Required actions','Teknik süreçler':'Technical processes','Edilgen teknik anlatım':'Passive voice in technical English','Koşullu sorun giderme':'Conditional troubleshooting','Kayıt ve raporlama':'Logs and reporting','Kök neden analizi':'Root cause analysis',
+    'Kişi zamirleri':'Personal pronouns','İyelik sıfatları':'Possessive adjectives','Wh- soru kelimeleri':'Wh- question words','Yer edatları':'Prepositions of place','Can / can’t':'Can and cannot','Sıklık zarfları':'Adverbs of frequency','Object pronouns':'Object pronouns','Possessive pronouns':'Possessive pronouns','Must / have to / should':'Obligation and advice','Too / enough':'Too and enough','Used to / be used to':'Used to and be used to','Question tags':'Question tags','Indirect questions':'Indirect questions','Phrasal verbs':'Phrasal verbs','Gerund ve infinitive anlam farkları':'Gerund and infinitive meaning','Relative clauses: defining / non-defining':'Defining and non-defining relative clauses','Noun clauses':'Noun clauses','Linkers and discourse markers':'Linkers and discourse markers','Advanced inversion':'Advanced inversion','Subjunctive and formal mandative forms':'Subjunctive and mandative forms','Advanced hedging':'Hedging and cautious language','Nominalisation':'Nominalisation','Complex passive structures':'Complex passive structures','Advanced collocation and idiomatic precision':'Advanced collocation and idiomatic precision','Pragmatics: implication and register':'Pragmatics and register','Rhetorical emphasis and information structure':'Rhetorical emphasis and information structure','Discourse cohesion and reference':'Discourse cohesion and reference'
+   };
+   const name=document.createElement('span');name.textContent=x[1];
+   const translation=document.createElement('small');translation.className='grammar-topic-english';translation.textContent=topicEnglish[x[1]]||'English grammar topic';
+   topic.append(name,translation);
+   topic.addEventListener('click',()=>{
+    const page=document.getElementById('grammarTopicPage'),content=document.getElementById('grammarTopicContent');
+    if(!page||!content){console.error('Gramer ders sayfası bulunamadı.');return;}
+    content.replaceChildren();
+    const back=document.createElement('button');back.type='button';back.className='btn ghost grammar-back';back.textContent='← Gramer konularına dön';
+    back.addEventListener('click',()=>{
+     window.openAppPage('home');grammarMenuTopics.hidden=false;
+     grammarMenuToggle.setAttribute('aria-expanded','true');grammarMenuToggle.querySelector('b').textContent='－';
+     document.getElementById('openMenu').click();
+    });
+    content.append(back,openLesson(x));
+    document.body.classList.remove('show-home','show-layout','show-teacher','show-methods','show-progress');
+    document.querySelectorAll('.wrap>section.section').forEach(section=>section.classList.remove('active-page'));
+    page.classList.add('active-page');document.body.classList.add('show-page');
+    history.replaceState(null,'','#grammar-topic-page');window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('closeMenu').click();
+   });
+   topicList.append(topic);
+  });
+  levelBox.append(levelButton,topicList);grammarMenuTopics.append(levelBox);
+ });}
 // Alt menüler kendi buton olaylarıyla açılır; yinelenen capture dinleyicisi kaldırıldı.
 grammarMenuToggle.addEventListener('click',()=>{const opening=grammarMenuTopics.hidden;grammarMenuTopics.hidden=!opening;grammarMenuToggle.setAttribute('aria-expanded',String(opening));grammarMenuToggle.querySelector('b').textContent=opening?'－':'＋';});
 
