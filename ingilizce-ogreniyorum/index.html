@@ -1452,7 +1452,7 @@ function renderLessons(){
   const examHost=document.createElement('div');examHost.className='grammar-unit-exam-host';
   const pools=window.__derunGrammarAssessmentPools||{};const available=unitItems.filter(item=>Array.isArray(pools[item[1]])&&pools[item[1]].length>=5).length;
   const examButton=document.createElement('button');examButton.type='button';examButton.className='grammar-menu-topic grammar-unit-start';examButton.textContent='Ünite sınavı · '+available+'/'+unitItems.length+' konu hazır';
-  examButton.addEventListener('click',()=>{if(window.__derunRunUnitExam)window.__derunRunUnitExam(level,examHost,unitMasteryKey);else examHost.textContent='Önce bir konu dersini açıp soru sistemini başlat.';});
+  examButton.addEventListener('click',()=>{if(!window.__derunRunUnitExam&&unitItems.length)openLesson(unitItems[0]);if(window.__derunRunUnitExam)window.__derunRunUnitExam(level,examHost,unitMasteryKey);else examHost.textContent='Sınav sistemi başlatılamadı. Sayfayı yenileyip tekrar dene.';});
   unitBox.append(unitButton,unitProgress,nextHint,startNext,examButton,examHost,unitTopics);unitRoadmap.append(unitBox);
  });
  grammarMenuTopics.append(unitRoadmap);
