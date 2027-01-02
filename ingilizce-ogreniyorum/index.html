@@ -1765,8 +1765,10 @@ function renderLessons(){
     }catch(lessonError){
      console.error('Gramer ayrıntısı yüklenemedi:',lessonError);
      const note=document.createElement('p');note.className='grammar-feedback incorrect';
-     note.textContent='Dersin temel başlığı açıldı; ayrıntılı içerik yüklenirken hata oluştu. Konu: '+x[1]+'.';
+     const errorText=lessonError&&lessonError.message?lessonError.message:String(lessonError);
+     note.textContent='Ders içeriği hatası ('+(lessonError&&lessonError.name?lessonError.name:'Error')+'): '+errorText;
      shell.append(note);
+     console.error('Ders yükleme ayrıntısı:',lessonError&&lessonError.stack?lessonError.stack:lessonError);
     }
     history.replaceState(null,'','#grammar-topic-page');
     window.scrollTo({top:0,behavior:'smooth'});
